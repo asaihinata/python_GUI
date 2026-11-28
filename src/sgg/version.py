@@ -6,12 +6,14 @@ from typing import final
 
 from matplotlib import __version__ as __matplotlib_version__
 from numpy import __version__ as __np_version__
+from PIL import __version__ as __pil_version__
 
 __all__ = (
     "__matplotlib_version_info__",
     "__numpy_version_info__",
     "__version__",
     "__version_info__",
+    "__PIL_version_info__",
 )
 
 
@@ -46,3 +48,4 @@ __version__ = "0.0.0"
 __version_info__ = _varsion_info(__version__)
 __matplotlib_version_info__ = _varsion_info(__matplotlib_version__)
 __numpy_version_info__ = _varsion_info(__np_version__)
+__PIL_version_info__ = _varsion_info(__pil_version__)

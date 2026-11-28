@@ -2,12 +2,16 @@ from pathlib import Path
 from tkinter import PhotoImage
 from tkinter.ttk import Label as ttklabel
 
+from PIL.Image import open
+from PIL.ImageTk import PhotoImage
+
+from sgg._photo import _Photo
 from sgg.models import _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("TImage",)
 
 
-class TImage(ttklabel):
+class TImage(ttklabel, _Photo):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -41,20 +45,15 @@ class TImage(ttklabel):
         file = self._default_dict["file"]
         if not isinstance(file, str | Path):
             raise TypeError(f"{file}が不正の値です")
-        elif isinstance(file, str):
-            file = Path(file)
-        if not file.exists():
-            raise FileNotFoundError("パスが存在しません")
-        elif file.is_dir():
-            raise ValueError("フォルダは指定できません")
-        elif file.suffix.lower() not in (".pgm", ".ppm", ".gif", ".png"):
-            raise ValueError(f"{file.suffix}は対応していない拡張子です")
-        image = PhotoImage(file=file)
+        elif isinstance(file, Path):
+            file = str(file)
+        self._img = open(file)
+        images = PhotoImage(self._img)
         super().__init__(
             master,
             class_="TLabel",
             style="TLabel",
-            image=image,
+            image=images,
             **_setDefaultValues2(self._default_dict, {"file"}),
         )
-        self.image = image
+        self.image = images

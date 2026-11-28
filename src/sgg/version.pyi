@@ -7,6 +7,7 @@ __all__ = (
     "__numpy_version_info__",
     "__version__",
     "__version_info__",
+    "__PIL_version_info__",
 )
 
 class VersionInfo(NamedTuple):
@@ -18,3 +19,4 @@ __version__: Final[str]
 __version_info__: Final[VersionInfo]
 __matplotlib_version_info__: Final[VersionInfo]
 __numpy_version_info__: Final[VersionInfo]
+__PIL_version_info__: Final[VersionInfo]
