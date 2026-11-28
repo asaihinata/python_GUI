@@ -1,5 +1,7 @@
 # ドキュメント
-docs
+docs/*
+!docs/templates
+!docs/requirements.txt
 
 # デモ・テストコード
 tests/
