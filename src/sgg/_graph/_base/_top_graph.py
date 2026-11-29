@@ -52,7 +52,7 @@ class _Top_Graph:
         if path is None:
             path = stack()[1].filename
         if not isinstance(filename, str):
-            raise TypeError("filenameの型が不正です")
+            raise TypeError('"filename"の型が不正です')
         self._fig.savefig(
             Path(path).parent / f"{filename}.png",
             format="png",

@@ -58,7 +58,7 @@ class Pie(_Top_Graph):
     def _graph_draw(self, kw):
         value = np.asarray(kw["value"])
         if not value.ndim == 1:
-            raise FraudAxis("valueは1次元にする必要があります")
+            raise FraudAxis('"value"は1次元にする必要があります')
         elif value.dtype.kind not in ("i", "u", "f"):
             raise TypeError("配列内の要素の型が不正です")
         elif np.any(value < 0):

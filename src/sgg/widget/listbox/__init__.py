@@ -68,7 +68,7 @@ class Listbox(tklistbox):
 
     def add_height(self, add, /):
         if not isinstance(add, int):
-            raise TypeError("型が不正です")
+            raise TypeError('"add"の型が不正です')
         self.config(height=self.cget("height") + add)
 
     def max_set_height(self):

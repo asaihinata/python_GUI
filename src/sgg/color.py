@@ -23,13 +23,13 @@ class Color:
             r, g, b, a = cls._parse_text(r)
         for label, value in (("r", r), ("g", g), ("b", b)):
             if not isinstance(value, int | integer):
-                raise TypeError(f"{label} は整数で指定してください: {value!r}")
+                raise TypeError(f'"{label}"は整数で指定してください')
             if not 0 <= value <= 255:
-                raise ValueError(f"{label} は 0 - 255 で指定してください: {value!r}")
+                raise ValueError(f'"{label}"は0から255の範囲で指定してください')
         if not isinstance(a, int | integer | float | floating):
-            raise TypeError(f"aには実数で指定してください: {a!r}")
+            raise TypeError('"a"には実数で指定してください')
         if not 0.0 <= a <= 1.0:
-            raise ValueError(f"a は 0.0 - 1.0 で指定してください: {a}")
+            raise ValueError('"a"は0.0から1.0の範囲で指定してください')
         cls.r, cls.g, cls.b, cls.a = r, g, b, float(a)
         return cls
 
@@ -51,13 +51,13 @@ class Color:
             return Color._parse_hex(hex6)
         if _HEX_RE.match(s):
             return Color._parse_hex(s)
-        raise ColorError(f"色として解釈できません: {text!r}")
+        raise ColorError("色として解釈できません")
 
     @staticmethod
     def _parse_hex(code):
         match = _HEX_RE.match(code.strip())
         if match is None:
-            raise ColorError(f"16進数カラーコードの形式が不正です: {code!r}")
+            raise ColorError("16進数カラーコードの形式が不正です")
         digits = match.group(1)
         if len(digits) in (3, 4):
             digits = "".join(ch * 2 for ch in digits)

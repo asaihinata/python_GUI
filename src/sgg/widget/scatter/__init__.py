@@ -1,3 +1,8 @@
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.scatter.html
+"""
+
 import numpy as np
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
@@ -24,8 +29,6 @@ class Scatter(TwoDimensional):
             "marker": None,
             "norm": None,
             "plotnonfinite": False,
-            "regressionanalysis": False,
-            "regressionanalysis_type": 1,
             "s": None,
             "vmax": None,
             "vmin": None,
@@ -48,25 +51,8 @@ class Scatter(TwoDimensional):
         self._graph = self._ax.scatter(
             kw["x"],
             kw["y"],
-            **_setDefaultValues2(
-                kw, {"x", "y", "regressionanalysis_type", "regressionanalysis"}
-            ),
+            **_setDefaultValues2(kw, {"x", "y"}),
         )
-        if kw["regressionanalysis"]:
-            deg = kw["regressionanalysis_type"]
-            if not isinstance(deg, int):
-                raise TypeError("regressionanalysis_typeにはint型で指定してください")
-            elif deg < 0:
-                raise ValueError(
-                    "regressionanalysis_typeには正の整数を指定してください"
-                )
-            x, y = self._graph.get_offsets().T
-            poly_func = np.poly1d(np.polyfit(x, y, deg=kw["regressionanalysis_type"]))
-            x_smooth = np.linspace(x.min(), x.max(), 100)
-            self._graph = (
-                self._graph,
-                self._ax.plot(x_smooth, poly_func(x_smooth)),
-            )
         if kw["label"] is not None:
             self._ax.legend()
 
@@ -85,3 +71,28 @@ class Scatter(TwoDimensional):
         target = self._graph[0] if isinstance(self._graph, tuple) else self._graph
         x, y = target.get_offsets().T
         return x, y
+
+    def polynomial(self, deg, **kw):
+        if not isinstance(deg, int):
+            raise TypeError('"deg"にはint型で指定してください')
+        elif deg < 0:
+            raise ValueError('"deg"には正の整数を指定してください')
+        x, y = self._graph.get_offsets().T
+        poly_func = np.poly1d(np.polyfit(x, y, deg=deg))
+        x_smooth = np.linspace(x.min(), x.max(), 100)
+        dicts = {
+            "alpha": None,
+            "color": None,
+            "linestyle": "-",
+            "linewidth": None,
+            "marker": None,
+            "markeredgecolor": None,
+            "markeredgewidth": None,
+            "markerfacecolor": None,
+            "markerfacecoloralt": None,
+            "markersize": None,
+            "zorder": None,
+        }
+        return (
+            self._ax.plot(x_smooth, poly_func(x_smooth), **_update_dict(dicts, kw)),
+        )

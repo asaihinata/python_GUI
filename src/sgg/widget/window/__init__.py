@@ -163,10 +163,10 @@ class Window(Misc, Wm):
         if layout is None:
             return
         elif not isinstance(layout, list | tuple):
-            raise TypeError("layoutの値が不正です")
+            raise TypeError('"layout"の値が不正です')
         for c, i in enumerate(layout):
             if not isinstance(i, list | tuple):
-                raise TypeError("layoutの値が不正です")
+                raise TypeError('"layout"の値が不正です')
             row_frame = Frame(root, name=f"layout_row_{c}")
             row_frame.pack(fill="x")
             for j in i:
@@ -340,12 +340,12 @@ class Window(Misc, Wm):
 
     def get_key(self, key):
         if key not in self._key_widget_save:
-            raise NameError(f"{key}というkey名は存在しません")
+            raise NameError(f'"{key}"というkey名は存在しません')
         return self._key_widget_save.get(key)
 
     def get(self, key):
         if key not in self._key_widget_save:
-            raise NameError(f"{key}というkey名は存在しません")
+            raise NameError(f'"{key}"というkey名は存在しません')
         return self._key_widget_save.get(key)
 
     def widget_key_namelist(self):
@@ -381,11 +381,11 @@ class Window(Misc, Wm):
     @alpha.setter
     def alpha(self, alpha):
         if not isinstance(alpha, int | float | bool):
-            raise TypeError("alphaの型が不正です")
+            raise TypeError('"alpha"の型が不正です')
         elif isinstance(alpha, bool):
             alpha = int(alpha)
         if not 0 <= alpha <= 1:
-            raise ValueError("alphaの値が不正です")
+            raise ValueError('"alpha"の値が不正です')
         self._default_dict["alpha"] = alpha
         self._root.attributes("-alpha", alpha)
 

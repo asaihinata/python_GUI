@@ -44,7 +44,7 @@ class TImage(ttklabel, _Image):
         self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
         file = self._default_dict["file"]
         if not isinstance(file, str | Path):
-            raise TypeError(f"{file}が不正の値です")
+            raise TypeError(f'"{file}"にはファイルパスを指定してください')
         elif isinstance(file, Path):
             file = str(file)
         self._img = open(file)

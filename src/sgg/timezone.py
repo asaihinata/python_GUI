@@ -30,9 +30,9 @@ class TimeZoneList:
 
     def __getitem__(self, key):
         if not isinstance(key, str):
-            raise TypeError("keyの型が不正です")
+            raise TypeError('"key"の型が不正です')
         for tz in self._set:
             if key in tz:
                 return tz
         else:
-            raise KeyError(f"{key}という国名は存在しません")
+            raise KeyError(f'"{key}"というタイムゾーンは存在しません')

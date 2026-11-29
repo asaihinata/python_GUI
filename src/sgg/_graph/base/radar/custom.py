@@ -46,7 +46,7 @@ def radar_factory(num_vars, frame="circle"):
                 return Circle((0.5, 0.5), 0.5)
             elif frame == "polygon":
                 return RegularPolygon((0.5, 0.5), num_vars, radius=0.5, edgecolor="k")
-            raise ValueError(f"{frame}の値が不正です")
+            raise ValueError(f'"{frame}"の値が不正です')
 
         def _gen_axes_spines(self):
             if frame == "circle":
@@ -61,7 +61,7 @@ def radar_factory(num_vars, frame="circle"):
                     Affine2D().scale(0.5).translate(0.5, 0.5) + self.transAxes
                 )
                 return {"polar": spine}
-            raise ValueError(f"{frame}の値が不明です")
+            raise ValueError(f'"{frame}"の値が不明です')
 
     register_projection(RadarAxes)
     return theta

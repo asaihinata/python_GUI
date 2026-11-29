@@ -171,9 +171,9 @@ class _AXES3D(_AXES):
 
     def zmajor_setlog(self, base=10.0, subs=(1.0,), numticks=None):
         if not isinstance(base, int | float):
-            raise TypeError("baseの型が不正です")
+            raise TypeError('"base"の型が不正です')
         elif base < 0:
-            raise ValueError("baseの値が不正です")
+            raise ValueError('"base"の値が不正です')
         self._ax.zaxis.set_major_locator(LogLocator(base, subs, numticks=numticks))
         self._redraw()
 
@@ -282,9 +282,9 @@ class _AXES3D(_AXES):
 
     def zminor_setlog(self, base=10.0, subs=(1.0,), numticks=None):
         if not isinstance(base, int | float):
-            raise TypeError("baseの型が不正です")
+            raise TypeError('"base"の型が不正です')
         elif base < 0:
-            raise ValueError("baseの値が不正です")
+            raise ValueError('"base"の値が不正です')
         self._ax.zaxis.set_minor_locator(LogLocator(base, subs, numticks=numticks))
         self._redraw()
 
