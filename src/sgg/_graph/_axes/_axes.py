@@ -29,6 +29,9 @@ class _AXES:
     def ax(self) -> Axes:
         return self._ax
 
+    def grid(self, visible=None, which="major", axis="both", **kw):
+        self._ax.grid(visible, which, axis, **kw)
+
     # x軸
     def set_xlim(self, min=None, max=None, *, emit=True, auto=False):
         self._ax.set_xlim(min, max, emit=emit, auto=auto)

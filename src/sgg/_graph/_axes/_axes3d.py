@@ -30,6 +30,9 @@ class _AXES3D(_AXES):
     def ax(self) -> Axes3D:
         return self._ax
 
+    def grid(self, visible=None, **kw):
+        self._ax.grid(visible, **kw)
+
     # x軸
     def set_xlim(
         self,
