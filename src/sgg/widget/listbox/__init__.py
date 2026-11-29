@@ -1,8 +1,6 @@
 from tkinter import Listbox as tklistbox
 from tkinter import Variable
 
-from numpy import ndarray
-
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _to_tuple
 
 __all__ = ("Listbox",)
@@ -48,12 +46,6 @@ class Listbox(tklistbox):
         values = self._default_dict["values"]
         if values is None:
             values = ("",)
-        elif isinstance(values, ndarray):
-            if values.ndim == 1:
-                values = values.tolist()
-            else:
-                # 次元数が1次元ではない時に例外を発生させる
-                raise ValueError
         else:
             values = _to_tuple(values)
         super().__init__(

@@ -2,6 +2,7 @@ import numpy as np
 from matplotlib.figure import Figure
 
 from sgg._graph._base import _Top_Graph
+from sgg.exceptions import FraudAxis
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("Pie",)
@@ -57,7 +58,7 @@ class Pie(_Top_Graph):
     def _graph_draw(self, kw):
         value = np.asarray(kw["value"])
         if not value.ndim == 1:
-            raise ValueError("valueの次元数が不正です")
+            raise FraudAxis("valueは1次元にする必要があります")
         elif value.dtype.kind not in ("i", "u", "f"):
             raise TypeError("配列内の要素の型が不正です")
         elif np.any(value < 0):

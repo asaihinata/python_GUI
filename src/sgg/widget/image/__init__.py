@@ -4,13 +4,13 @@ from tkinter import Label as tklabel
 from PIL.Image import open
 from PIL.ImageTk import PhotoImage
 
-from sgg._photo import _Photo
+from sgg._widget.image import _Image
 from sgg.models import _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("Image",)
 
 
-class Image(tklabel, _Photo):
+class Image(tklabel, _Image):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

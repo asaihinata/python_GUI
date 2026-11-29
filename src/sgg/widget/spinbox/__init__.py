@@ -1,9 +1,19 @@
 from tkinter import Spinbox as tkspinbox
 
+from numpy import ndarray
+
 from sgg.models import (_do_func, _setDefaultValues1, _setDefaultValues2,
                         _update_dict)
 
 __all__ = ("Spinbox",)
+
+
+def _to_array(arr):
+    if isinstance(arr, range):
+        return tuple(arr)
+    elif isinstance(arr, ndarray):
+        return arr.tolist()
+    return arr
 
 
 class Spinbox(tkspinbox):
@@ -69,9 +79,16 @@ class Spinbox(tkspinbox):
         self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
         super().__init__(
             master,
+            values=_to_array(self._default_dict["values"]),
             command=lambda x=self._default_dict["command"]: _do_func(x),
-            **_setDefaultValues2(self._default_dict, {"command"}),
+            **_setDefaultValues2(self._default_dict, {"command", "values"}),
         )
+
+    def __int__(self):
+        return int(self.get())
+
+    def __float__(self):
+        return float(self.get())
 
     def configure(self, cnf={}, **kw):
         if not cnf and not kw:

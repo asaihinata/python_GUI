@@ -1,9 +1,9 @@
 from PIL.ImageFile import ImageFile
 
-__all__ = ("_Photo",)
+__all__ = ("_Image",)
 
 
-class _Photo:
+class _Image:
     _img: ImageFile
 
     @property

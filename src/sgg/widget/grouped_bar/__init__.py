@@ -48,18 +48,25 @@ class Grouped_bar(TwoDimensional):
     def _graph_draw(self, kw):
         self._set_style()
         y = np.asarray(kw["y"])
-        if y.ndim == 1:
-            y = y[:, np.newaxis]
-        elif 2 < y.ndim | y.ndim < 1:
+        yndim = y.ndim
+        if yndim == 1:
+            y = y[:, None]
+        elif 2 < yndim | yndim < 1:
             raise FraudAxis("配列の次元数が不正です")
         x = kw["x"]
         if x is None:
-            x = np.arange(y.shape[len(y.shape) - 1] - 1)
+            x = np.arange(y.shape[1])
         self._graph = self._ax.grouped_bar(
             y, tick_labels=x, **_setDefaultValues2(kw, {"x", "y"})
         )
         if kw["labels"] is not None:
             self._ax.legend()
+
+    def bar_label(self, labels=None, *, fmt="%g", label_type="edge", padding=0, **kw):
+        for container in self._graph.bar_containers:
+            self._ax.bar_label(
+                container, labels, fmt=fmt, label_type=label_type, padding=padding, **kw
+            )
 
     def update(self, x=None, y=None, **kw):
         self._clear()

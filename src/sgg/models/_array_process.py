@@ -3,21 +3,21 @@ from numpy import ndarray
 __all__ = ("_to_list", "_to_tuple")
 
 
-def _to_list(array):
-    if isinstance(array, list):
-        return array
-    elif isinstance(array, tuple | range):
-        return list(array)
-    elif isinstance(array, ndarray):
-        return array.tolist()
-    return [array]
+def _to_list(arr):
+    if isinstance(arr, list):
+        return arr
+    elif isinstance(arr, tuple | range):
+        return list(arr)
+    elif isinstance(arr, ndarray):
+        return arr.tolist()
+    return [arr]
 
 
-def _to_tuple(array):
-    if isinstance(array, tuple):
-        return array
-    elif isinstance(array, list | range):
-        return tuple(array)
-    elif isinstance(array, ndarray):
-        return tuple(array.tolist())
-    return (array,)
+def _to_tuple(arr):
+    if isinstance(arr, tuple):
+        return arr
+    elif isinstance(arr, list | range):
+        return tuple(arr)
+    elif isinstance(arr, ndarray):
+        return tuple(arr.tolist())
+    return (arr,)
