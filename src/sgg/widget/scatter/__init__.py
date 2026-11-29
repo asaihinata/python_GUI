@@ -53,12 +53,19 @@ class Scatter(TwoDimensional):
             ),
         )
         if kw["regressionanalysis"]:
-            x, y = np.sort(self._graph.get_offsets(), axis=0).T
+            deg = kw["regressionanalysis_type"]
+            if not isinstance(deg, int):
+                raise TypeError("regressionanalysis_typeにはint型で指定してください")
+            elif deg < 0:
+                raise ValueError(
+                    "regressionanalysis_typeには正の整数を指定してください"
+                )
+            x, y = self._graph.get_offsets().T
+            poly_func = np.poly1d(np.polyfit(x, y, deg=kw["regressionanalysis_type"]))
+            x_smooth = np.linspace(x.min(), x.max(), 100)
             self._graph = (
                 self._graph,
-                self._ax.plot(
-                    x, np.polyval(np.polyfit(x, y, kw["regressionanalysis_type"]), x)
-                ),
+                self._ax.plot(x_smooth, poly_func(x_smooth)),
             )
         if kw["label"] is not None:
             self._ax.legend()
@@ -75,6 +82,6 @@ class Scatter(TwoDimensional):
         self._redraw()
 
     def point_coordinates(self):
-        if isinstance(self._graph, tuple):
-            return self._graph[0].get_offsets()
-        return self._graph.get_offsets()
+        target = self._graph[0] if isinstance(self._graph, tuple) else self._graph
+        x, y = target.get_offsets().T
+        return x, y
