@@ -29,7 +29,7 @@ class TKFont(Font):
         self,
         root: Misc | None = ...,
         font: _FontDescription | Path | FontProperties = ...,
-        name: str | None = None,
+        name: str | None = ...,
     ) -> None: ...
     @overload
     def __init__(
@@ -41,5 +41,5 @@ class TKFont(Font):
         slant: LITERAL_SLANT = ...,
         underline: bool = ...,
         overstrike: bool = ...,
-        name: str | None = None,
+        name: str | None = ...,
     ) -> None: ...

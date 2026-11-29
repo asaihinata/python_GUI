@@ -17,66 +17,66 @@ class Popup:
     @overload
     def __init__(
         self: Popup[Literal["ok"]],
-        title: str | None = None,
-        message: str | None = None,
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
-        icon: Literal["error", "info", "question", "warning"] | None = None,
+        detail: str | None = ...,
+        icon: Literal["error", "info", "question", "warning"] | None = ...,
         type: Literal["ok"] = ...,
         default: Literal["ok"] = ...,
     ) -> None: ...
     @overload
     def __init__(
         self: Popup[Literal["ok", "cancel"]],
-        title: str | None = None,
-        message: str | None = None,
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
-        icon: Literal["error", "info", "question", "warning"] | None = None,
+        detail: str | None = ...,
+        icon: Literal["error", "info", "question", "warning"] | None = ...,
         type: Literal["okcancel"],
         default: Literal["ok", "cancel"] = ...,
     ) -> None: ...
     @overload
     def __init__(
         self: Popup[Literal["yes", "no"]],
-        title: str | None = None,
-        message: str | None = None,
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
-        icon: Literal["error", "info", "question", "warning"] | None = None,
+        detail: str | None = ...,
+        icon: Literal["error", "info", "question", "warning"] | None = ...,
         type: Literal["yesno"],
         default: Literal["yes", "no"] = ...,
     ) -> None: ...
     @overload
     def __init__(
         self: Popup[Literal["cancel", "yes", "no"]],
-        title: str | None = None,
-        message: str | None = None,
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
-        icon: Literal["error", "info", "question", "warning"] | None = None,
+        detail: str | None = ...,
+        icon: Literal["error", "info", "question", "warning"] | None = ...,
         type: Literal["yesnocancel"],
         default: Literal["cancel", "yes", "no"] = ...,
     ) -> None: ...
     @overload
     def __init__(
         self: Popup[Literal["retry", "cancel"]],
-        title: str | None = None,
-        message: str | None = None,
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
-        icon: Literal["error", "info", "question", "warning"] | None = None,
+        detail: str | None = ...,
+        icon: Literal["error", "info", "question", "warning"] | None = ...,
         type: Literal["retrycancel"],
         default: Literal["retry", "cancel"] = ...,
     ) -> None: ...
     @overload
     def __init__(
         self: Popup[Literal["abort", "retry", "ignore"]],
-        title: str | None = None,
-        message: str | None = None,
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
-        icon: Literal["error", "info", "question", "warning"] | None = None,
+        detail: str | None = ...,
+        icon: Literal["error", "info", "question", "warning"] | None = ...,
         type: Literal["abortretryignore"],
         default: Literal["abort", "retry", "ignore"] = ...,
     ) -> None: ...
@@ -88,10 +88,10 @@ class Popup:
 class PopupInformation:
     def __init__(
         self,
-        title: str | None = "Information",
-        message: str | None = "Information",
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
+        detail: str | None = ...,
     ) -> None: ...
     def __dir__(self) -> list[str]: ...
     def __str__(self) -> Literal["ok"]: ...
@@ -101,10 +101,10 @@ class PopupInformation:
 class PopupError:
     def __init__(
         self,
-        title: str | None = "Error",
-        message: str | None = "Error",
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
+        detail: str | None = ...,
     ) -> None: ...
     def __dir__(self) -> list[str]: ...
     def __str__(self) -> Literal["ok"]: ...
@@ -114,10 +114,10 @@ class PopupError:
 class PopupWarning:
     def __init__(
         self,
-        title: str | None = "Warning",
-        message: str | None = "Warning",
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
+        detail: str | None = ...,
     ) -> None: ...
     def __dir__(self) -> list[str]: ...
     def __str__(self) -> Literal["ok"]: ...
@@ -127,11 +127,11 @@ class PopupWarning:
 class PopupQuestion:
     def __init__(
         self,
-        title: str | None = "Question",
-        message: str | None = "Question",
+        title: str | None = ...,
+        message: str | None = ...,
         *,
-        detail: str | None = None,
-        default: Literal["yes", "no"] = "yes",
+        detail: str | None = ...,
+        default: Literal["yes", "no"] = ...,
     ) -> None: ...
     def __dir__(self) -> list[str]: ...
     def __bool__(self) -> bool: ...

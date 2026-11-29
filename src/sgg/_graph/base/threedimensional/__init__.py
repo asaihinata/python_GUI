@@ -59,3 +59,10 @@ class ThreeDimensional(_Top_Graph, _AXES3D):
         ax.set_xlabel(dicts["xlabel"])
         ax.set_ylabel(dicts["ylabel"])
         ax.set_zlabel(dicts["zlabel"])
+
+    def view_init(
+        self, elev=None, azim=None, roll=None, vertical_axis="z", share=False
+    ):
+        if vertical_axis not in {"x", "y", "z"}:
+            vertical_axis = "z"
+        self._ax.view_init(elev, azim, roll, vertical_axis, share)
