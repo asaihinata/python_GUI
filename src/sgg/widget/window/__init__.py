@@ -41,6 +41,7 @@ from sgg.widget.polarscatter import Polarscatter
 from sgg.widget.polarstem import Polarstem
 from sgg.widget.radarfill import Radarfill
 from sgg.widget.radarplot import Radarplot
+from sgg.widget.radarscatter import Radarscatter
 from sgg.widget.radiobutton import Radiobutton
 from sgg.widget.savefilebutton import SaveFileButton
 from sgg.widget.scale import Scale
@@ -305,6 +306,8 @@ class Window(Misc, Wm):
                     widget = DScatter(**kw)
                 elif type_ == "Radarplot":
                     widget = Radarplot(**kw)
+                elif type_ == "Radarscatter":
+                    widget = Radarscatter(**kw)
                 elif type_ == "Radarfill":
                     widget = Radarfill(**kw)
                 elif type_ == "Polarplot":

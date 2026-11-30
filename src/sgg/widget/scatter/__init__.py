@@ -67,10 +67,21 @@ class Scatter(TwoDimensional):
         self._graph_draw(self._exclusive_dict)
         self._redraw()
 
-    def point_coordinates(self):
-        target = self._graph[0] if isinstance(self._graph, tuple) else self._graph
-        x, y = target.get_offsets().T
-        return x, y
+    def coordinate(self, position=None):
+        if isinstance(position, str):
+            position = position.lower()
+        if position == "x":
+            return self._graph.get_offsets().T[0]
+        elif position == "y":
+            return self._graph.get_offsets().T[1]
+        else:
+            return self._graph.get_offsets().T
+
+    def coordinate_x(self):
+        return self.coordinate("x")
+
+    def coordinate_y(self):
+        return self.coordinate("y")
 
     def polynomial(self, deg, **kw):
         if not isinstance(deg, int):
@@ -93,6 +104,4 @@ class Scatter(TwoDimensional):
             "markersize": None,
             "zorder": None,
         }
-        return (
-            self._ax.plot(x_smooth, poly_func(x_smooth), **_update_dict(dicts, kw)),
-        )
+        return self._ax.plot(x_smooth, poly_func(x_smooth), **_update_dict(dicts, kw))

@@ -26,9 +26,7 @@ def radar_factory(num_vars, frame="circle"):
         def __init__(self, *args, **kwargs):
             super().__init__(*args, **kwargs)
 
-        def fill(self, *args, closed=True, **kwargs):
-            return super().fill(closed=closed, *args, **kwargs)
-
+        # グラフの作成
         def plot(self, *args, **kwargs):
             for line in super().plot(*args, **kwargs):
                 x, y = line.get_data()
@@ -37,6 +35,12 @@ def radar_factory(num_vars, frame="circle"):
                     y = np.append(y, y[0])
                     line.set_data(x, y)
             return line
+
+        def scatter(self, *args, **kwargs):
+            return super().scatter(*args, **kwargs)
+
+        def fill(self, *args, closed=True, **kwargs):
+            return super().fill(closed=closed, *args, **kwargs)
 
         def set_varlabels(self, labels=None):
             self.set_thetagrids(thetas, labels)

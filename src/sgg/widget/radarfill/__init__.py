@@ -2,6 +2,7 @@
 塗りつぶしレーダーグラフのオブジェクトが入ったモジュール
 
 References:
+    https://matplotlib.org/stable/gallery/specialty_plots/radar_chart.html
     https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.fill.html
 """
 

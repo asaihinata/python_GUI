@@ -28,6 +28,7 @@ class DScatter(ThreeDimensional):
             "norm": None,
             "plotnonfinite": False,
             "s": 20,
+            "zdir": "z",
             "vmax": None,
             "vmin": None,
             "x": None,
@@ -65,3 +66,24 @@ class DScatter(ThreeDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    def coordinate(self, position=None):
+        if isinstance(position, str):
+            position = position.lower()
+        if position == "x":
+            return self._graph._offsets3d[0]
+        elif position == "y":
+            return self._graph._offsets3d[1]
+        elif position == "z":
+            return self._graph._offsets3d[2]
+        else:
+            return self._graph._offsets3d
+
+    def coordinate_x(self):
+        return self.coordinate("x")
+
+    def coordinate_y(self):
+        return self.coordinate("y")
+
+    def coordinate_z(self):
+        return self.coordinate("z")
