@@ -28,6 +28,9 @@ def radar_factory(num_vars, frame="circle"):
 
         # グラフの作成
         def plot(self, *args, **kwargs):
+            return super().plot(*args, **kwargs)
+
+        def plot_close(self, *args, **kwargs):
             for line in super().plot(*args, **kwargs):
                 x, y = line.get_data()
                 if x[0] != x[-1]:

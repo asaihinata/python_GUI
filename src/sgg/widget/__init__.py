@@ -34,6 +34,7 @@ from sgg.widget.polarscatter import Polarscatter
 from sgg.widget.polarstem import Polarstem
 from sgg.widget.radarfill import Radarfill
 from sgg.widget.radarplot import Radarplot
+from sgg.widget.radarplotclose import Radarplotclose
 from sgg.widget.radarscatter import Radarscatter
 from sgg.widget.radiobutton import Radiobutton
 from sgg.widget.savefilebutton import SaveFileButton

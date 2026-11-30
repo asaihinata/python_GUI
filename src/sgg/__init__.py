@@ -251,6 +251,10 @@ class gui:
         return {"type": "Radarplot", "kw": kw}
 
     @staticmethod
+    def Radarplotclose(**kw):
+        return {"type": "Radarplotclose", "kw": kw}
+
+    @staticmethod
     def Radarscatter(**kw):
         return {"type": "Radarscatter", "kw": kw}
 

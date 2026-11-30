@@ -1,5 +1,5 @@
 """
-折線レーダーグラフのオブジェクトが入ったモジュール
+散布図レーダーグラフのオブジェクトが入ったモジュール
 
 References:
     https://matplotlib.org/stable/gallery/specialty_plots/radar_chart.html
@@ -69,7 +69,7 @@ class Radarscatter(Radar):
     def coordinate_y(self):
         return self._graph.get_offsets()[:, 1]
 
-    def polynomial(self, deg, **kw):
+    def polynomial(self, deg, *, closed=True, **kw):
         if not isinstance(deg, int):
             raise TypeError('"deg"にはint型で指定してください')
         elif deg < 0:
@@ -90,4 +90,11 @@ class Radarscatter(Radar):
             "markersize": None,
             "zorder": None,
         }
-        return self._ax.plot(x_smooth, poly_func(x_smooth), **_update_dict(dicts, kw))
+        if closed:
+            return self._ax.plot_close(
+                x_smooth, poly_func(x_smooth), **_update_dict(dicts, kw)
+            )
+        else:
+            return self._ax.plot(
+                x_smooth, poly_func(x_smooth), **_update_dict(dicts, kw)
+            )
