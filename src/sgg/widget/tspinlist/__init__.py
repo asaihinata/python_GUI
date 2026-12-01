@@ -1,11 +1,11 @@
-from tkinter.ttk import Spinbox as ttkspinbox
+from tkinter.ttk import Spinbox
 
 from numpy import ndarray
 
 from sgg.models import (_do_func, _setDefaultValues1, _setDefaultValues2,
                         _update_dict)
 
-__all__ = ("TSpinbox",)
+__all__ = ("TSpinlist",)
 
 
 def _to_array(arr):
@@ -16,7 +16,7 @@ def _to_array(arr):
     return arr
 
 
-class TSpinbox(ttkspinbox):
+class TSpinlist(Spinbox):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -28,9 +28,6 @@ class TSpinbox(ttkspinbox):
             "exportselection": None,
             "font": None,
             "foreground": None,
-            "format": "",
-            "from_": 0.0,
-            "increment": 1.0,
             "invalidcommand": None,
             "justify": None,
             "name": None,
@@ -38,7 +35,6 @@ class TSpinbox(ttkspinbox):
             "state": "normal",
             "takefocus": None,
             "textvariable": None,
-            "to": 100.0,
             "validate": "none",
             "validatecommand": "",
             "values": None,
@@ -49,30 +45,46 @@ class TSpinbox(ttkspinbox):
 
     def __init__(self, master=None, cnf={}, **kw):
         self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        val = self._default_dict["values"]
+        self._value = _to_array(self._default_dict["values"])
         super().__init__(
             master,
             class_="TSpinbox",
             style="TSpinbox",
             command=lambda x=self._default_dict["command"]: _do_func(x),
-            values=_to_array(val),
+            values=self._value,
             **_setDefaultValues2(self._default_dict, {"command", "values"}),
         )
-        self.set(0 if val is None else val[0])
+        self.set(0 if self._value is None else self._value[0])
 
-    def __int__(self):
-        return int(self.get())
+    def __len__(self):
+        self._val_check()
+        return len(self._value)
 
-    def __float__(self):
-        return float(self.get())
+    def __iter__(self):
+        self._val_check()
+        return iter(self._value)
+
+    def __contains__(self, item):
+        self._val_check()
+        return item in self._value
+
+    def __reversed__(self):
+        self._val_check()
+        return reversed(self._value)
 
     def configure(self, cnf={}, **kw):
         if not cnf and not kw:
             return super().configure()
         self._default_dict = _update_dict(self._default_dict, cnf | kw)
+        self._value = _to_array(self._default_dict["values"])
         return super().configure(
+            values=self._value,
             command=lambda x=self._default_dict["command"]: _do_func(x),
-            **_setDefaultValues2(self._default_dict, {"command"}),
+            **_setDefaultValues2(self._default_dict, {"command", "values"}),
         )
 
     config = configure
+
+    def _val_check(self):
+        if not isinstance(self._value, list | tuple):
+            raise NameError("値が存在しません")

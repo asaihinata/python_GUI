@@ -71,8 +71,12 @@ class gui:
         return {"type": "Entry", "kw": kw}
 
     @staticmethod
-    def Spinbox(**kw):
-        return {"type": "Spinbox", "kw": kw}
+    def Spinlist(**kw):
+        return {"type": "Spinlist", "kw": kw}
+
+    @staticmethod
+    def SpinNumber(**kw):
+        return {"type": "SpinNumber", "kw": kw}
 
     @staticmethod
     def Menu(**kw):
@@ -123,8 +127,12 @@ class gui:
         return {"type": "TRadiobutton", "kw": kw}
 
     @staticmethod
-    def TSpinbox(**kw):
-        return {"type": "TSpinbox", "kw": kw}
+    def TSpinlist(**kw):
+        return {"type": "TSpinlist", "kw": kw}
+
+    @staticmethod
+    def TSpinNumber(**kw):
+        return {"type": "TSpinNumber", "kw": kw}
 
     @staticmethod
     def TEntry(**kw):

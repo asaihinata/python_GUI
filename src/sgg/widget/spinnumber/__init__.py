@@ -1,22 +1,12 @@
-from tkinter import Spinbox as tkspinbox
-
-from numpy import ndarray
+from tkinter import Spinbox
 
 from sgg.models import (_do_func, _setDefaultValues1, _setDefaultValues2,
                         _update_dict)
 
-__all__ = ("Spinbox",)
+__all__ = ("SpinNumber",)
 
 
-def _to_array(arr):
-    if isinstance(arr, range):
-        return tuple(arr)
-    elif isinstance(arr, ndarray):
-        return arr.tolist()
-    return arr
-
-
-class Spinbox(tkspinbox):
+class SpinNumber(Spinbox):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -41,7 +31,7 @@ class Spinbox(tkspinbox):
             "font": None,
             "foreground": None,
             "format": "",
-            "from_": 100.0,
+            "from_": 0.0,
             "highlightbackground": None,
             "highlightcolor": None,
             "highlightthickness": None,
@@ -65,11 +55,10 @@ class Spinbox(tkspinbox):
             "state": "normal",
             "takefocus": "",
             "textvariable": None,
-            "to": 0.0,
+            "to": 100.0,
             "validate": "none",
             "validatecommand": "",
             "vcmd": "",
-            "values": None,
             "width": 20,
             "wrap": False,
         }
@@ -79,7 +68,6 @@ class Spinbox(tkspinbox):
         self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
         super().__init__(
             master,
-            values=_to_array(self._default_dict["values"]),
             command=lambda x=self._default_dict["command"]: _do_func(x),
             **_setDefaultValues2(self._default_dict, {"command", "values"}),
         )
@@ -89,6 +77,15 @@ class Spinbox(tkspinbox):
 
     def __float__(self):
         return float(self.get())
+
+    def __complex__(self):
+        return complex(self.get())
+
+    def __format__(self, format_spec):
+        self.configure(format=format_spec)
+        self._default_dict["format"] = format_spec
+
+    format = __format__
 
     def configure(self, cnf={}, **kw):
         if not cnf and not kw:

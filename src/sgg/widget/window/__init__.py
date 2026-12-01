@@ -47,7 +47,8 @@ from sgg.widget.radiobutton import Radiobutton
 from sgg.widget.savefilebutton import SaveFileButton
 from sgg.widget.scale import Scale
 from sgg.widget.scatter import Scatter
-from sgg.widget.spinbox import Spinbox
+from sgg.widget.spinlist import Spinlist
+from sgg.widget.spinnumber import SpinNumber
 from sgg.widget.stackplot import Stackplot
 from sgg.widget.stairs import Stairs
 from sgg.widget.stem import Stem
@@ -67,7 +68,8 @@ from sgg.widget.tprogressbar import TProgressbar
 from sgg.widget.tradiobutton import TRadiobutton
 from sgg.widget.tsavefilebutton import TSaveFileButton
 from sgg.widget.tscale import TScale
-from sgg.widget.tspinbox import TSpinbox
+from sgg.widget.tspinlist import TSpinlist
+from sgg.widget.tspinnumber import TSpinNumber
 from sgg.widget.violinplot import Violinplot
 
 __all__ = ("Window",)
@@ -200,8 +202,10 @@ class Window(Misc, Wm):
                     widget = Text(row_frame, **kw)
                 elif type_ == "Entry":
                     widget = Entry(row_frame, **kw)
-                elif type_ == "Spinbox":
-                    widget = Spinbox(row_frame, **kw)
+                elif type_ == "Spinlist":
+                    widget = Spinlist(row_frame, **kw)
+                elif type_ == "SpinNumber":
+                    widget = SpinNumber(row_frame, **kw)
                 elif type_ == "Menu":
                     widget = Menu(row_frame, **kw)
                 elif type_ == "Frame":
@@ -232,8 +236,10 @@ class Window(Misc, Wm):
                     widget = TRadiobutton(row_frame, **kw)
                 elif type_ == "TEntry":
                     widget = TEntry(row_frame, **kw)
-                elif type_ == "TSpinbox":
-                    widget = TSpinbox(row_frame, **kw)
+                elif type_ == "TSpinlist":
+                    widget = TSpinlist(row_frame, **kw)
+                elif type_ == "TSpinNumber":
+                    widget = TSpinNumber(row_frame, **kw)
                 elif type_ == "TScale":
                     widget = TScale(row_frame, **kw)
                 elif type_ == "TProgressbar":
