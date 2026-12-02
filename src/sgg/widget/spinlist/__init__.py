@@ -1,24 +1,13 @@
 from tkinter import Spinbox
 
-from numpy import ndarray
-
+from sgg._widget.spinlist import _Spinlist, _to_array
 from sgg.models import (_do_func, _setDefaultValues1, _setDefaultValues2,
                         _update_dict)
 
 __all__ = ("Spinlist",)
 
 
-def _to_array(arr):
-    if isinstance(arr, range):
-        return list(arr)
-    elif isinstance(arr, ndarray):
-        return arr.tolist()
-    elif isinstance(arr, list | tuple):
-        return arr
-    raise TypeError
-
-
-class Spinlist(Spinbox):
+class Spinlist(Spinbox, _Spinlist):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -83,22 +72,6 @@ class Spinlist(Spinbox):
             **_setDefaultValues2(self._default_dict, {"command", "values"}),
         )
 
-    def __len__(self):
-        self._val_check()
-        return len(self._value)
-
-    def __iter__(self):
-        self._val_check()
-        return iter(self._value)
-
-    def __contains__(self, item):
-        self._val_check()
-        return item in self._value
-
-    def __reversed__(self):
-        self._val_check()
-        return reversed(self._value)
-
     def configure(self, cnf={}, **kw):
         if not cnf and not kw:
             return super().configure()
@@ -111,7 +84,3 @@ class Spinlist(Spinbox):
         )
 
     config = configure
-
-    def _val_check(self):
-        if not isinstance(self._value, list | tuple):
-            raise NameError("値が存在しません")

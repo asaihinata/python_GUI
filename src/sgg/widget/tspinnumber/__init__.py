@@ -2,13 +2,14 @@ from numbers import Real
 from tkinter import DoubleVar, IntVar
 from tkinter.ttk import Spinbox
 
+from sgg._widget.spinnumber import _Spinnumber
 from sgg.models import (_do_func, _setDefaultValues1, _setDefaultValues2,
                         _update_dict)
 
 __all__ = ("TSpinNumber",)
 
 
-class TSpinNumber(Spinbox):
+class TSpinNumber(Spinbox, _Spinnumber):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -71,33 +72,13 @@ class TSpinNumber(Spinbox):
             ),
         )
 
-    def __int__(self):
-        return int(self._textvariable.get())
-
-    def __float__(self):
-        return float(self._textvariable.get())
-
-    def __complex__(self):
-        return complex(self._textvariable.get())
-
-    def __format__(self, format_spec):
-        self.configure(format=format_spec)
-        self._default_dict["format"] = format_spec
-
-    format = __format__
-
-    def set(self,value):
-        if not isinstance(value, Real):
-            raise TypeError
-        self._textvariable.set(value)
-
     def configure(self, cnf={}, **kw):
         if not cnf and not kw:
             return super().configure()
         self._default_dict = _update_dict(self._default_dict, cnf | kw)
         return super().configure(
             command=lambda x=self._default_dict["command"]: _do_func(x),
-            **_setDefaultValues2(self._default_dict,{"command", "values", "value"}),
+            **_setDefaultValues2(self._default_dict, {"command", "values", "value"}),
         )
 
     config = configure
