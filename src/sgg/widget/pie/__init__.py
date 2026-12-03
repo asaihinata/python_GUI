@@ -2,8 +2,9 @@ import numpy as np
 from matplotlib.figure import Figure
 
 from sgg._graph._base import _Top_Graph
-from sgg.exceptions import FraudAxis
+from sgg.exceptions import FraudAxis, VersionError
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg.version import __matplotlib_version_info__
 
 __all__ = ("Pie",)
 
@@ -76,3 +77,39 @@ class Pie(_Top_Graph):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    @property
+    def texts(self):
+        return self._graph.texts
+
+    @property
+    def values(self):
+        return self._graph.values
+
+    @property
+    def fracs(self):
+        return self._graph.fracs
+
+    def pie_label(
+        self,
+        labels,
+        *,
+        distance=0.6,
+        textprops=None,
+        rotate=False,
+        alignment="auto",
+    ):
+        if __matplotlib_version_info__ < (3, 11):
+            raise VersionError(
+                "matplotlibのバージョンを3.11以降のバージョンにしてください"
+            )
+        if not alignment in ("center", "outer", "auto"):
+            alignment = "auto"
+        return self._ax.pie_label(
+            self._graph,
+            labels,
+            distance=distance,
+            textprops=textprops,
+            rotate=rotate,
+            alignment=alignment,
+        )

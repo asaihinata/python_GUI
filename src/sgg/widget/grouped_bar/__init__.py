@@ -5,16 +5,13 @@ References:
     https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.grouped_bar.html
 """
 
-from sgg.version import __matplotlib_version_info__
-
-if __matplotlib_version_info__ < (3, 11):
-    raise VersionError("matplotlibのバージョンを3.11以上にしてください")
 import numpy as np
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
 from sgg.exceptions import FraudAxis, VersionError
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg.version import __matplotlib_version_info__
 
 __all__ = ("Grouped_bar",)
 
@@ -23,6 +20,10 @@ class Grouped_bar(TwoDimensional):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
+        if __matplotlib_version_info__ < (3, 11):
+            raise VersionError(
+                "matplotlibのバージョンを3.11以降のバージョンにしてください"
+            )
         cls = super().__new__(cls)
         cls._exclusive_dict = {
             "bar_spacing": 0,
@@ -78,3 +79,7 @@ class Grouped_bar(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    @property
+    def bar_containers(self):
+        return self._graph.bar_containers
