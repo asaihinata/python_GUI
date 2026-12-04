@@ -13,10 +13,10 @@ from sgg.exceptions import FraudAxis, VersionError
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 from sgg.version import __matplotlib_version_info__
 
-__all__ = ("Grouped_bar",)
+__all__ = ("GroupBar",)
 
 
-class Grouped_bar(TwoDimensional):
+class GroupBar(TwoDimensional):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

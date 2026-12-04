@@ -25,7 +25,7 @@ from sgg.widget.fill import Fill
 from sgg.widget.fill_between import Fill_Between
 from sgg.widget.frame import Frame
 from sgg.widget.framelabel import FrameLabel
-from sgg.widget.grouped_bar import Grouped_bar
+from sgg.widget.groupbar import GroupBar
 from sgg.widget.hexbin import Hexbin
 from sgg.widget.hist import Hist
 from sgg.widget.hist2d import Hist2D
@@ -297,12 +297,12 @@ class Window(Misc, Wm):
                     widget = Pie(**kw)
                 elif type_ == "Ecdf":
                     widget = Ecdf(**kw)
-                elif type_ == "Grouped_bar":
+                elif type_ == "GroupBar":
                     if __matplotlib_version_info__ < (3, 11):
                         raise VersionError(
                             "matplotlibのバージョンを3.11以上にしてください"
                         )
-                    widget = Grouped_bar(**kw)
+                    widget = GroupBar(**kw)
                 elif type_ == "DPlot":
                     widget = DPlot(**kw)
                 elif type_ == "DBar":

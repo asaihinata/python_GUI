@@ -235,8 +235,8 @@ class gui:
     if __matplotlib_version_info__ >= (3, 11):
 
         @staticmethod
-        def Grouped_bar(**kw):
-            return {"type": "Grouped_bar", "kw": kw}
+        def GroupBar(**kw):
+            return {"type": "GroupBar", "kw": kw}
 
     @staticmethod
     def DPlot(**kw):
