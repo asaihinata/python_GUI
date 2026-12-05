@@ -1,3 +1,8 @@
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist.html
+"""
+
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
@@ -52,3 +57,15 @@ class Hist(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    @property
+    def n(self):
+        return self._graph[0]
+
+    @property
+    def bin(self):
+        return self._graph[1]
+
+    @property
+    def patches(self):
+        return self._graph[2]

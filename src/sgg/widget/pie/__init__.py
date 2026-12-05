@@ -1,3 +1,8 @@
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.pie.html#matplotlib.axes.Axes.pie
+"""
+
 import numpy as np
 from matplotlib.figure import Figure
 
@@ -57,14 +62,14 @@ class Pie(_Top_Graph):
         self._graph_draw(self._exclusive_dict)
 
     def _graph_draw(self, kw):
-        value = np.asarray(kw["value"])
-        if not value.ndim == 1:
+        self._value = np.asarray(kw["value"])
+        if not self._value.ndim == 1:
             raise FraudAxis('"value"は1次元にする必要があります')
-        elif value.dtype.kind not in ("i", "u", "f"):
+        elif self._value.dtype.kind not in ("i", "u", "f", "b"):
             raise TypeError("配列内の要素の型が不正です")
-        elif np.any(value < 0):
+        elif np.any(self._value < 0):
             raise ValueError("配列内の要素に負の数が含まれています")
-        self._graph = self._ax.pie(value, **_setDefaultValues2(kw, {"value"}))
+        self._graph = self._ax.pie(self._value, **_setDefaultValues2(kw, {"value"}))
         self._ax.set_title(self._default_dict["title"])
         if kw["labels"] is not None:
             self._ax.legend()
@@ -80,15 +85,17 @@ class Pie(_Top_Graph):
 
     @property
     def texts(self):
+        if __matplotlib_version_info__ < (3, 11):
+            return self._graph[1]
         return self._graph.texts
 
     @property
     def values(self):
-        return self._graph.values
+        return self._value
 
     @property
     def fracs(self):
-        return self._graph.fracs
+        return self._value / np.sum(self._value)
 
     def pie_label(
         self,

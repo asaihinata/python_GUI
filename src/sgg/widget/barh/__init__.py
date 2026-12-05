@@ -1,11 +1,14 @@
 """
 References:
     https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.barh.html
+    https://matplotlib.org/stable/api/container_api.html#matplotlib.container.BarContainer
 """
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
+from sgg.exceptions import VersionError
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg.version import __matplotlib_version_info__
 
 __all__ = ("Barh",)
 
@@ -55,3 +58,27 @@ class Barh(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    @property
+    def bottoms(self):
+        if __matplotlib_version_info__ < (3, 11):
+            raise VersionError(
+                "matplotlibのバージョンを3.11以降のバージョンにしてください"
+            )
+        return self._graph.bottoms
+
+    @property
+    def tops(self):
+        if __matplotlib_version_info__ < (3, 11):
+            raise VersionError(
+                "matplotlibのバージョンを3.11以降のバージョンにしてください"
+            )
+        return self._graph.tops
+
+    @property
+    def position_centers(self):
+        if __matplotlib_version_info__ < (3, 11):
+            raise VersionError(
+                "matplotlibのバージョンを3.11以降のバージョンにしてください"
+            )
+        return self._graph.position_centers
