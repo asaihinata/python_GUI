@@ -1,4 +1,6 @@
-from tkinter import Canvas, Misc, Tk, Wm
+from tkinter import Canvas
+from tkinter import Frame as tkframe
+from tkinter import Misc, Tk, Wm
 from tkinter.ttk import Scrollbar
 
 from sgg._graph._base import _Top_Graph
@@ -123,7 +125,7 @@ class Window(Misc, Wm):
 
     def _setup_scroll(self, scroll_x, scroll_y):
         canvas = Canvas(self._root, highlightthickness=0)
-        inner = Frame(canvas)
+        inner = tkframe(canvas)
         win_id = canvas.create_window((0, 0), window=inner, anchor="nw")
         self._scroll_canvas = canvas
 
@@ -171,7 +173,7 @@ class Window(Misc, Wm):
         for c, i in enumerate(layout):
             if not isinstance(i, list | tuple):
                 raise TypeError('"layout"の値が不正です')
-            row_frame = Frame(root, name=f"layout_row_{c}")
+            row_frame = tkframe(root, name=f"layout_row_{c}")
             row_frame.pack(fill="x")
             for j in i:
                 type_ = j.get("type", None)
@@ -258,7 +260,7 @@ class Window(Misc, Wm):
                     for tab in tabs:
                         if not isinstance(tab, dict):
                             raise TypeError
-                        frame = Frame(widget)
+                        frame = tkframe(widget,name="tab_parent_frame")
                         widget.add(frame, text=tab.get("tabname", ""))
                         self._win_creat(frame, tab.get("layout", None))
                 elif type_ == "Plot":

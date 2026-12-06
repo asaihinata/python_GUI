@@ -11,25 +11,11 @@ class Frame(tkframe):
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
         cls._default_dict = {
-            "background": None,
-            "bd": 0,
-            "bg": None,
-            "border": 0,
-            "borderwidth": 0,
-            "colormap": "",
-            "container": False,
             "cursor": "",
-            "height": 0,
-            "highlightbackground": None,
-            "highlightcolor": None,
-            "highlightthickness": 0,
             "name": None,
             "padx": 0,
             "pady": 0,
-            "relief": "flat",
             "takefocus": 0,
-            "visual": "",
-            "width": 0,
         }
         return cls
 
