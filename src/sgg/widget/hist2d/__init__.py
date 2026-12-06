@@ -1,3 +1,8 @@
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist2d.html
+"""
+
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
@@ -11,12 +16,15 @@ class Hist2D(TwoDimensional):
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
         cls._exclusive_dict = {
+            "alpha": None,
             "bins": 10,
             "cmax": None,
             "cmin": None,
             "density": False,
-            "range": None,
             "label": None,
+            "range": None,
+            "vmax": None,
+            "vmin": None,
             "weights": None,
             "x": None,
             "y": None,
@@ -50,3 +58,19 @@ class Hist2D(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    @property
+    def h(self):
+        return self._graph[0]
+
+    @property
+    def xedges(self):
+        return self._graph[1]
+
+    @property
+    def yedges(self):
+        return self._graph[2]
+
+    @property
+    def image(self):
+        return self._graph[3]

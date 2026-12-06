@@ -1,6 +1,6 @@
-from numpy import ndarray
+import numpy as np
 
-__all__ = ("_to_list", "_to_tuple")
+__all__ = ("_to_list", "_to_tuple", "_realnumber_array")
 
 
 def _to_list(arr):
@@ -8,7 +8,7 @@ def _to_list(arr):
         return arr
     elif isinstance(arr, tuple | range):
         return list(arr)
-    elif isinstance(arr, ndarray):
+    elif isinstance(arr, np.ndarray):
         return arr.tolist()
     return [arr]
 
@@ -18,6 +18,12 @@ def _to_tuple(arr):
         return arr
     elif isinstance(arr, list | range):
         return tuple(arr)
-    elif isinstance(arr, ndarray):
+    elif isinstance(arr, np.ndarray):
         return tuple(arr.tolist())
     return (arr,)
+
+
+def _realnumber_array(arr):
+    if np.isscalar(arr):
+        return False
+    return np.asarray(arr).dtype.kind in ("i", "u", "f")

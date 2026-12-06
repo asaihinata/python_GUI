@@ -20,9 +20,4 @@ class TFrame(ttkframe):
 
     def __init__(self, master=None, cnf={}, **kw):
         self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        super().__init__(
-            master,
-            style="TFrame",
-            class_="TFrame",
-            **self._default_dict
-        )
+        super().__init__(master, style="TFrame", class_="TFrame", **self._default_dict)

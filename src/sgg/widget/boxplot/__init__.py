@@ -1,8 +1,15 @@
-from numpy import asarray
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.boxplot.html
+"""
+
+import numpy as np
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg.models import (_realnumber_array, _setDefaultValues1,
+                        _setDefaultValues2, _update_dict)
+from sgg.version import __matplotlib_version_info__
 
 __all__ = ("Boxplot",)
 
@@ -26,7 +33,6 @@ class Boxplot(TwoDimensional):
             "meanprops": None,
             "medianprops": None,
             "notch": None,
-            "orientation": "vertical",
             "patch_artist": None,
             "positions": None,
             "showbox": None,
@@ -34,15 +40,21 @@ class Boxplot(TwoDimensional):
             "showfliers": None,
             "showmeans": None,
             "sym": None,
-            "tick_labels": None,
             "usermedians": None,
             "values": None,
-            "vert": None,
             "whis": None,
             "whiskerprops": None,
             "widths": None,
             "zorder": None,
         }
+        if __matplotlib_version_info__ >= (3, 10):
+            cls._exclusive_dict["orientation"] = "vertical"
+        else:
+            cls._exclusive_dict["vert"] = None
+        if __matplotlib_version_info__ >= (3, 9):
+            cls._exclusive_dict["tick_labels"] = None
+        else:
+            cls._exclusive_dict["labels"] = None
         cls._default_dict = cls._exclusive_dict | _TWODIMENSIONAL_PROPERTY_DICT
         return cls
 
@@ -57,11 +69,11 @@ class Boxplot(TwoDimensional):
     def _graph_draw(self, kw):
         self._set_style()
         values = kw["values"]
-        if values is None:
+        if values is None or not _realnumber_array(values):
             raise TypeError
-        else:
-            values = asarray(values).T
-        self._graph = self._ax.boxplot(values, **_setDefaultValues2(kw, {"values"}))
+        self._graph = self._ax.boxplot(
+            np.asarray(values).T, **_setDefaultValues2(kw, {"values"})
+        )
         if kw["label"] is not None:
             self._ax.legend()
 
@@ -73,3 +85,32 @@ class Boxplot(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    def interquartile(self):
+        return [
+            np.quantile(i, [0.25, 0.5, 0.75]) for i in self._exclusive_dict["values"]
+        ]
+
+    @property
+    def boxes(self):
+        return self._graph["boxes"]
+
+    @property
+    def whiskers(self):
+        return self._graph["whiskers"]
+
+    @property
+    def medians(self):
+        return self._graph["medians"]
+
+    @property
+    def caps(self):
+        return self._graph["caps"]
+
+    @property
+    def means(self):
+        return self._graph["means"]
+
+    @property
+    def fliers(self):
+        return self._graph["fliers"]

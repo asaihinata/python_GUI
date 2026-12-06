@@ -1,3 +1,8 @@
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.hist2d.html
+"""
+
 from numpy import mean
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
@@ -16,6 +21,7 @@ class Hexbin(TwoDimensional):
             "alpha": None,
             "bins": None,
             "C": None,
+            "color": None,
             "cmap": None,
             "colorizer": None,
             "edgecolors": "face",

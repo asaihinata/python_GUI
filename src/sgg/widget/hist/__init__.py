@@ -6,6 +6,7 @@ References:
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg.version import __matplotlib_version_info__
 
 __all__ = ("Hist",)
 
@@ -19,7 +20,6 @@ class Hist(TwoDimensional):
             "align": "mid",
             "bins": 10,
             "bottom": 0,
-            "color": None,
             "cumulative": False,
             "density": False,
             "histtype": "bar",
@@ -32,6 +32,8 @@ class Hist(TwoDimensional):
             "values": None,
             "weights": None,
         }
+        if __matplotlib_version_info__ >= (3, 10):
+            cls._exclusive_dict.update({"color": None, "hatch": None})
         cls._default_dict = cls._exclusive_dict | _TWODIMENSIONAL_PROPERTY_DICT
         return cls
 

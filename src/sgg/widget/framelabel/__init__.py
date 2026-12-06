@@ -26,7 +26,7 @@ class FrameLabel(tklabelframe):
             "pady": 0,
             "relief": "groove",
             "takefocus": 0,
-            "title": ""
+            "title": "",
         }
         return cls
 

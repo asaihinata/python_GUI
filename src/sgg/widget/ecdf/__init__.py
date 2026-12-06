@@ -1,3 +1,8 @@
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.ecdf.html
+"""
+
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
@@ -11,6 +16,7 @@ class Ecdf(TwoDimensional):
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
         cls._exclusive_dict = {
+            "alpha": 1,
             "complementary": False,
             "compress": False,
             "label": None,
@@ -43,3 +49,12 @@ class Ecdf(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    def get_xydata(self):
+        return self._graph.get_xydata()
+
+    def get_xdata(self):
+        return self._graph.get_xdata()
+
+    def get_ydata(self):
+        return self._graph.get_ydata()
