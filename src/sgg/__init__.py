@@ -4,8 +4,7 @@ from sgg.font import TKFont
 from sgg.popup import (Popup, PopupError, PopupInformation, PopupQuestion,
                        PopupWarning)
 from sgg.style import Cursor, Marker
-from sgg.version import (__matplotlib_version_info__, __version__,
-                         __version_info__)
+from sgg.version import __version__, __version_info__, _check_module_versions
 from sgg.widget import *
 
 
@@ -236,11 +235,10 @@ class gui:
     def Waterfall(**kw):
         return {"type": "Waterfall", "kw": kw}
 
-    if __matplotlib_version_info__ >= (3, 11):
-
-        @staticmethod
-        def GroupBar(**kw):
-            return {"type": "GroupBar", "kw": kw}
+    @staticmethod
+    def GroupBar(**kw):
+        _check_module_versions("matplotlib", "3.11")
+        return {"type": "GroupBar", "kw": kw}
 
     @staticmethod
     def DPlot(**kw):

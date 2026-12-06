@@ -1,25 +1,39 @@
-"""インストール済みの`sgg`のより詳細なバージョン情報を表示するモジュール"""
+"""`sgg`のバージョンやライブラリのバージョンのに関する処理を行うモジュール"""
+
+__lazy_modules__ = (
+    "importlib",
+    "matplotlib",
+    "packaging",
+    "platform",
+    "tkinter",
+)
 
 from collections import namedtuple
+from importlib import import_module
 from platform import python_version
 from re import split
 from tkinter import TclVersion, TkVersion
 from typing import final
 
 from matplotlib import __version__ as __matplotlib_version__
-from numpy import __version__ as __np_version__
-from PIL import __version__ as __pil_version__
+from packaging.version import parse
+
+from sgg.exceptions import VersionError
 
 __all__ = (
     "__matplotlib_version_info__",
-    "__numpy_version_info__",
-    "__PIL_version_info__",
     "__py__version_info__",
     "__tclversion_info__",
     "__tkversion_info__",
     "__version__",
     "__version_info__",
+    "_check_module_versions",
 )
+
+
+def _check_module_versions(module, version):
+    if parse(import_module(module).__version__) < parse(version):
+        raise VersionError(f"{module}のバージョンを{version}以上にしてください")
 
 
 @final
@@ -79,5 +93,3 @@ __py__version_info__ = _version_info(python_version())
 __tkversion_info__ = _tkversion_info(TkVersion)
 __tclversion_info__ = _tkversion_info(TclVersion)
 __matplotlib_version_info__ = _version_info(__matplotlib_version__)
-__numpy_version_info__ = _version_info(__np_version__)
-__PIL_version_info__ = _version_info(__pil_version__)

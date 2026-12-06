@@ -2,9 +2,8 @@ from tkinter import Canvas, Misc, Tk, Wm
 from tkinter.ttk import Scrollbar
 
 from sgg._graph._base import _Top_Graph
-from sgg.exceptions import VersionError
 from sgg.models import _setDefaultValues1
-from sgg.version import __matplotlib_version_info__
+from sgg.version import _check_module_versions
 from sgg.widget.askcolorbutton import AskColorButton
 from sgg.widget.askdirectorybutton import AskDirectoryButton
 from sgg.widget.askfilebutton import AskFileButton
@@ -301,10 +300,7 @@ class Window(Misc, Wm):
                 elif type_ == "Waterfall":
                     widget = Waterfall(**kw)
                 elif type_ == "GroupBar":
-                    if __matplotlib_version_info__ < (3, 11):
-                        raise VersionError(
-                            "matplotlibのバージョンを3.11以上にしてください"
-                        )
+                    _check_module_versions("matplotlib", "3.11")
                     widget = GroupBar(**kw)
                 elif type_ == "DPlot":
                     widget = DPlot(**kw)

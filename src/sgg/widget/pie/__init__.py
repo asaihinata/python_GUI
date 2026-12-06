@@ -7,9 +7,9 @@ import numpy as np
 from matplotlib.figure import Figure
 
 from sgg._graph._base import _Top_Graph
-from sgg.exceptions import FraudAxis, VersionError
+from sgg.exceptions import FraudAxis
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
-from sgg.version import __matplotlib_version_info__
+from sgg.version import __matplotlib_version_info__, _check_module_versions
 
 __all__ = ("Pie",)
 
@@ -106,10 +106,7 @@ class Pie(_Top_Graph):
         rotate=False,
         alignment="auto",
     ):
-        if __matplotlib_version_info__ < (3, 11):
-            raise VersionError(
-                "matplotlibのバージョンを3.11以降のバージョンにしてください"
-            )
+        _check_module_versions("matplotlib", "3.11")
         if not alignment in ("center", "outer", "auto"):
             alignment = "auto"
         return self._ax.pie_label(

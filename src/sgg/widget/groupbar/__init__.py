@@ -9,9 +9,9 @@ import numpy as np
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg.exceptions import FraudAxis, VersionError
+from sgg.exceptions import FraudAxis
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
-from sgg.version import __matplotlib_version_info__
+from sgg.version import _check_module_versions
 
 __all__ = ("GroupBar",)
 
@@ -20,10 +20,7 @@ class GroupBar(TwoDimensional):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
-        if __matplotlib_version_info__ < (3, 11):
-            raise VersionError(
-                "matplotlibのバージョンを3.11以降のバージョンにしてください"
-            )
+        _check_module_versions("matplotlib", "3.11")
         cls = super().__new__(cls)
         cls._exclusive_dict = {
             "bar_spacing": 0,
