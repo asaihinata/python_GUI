@@ -11,9 +11,26 @@ class Polarplot(Polar):
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
         cls._exclusive_dict = {
+            "antialiased": None,
+            "color": None,
+            "dash_capstyle": None,
+            "dash_joinstyle": None,
+            "drawstyle": None,
+            "fillstyle": None,
+            "gapcolor": None,
             "label": None,
-            "linestyle": "-",
+            "linestyle": None,
+            "linewidth": None,
             "marker": None,
+            "markeredgecolor": None,
+            "markeredgewidth": None,
+            "markerfacecolor": None,
+            "markerfacecoloralt": "none",
+            "markersize": None,
+            "markevery": None,
+            "pickradius": 5,
+            "solid_capstyle": None,
+            "solid_joinstyle": None,
             "x": None,
             "y": None,
         }

@@ -19,12 +19,15 @@ class Radarfill(Radar):
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
         cls._exclusive_dict = {
-            "value": None,
             "alpha": 1,
+            "color": None,
             "fill": True,
+            "hatch": None,
             "label": None,
             "linestyle": None,
             "linewidth": None,
+            "value": None,
+            "zorder": None,
         }
         cls._default_dict = cls._exclusive_dict | _RADAR_PROPERTY_DICT
         return cls

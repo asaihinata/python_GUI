@@ -84,17 +84,20 @@ class Polarscatter(Polar):
         x, y = self.coordinate()
         poly_func = np.poly1d(np.polyfit(x, y, deg=deg))
         x_smooth = np.linspace(x.min(), x.max(), 100)
-        dicts = {
-            "alpha": None,
-            "color": None,
-            "linestyle": "-",
-            "linewidth": None,
-            "marker": None,
-            "markeredgecolor": None,
-            "markeredgewidth": None,
-            "markerfacecolor": None,
-            "markerfacecoloralt": None,
-            "markersize": None,
-            "zorder": None,
-        }
-        return self._ax.plot(x_smooth, poly_func(x_smooth), **_update_dict(dicts, kw))
+        dicts = _update_dict(
+            {
+                "alpha": None,
+                "color": None,
+                "linestyle": "-",
+                "linewidth": None,
+                "marker": None,
+                "markeredgecolor": None,
+                "markeredgewidth": None,
+                "markerfacecolor": None,
+                "markerfacecoloralt": None,
+                "markersize": None,
+                "zorder": None,
+            },
+            kw,
+        )
+        return self._ax.plot(x_smooth, poly_func(x_smooth), **dicts)

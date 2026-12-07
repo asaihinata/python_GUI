@@ -24,7 +24,6 @@ class ThreeDimensional(_Top_Graph, _AXES3D):
             "grid_linestyle": "--",
             "grid_linewidth": 0.7,
             "grid_which": "major",
-            "linewidth": 0.0,
             "title": None,
             "xlabel": None,
             "ylabel": None,
@@ -59,6 +58,9 @@ class ThreeDimensional(_Top_Graph, _AXES3D):
         ax.set_xlabel(dicts["xlabel"])
         ax.set_ylabel(dicts["ylabel"])
         ax.set_zlabel(dicts["zlabel"])
+
+    def disable_mouse_rotation(self):
+        self._ax.disable_mouse_rotation()
 
     def view_init(
         self, elev=None, azim=None, roll=None, vertical_axis="z", share=False

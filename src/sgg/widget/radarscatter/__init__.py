@@ -3,7 +3,7 @@
 
 References:
     https://matplotlib.org/stable/gallery/specialty_plots/radar_chart.html
-    https://matplotlib.org/stable/plot_types/basic/scatter_plot.html
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.scatter.html
 """
 
 import numpy as np
@@ -21,9 +21,19 @@ class Radarscatter(Radar):
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
         cls._exclusive_dict = {
-            "value": None,
+            "alpha": None,
+            "c": None,
+            "cmap": None,
+            "colorizer": None,
+            "edgecolors": None,
             "label": None,
+            "linewidths": None,
             "marker": None,
+            "norm": None,
+            "plotnonfinite": False,
+            "value": None,
+            "vmax": None,
+            "vmin": None,
         }
         cls._default_dict = cls._exclusive_dict | _RADAR_PROPERTY_DICT
         return cls
