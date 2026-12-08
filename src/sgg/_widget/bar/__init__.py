@@ -1,0 +1,34 @@
+from sgg.version import _check_module_versions
+
+__all__ = ("_Bar",)
+
+
+class _Bar:
+    def bar_label(
+        self, labels=None, *, fmt="%g", label_type="edge", padding=0, **kwargs
+    ):
+        if label_type not in ("edge", "center"):
+            label_type = "edge"
+        return self._ax.bar_label(
+            self._graph,
+            labels,
+            fmt=fmt,
+            label_type=label_type,
+            padding=padding,
+            **kwargs,
+        )
+
+    @property
+    def bottoms(self):
+        _check_module_versions("matplotlib", "3.11")
+        return self._graph.bottoms
+
+    @property
+    def tops(self):
+        _check_module_versions("matplotlib", "3.11")
+        return self._graph.tops
+
+    @property
+    def position_centers(self):
+        _check_module_versions("matplotlib", "3.11")
+        return self._graph.position_centers

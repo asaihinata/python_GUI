@@ -5,13 +5,14 @@ References:
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
+from sgg._widget.hist import _Hist
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 from sgg.version import __matplotlib_version_info__
 
 __all__ = ("Hist",)
 
 
-class Hist(TwoDimensional):
+class Hist(TwoDimensional, _Hist):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -59,15 +60,3 @@ class Hist(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
-
-    @property
-    def n(self):
-        return self._graph[0]
-
-    @property
-    def bin(self):
-        return self._graph[1]
-
-    @property
-    def patches(self):
-        return self._graph[2]

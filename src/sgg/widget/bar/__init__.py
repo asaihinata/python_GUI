@@ -6,13 +6,13 @@ References:
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
+from sgg._widget.bar import _Bar
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
-from sgg.version import _check_module_versions
 
 __all__ = ("Bar",)
 
 
-class Bar(TwoDimensional):
+class Bar(TwoDimensional, _Bar):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -57,18 +57,3 @@ class Bar(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
-
-    @property
-    def bottoms(self):
-        _check_module_versions("matplotlib", "3.11")
-        return self._graph.bottoms
-
-    @property
-    def tops(self):
-        _check_module_versions("matplotlib", "3.11")
-        return self._graph.tops
-
-    @property
-    def position_centers(self):
-        _check_module_versions("matplotlib", "3.11")
-        return self._graph.position_centers

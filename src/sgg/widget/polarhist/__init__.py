@@ -1,11 +1,12 @@
 from sgg._constant import _POLAR_PROPERTY_DICT
 from sgg._graph.base.polar import Polar
+from sgg._widget.hist import _Hist
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("Polarhist",)
 
 
-class Polarhist(Polar):
+class Polarhist(Polar, _Hist):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -19,7 +20,6 @@ class Polarhist(Polar):
             "density": False,
             "histtype": "bar",
             "label": None,
-            "log": False,
             "range": None,
             "rwidth": None,
             "stacked": False,

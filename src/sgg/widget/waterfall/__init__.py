@@ -8,13 +8,14 @@ import numpy as np
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
+from sgg._widget.bar import _Bar
 from sgg.exceptions import FraudAxis
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("Waterfall",)
 
 
-class Waterfall(TwoDimensional):
+class Waterfall(TwoDimensional, _Bar):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -75,20 +76,6 @@ class Waterfall(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
-
-    def bar_label(
-        self, labels=None, *, fmt="%g", label_type="edge", padding=0, **kwargs
-    ):
-        if label_type not in ("edge", "center"):
-            label_type = "edge"
-        return self._ax.bar_label(
-            self._graph,
-            labels,
-            fmt=fmt,
-            label_type=label_type,
-            padding=padding,
-            **kwargs,
-        )
 
     def sum(self):
         return np.sum(self._y)
