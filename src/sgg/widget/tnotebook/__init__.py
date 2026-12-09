@@ -1,11 +1,11 @@
-from tkinter.ttk import Notebook as ttknotebook
+from tkinter.ttk import Notebook
 
 from sgg.models import _setDefaultValues1
 
 __all__ = ("TNotebook",)
 
 
-class TNotebook(ttknotebook):
+class TNotebook(Notebook):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

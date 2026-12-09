@@ -1,11 +1,11 @@
-from tkinter.ttk import LabelFrame as ttklabelframe
+from tkinter.ttk import LabelFrame
 
 from sgg.models import _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("TFrameLabel",)
 
 
-class TFrameLabel(ttklabelframe):
+class TFrameLabel(LabelFrame):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

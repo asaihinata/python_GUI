@@ -1,4 +1,4 @@
-from tkinter.ttk import Button as ttkbutton
+from tkinter.ttk import Button
 
 from sgg._widget.askbtn import _Ask_Color_Btn
 from sgg.dialog.chooser import AskColor
@@ -7,7 +7,7 @@ from sgg.models import _delete_keys, _setDefaultValues1, _setDefaultValues2
 __all__ = ("TAskColorButton",)
 
 
-class TAskColorButton(ttkbutton, _Ask_Color_Btn):
+class TAskColorButton(Button, _Ask_Color_Btn):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

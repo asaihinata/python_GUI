@@ -6,14 +6,11 @@ __all__ = ("TimeZoneList",)
 class TimeZoneList:
     __slots__ = ("_set",)
 
-    def __new__(cls, *, sort=None):
+    def __new__(cls, *, sort=False):
         cls = super().__new__(cls)
         if not isinstance(sort, bool):
             sort = False
-        if sort:
-            cls._set = sorted(available_timezones())
-        else:
-            cls._set = available_timezones()
+        cls._set = sorted(available_timezones()) if sort else available_timezones()
         return cls
 
     def __iter__(self):

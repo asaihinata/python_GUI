@@ -1,10 +1,35 @@
 from tkinter import Text as tktext
 
-from numpy import ndarray
+import numpy as np
+from numpy.strings import add
 
-from sgg.models import _setDefaultValues1, _setDefaultValues2
+from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
-__all__ = ("Text",)
+__all__ = ("Text", "TextInsert")
+
+
+class TextInsert:
+    def __init__(self, text, /):
+        if np.isscalar(text):
+            text = np.asarray([text], dtype=np.str_)
+        else:
+            text = np.asarray(text, dtype=np.str_)
+        self._text = np.concatenate([add(text[:-1], "\n"), text[-1:]]).tolist()
+
+    def __iter__(self):
+        return iter(self._text)
+
+    def __len__(self):
+        return len(self._text)
+
+    def __contains__(self, key):
+        return key in self._text
+
+    def __reversed__(self):
+        return reversed(self._text)
+
+    def __mul__(self, value):
+        return TextInsert(self._text * value)
 
 
 class Text(tktext):
@@ -65,11 +90,20 @@ class Text(tktext):
         self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
         super().__init__(master, **_setDefaultValues2(self._default_dict, {"text"}))
         text = self._default_dict["text"]
-        if isinstance(text, list | tuple | range | ndarray):
-            for i in reversed(text):
-                self.insert("1.0", i)
-        else:
-            self.insert("1.0", text)
+        for i in reversed(TextInsert(text)):
+            self.insert("1.0", i)
+
+    def configure(self, cnf={}, **kw):
+        if not cnf and not kw:
+            return super().configure()
+        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
+        super().configure(_setDefaultValues2(self._default_dict, {"text"}))
+        text = self._default_dict["text"]
+        self.all_clear()
+        for i in reversed(TextInsert(text)):
+            self.insert("1.0", i)
+
+    config = configure
 
     def all_clear(self):
         self.delete("1.0", "end")

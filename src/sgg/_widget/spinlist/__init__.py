@@ -31,5 +31,7 @@ class _Spinlist:
         return reversed(self._value)
 
     def _val_check(self):
-        if not isinstance(self._value, list | tuple):
+        if self._value is None:
             raise NameError("値が存在しません")
+        if not isinstance(self._value, list | tuple):
+            raise TypeError("値の型が不正です")

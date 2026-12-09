@@ -1,12 +1,12 @@
 from tkinter import Variable
-from tkinter.ttk import Label as ttklabel
+from tkinter.ttk import Label
 
 from sgg.models import _setDefaultValues1
 
 __all__ = ("TLabel",)
 
 
-class TLabel(ttklabel):
+class TLabel(Label):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

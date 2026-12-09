@@ -82,7 +82,7 @@ class Radiobutton(tkradiobutton):
         if not cnf and not kw:
             return super().configure()
         self._default_dict = _update_dict(self._default_dict, cnf | kw)
-        return super().configure(
+        super().configure(
             command=lambda x=self._default_dict["command"]: _do_func(x),
             **_setDefaultValues2(
                 self._default_dict, {"command", "group", "value", "variable"}

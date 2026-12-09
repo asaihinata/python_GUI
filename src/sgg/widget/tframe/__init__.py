@@ -1,11 +1,11 @@
-from tkinter.ttk import Frame as ttkframe
+from tkinter.ttk import Frame
 
 from sgg.models import _setDefaultValues1
 
 __all__ = ("TFrame",)
 
 
-class TFrame(ttkframe):
+class TFrame(Frame):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

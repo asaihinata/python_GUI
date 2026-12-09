@@ -12,7 +12,7 @@ from collections import namedtuple
 from importlib import import_module
 from platform import python_version
 from re import split
-from tkinter import TclVersion, TkVersion
+from tkinter import Tcl, TclVersion, TkVersion
 from typing import final
 
 from matplotlib import __version__ as __matplotlib_version__
@@ -22,7 +22,8 @@ from sgg.exceptions import VersionError
 
 __all__ = (
     "__matplotlib_version_info__",
-    "__py__version_info__",
+    "__py_version_info__",
+    "__tk_version_info__",
     "__tclversion_info__",
     "__tkversion_info__",
     "__version__",
@@ -89,7 +90,8 @@ TkVersionInfo = namedtuple("TkVersionInfo", "major, minor")
 
 __version__ = "0.0.0"
 __version_info__ = _version_info(__version__)
-__py__version_info__ = _version_info(python_version())
+__py_version_info__ = _version_info(python_version())
+__tk_version_info__ = _version_info(Tcl().eval("info patchlevel"))
 __tkversion_info__ = _tkversion_info(TkVersion)
 __tclversion_info__ = _tkversion_info(TclVersion)
 __matplotlib_version_info__ = _version_info(__matplotlib_version__)

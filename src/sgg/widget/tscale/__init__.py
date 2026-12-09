@@ -1,4 +1,4 @@
-from tkinter.ttk import Scale as ttkscale
+from tkinter.ttk import Scale
 
 from sgg.models import (_do_func, _setDefaultValues1, _setDefaultValues2,
                         _update_dict)
@@ -6,7 +6,7 @@ from sgg.models import (_do_func, _setDefaultValues1, _setDefaultValues2,
 __all__ = ("TScale",)
 
 
-class TScale(ttkscale):
+class TScale(Scale):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -44,7 +44,7 @@ class TScale(ttkscale):
         if not cnf and not kw:
             return super().configure()
         self._default_dict = _update_dict(self._default_dict, cnf | kw)
-        return super().configure(
+        super().configure(
             command=lambda x=self._default_dict["command"]: _do_func(x),
             **_setDefaultValues2(self._default_dict, {"command"}),
         )

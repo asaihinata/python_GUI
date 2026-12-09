@@ -1,7 +1,8 @@
 from tkinter import Listbox as tklistbox
 from tkinter import Variable
 
-from sgg.models import _setDefaultValues1, _setDefaultValues2, _to_tuple
+from sgg.models import (_setDefaultValues1, _setDefaultValues2, _to_list,
+                        _update_dict)
 
 __all__ = ("Listbox",)
 
@@ -45,9 +46,9 @@ class Listbox(tklistbox):
         self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
         values = self._default_dict["values"]
         if values is None:
-            values = ("",)
+            values = [""]
         else:
-            values = _to_tuple(values)
+            values = _to_list(values)
         super().__init__(
             master,
             listvariable=Variable(value=values),
@@ -63,6 +64,20 @@ class Listbox(tklistbox):
     def __contains__(self, items):
         return items in self.get(0, "end")
 
+    def configure(self, cnf={}, **kw):
+        if not cnf and not kw:
+            return super().configure()
+        self._default_dict = _update_dict(self._default_dict, cnf | kw)
+        values = self._default_dict.get("values")
+        if values is not None:
+            values = _to_list(values)
+        super().configure(
+            listvariable=Variable(value=values),
+            **_setDefaultValues2(self._default_dict, {"values"}),
+        )
+
+    config = configure
+
     def all_items(self):
         return self.get(0, "end")
 
@@ -72,4 +87,4 @@ class Listbox(tklistbox):
         self.config(height=self.cget("height") + add)
 
     def max_set_height(self):
-        return self.config(height=self.__len__())
+        return self.config(height=self.size())

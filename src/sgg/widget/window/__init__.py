@@ -74,7 +74,7 @@ from sgg.widget.tspinnumber import TSpinNumber
 from sgg.widget.violinplot import Violinplot
 from sgg.widget.waterfall import Waterfall
 
-__all__ = ("Window",)
+__all__ = ("Window", "quit")
 
 
 class Window(Misc, Wm):
@@ -455,3 +455,9 @@ class Window(Misc, Wm):
 
     def destroy(self):
         self._root.destroy()
+
+
+def quit(win):
+    if not isinstance(win, Window):
+        raise TypeError
+    win.quit()

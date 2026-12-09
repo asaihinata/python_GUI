@@ -1,12 +1,12 @@
 from tkinter import Variable
-from tkinter.ttk import Entry as ttkentry
+from tkinter.ttk import Entry
 
 from sgg.models import _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("TEntry",)
 
 
-class TEntry(ttkentry):
+class TEntry(Entry):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

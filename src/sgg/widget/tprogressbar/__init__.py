@@ -1,12 +1,12 @@
 from tkinter import DoubleVar, IntVar
-from tkinter.ttk import Progressbar as ttkprogressbar
+from tkinter.ttk import Progressbar
 
 from sgg.models import _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("TProgressbar",)
 
 
-class TProgressbar(ttkprogressbar):
+class TProgressbar(Progressbar):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -35,11 +35,10 @@ class TProgressbar(ttkprogressbar):
         orient = self._default_dict["orient"]
         if orient not in ("horizontal", "vertical"):
             orient = "horizontal"
-        stylename = (
-            "Horizontal.TProgressbar"
-            if orient == "horizontal"
-            else "Vertical.TProgressbar"
-        )
+        if orient == "horizontal":
+            stylename = "Horizontal.TProgressbar"
+        else:
+            stylename = "Horizontal.TProgressbar"
         super().__init__(
             master,
             variable=self._variable,

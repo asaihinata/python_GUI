@@ -52,7 +52,7 @@ class TSpinlist(Spinbox, _Spinlist):
             return super().configure()
         self._default_dict = _update_dict(self._default_dict, cnf | kw)
         self._value = _to_array(self._default_dict["values"])
-        return super().configure(
+        super().configure(
             values=self._value,
             command=lambda x=self._default_dict["command"]: _do_func(x),
             **_setDefaultValues2(self._default_dict, {"command", "values"}),

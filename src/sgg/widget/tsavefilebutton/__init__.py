@@ -1,4 +1,4 @@
-from tkinter.ttk import Button as ttkbutton
+from tkinter.ttk import Button
 
 from sgg._widget.askbtn import _Ask_File_Btn
 from sgg.dialog.saveasfile import AskSaveAsFilename
@@ -7,7 +7,7 @@ from sgg.models import _delete_keys, _setDefaultValues1
 __all__ = ("TSaveFileButton",)
 
 
-class TSaveFileButton(ttkbutton, _Ask_File_Btn):
+class TSaveFileButton(Button, _Ask_File_Btn):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

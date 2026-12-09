@@ -1,4 +1,4 @@
-from tkinter.ttk import Button as ttkbutton
+from tkinter.ttk import Button
 
 from sgg._widget.askbtn import _Ask_Directory_Btn
 from sgg.dialog.opendirectory import AskDirectoryname
@@ -7,7 +7,7 @@ from sgg.models import _delete_keys, _setDefaultValues1
 __all__ = ("TAskDirectoryButton",)
 
 
-class TAskDirectoryButton(ttkbutton, _Ask_Directory_Btn):
+class TAskDirectoryButton(Button, _Ask_Directory_Btn):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

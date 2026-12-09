@@ -1,6 +1,6 @@
 from pathlib import Path
 from tkinter import PhotoImage
-from tkinter.ttk import Label as ttklabel
+from tkinter.ttk import Label
 
 from PIL.Image import open
 from PIL.ImageTk import PhotoImage
@@ -11,7 +11,7 @@ from sgg.models import _setDefaultValues1, _setDefaultValues2
 __all__ = ("TImage",)
 
 
-class TImage(ttklabel, _Image):
+class TImage(Label, _Image):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
