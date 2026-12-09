@@ -1,3 +1,8 @@
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.errorbar.html
+"""
+
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
@@ -23,6 +28,13 @@ class Errorbar(TwoDimensional):
             "linestyle": "none",
             "lolims": False,
             "uplims": False,
+            "marker": None,
+            "markeredgecolor": None,
+            "markeredgewidth": None,
+            "markerfacecolor": None,
+            "markerfacecoloralt": None,
+            "markersize": None,
+            "markevery": None,
             "x": None,
             "xerr": None,
             "xlolims": False,
@@ -59,3 +71,15 @@ class Errorbar(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    @property
+    def has_xerr(self):
+        return self._graph.has_xerr
+
+    @property
+    def has_yerr(self):
+        return self._graph.has_yerr
+
+    @property
+    def lines(self):
+        return self._graph.lines

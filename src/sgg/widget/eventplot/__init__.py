@@ -1,3 +1,8 @@
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.eventplot.html
+"""
+
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
@@ -34,9 +39,8 @@ class Eventplot(TwoDimensional):
 
     def _graph_draw(self, kw):
         self._set_style()
-        self._graph = self._ax.eventplot(
-            kw["values"], **_setDefaultValues2(kw, {"values"})
-        )
+        graph = self._ax.eventplot(kw["values"], **_setDefaultValues2(kw, {"values"}))
+        self._graph = graph[0] if isinstance(graph, list) and len(graph) == 1 else graph
         if kw["label"] is not None:
             self._ax.legend()
 
@@ -48,3 +52,8 @@ class Eventplot(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    def get_positions(self):
+        if isinstance(self._graph, list):
+            return [i.get_positions() for i in self._graph]
+        return self._graph.get_positions()
