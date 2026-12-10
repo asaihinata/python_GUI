@@ -10,6 +10,7 @@ from sgg.widget import *
 _MATPLOTLIB_FONTJA_JUDGE = True
 """`matplotlib_fontja`がimportされたか判断する定数"""
 
+
 class gui:
     def __init_subclass__(cls):
         super().__init_subclass__()
@@ -293,6 +294,7 @@ class gui:
     @staticmethod
     def Polarhist(**kw):
         return {"type": "Polarhist", "kw": kw}
+
 
 def matplotlib_font_japanese():
     """
