@@ -20,7 +20,6 @@ class TLabel(Label):
             "cursor": "",
             "font": None,
             "foreground": "",
-            "image": "",
             "justify": None,
             "name": None,
             "padding": None,

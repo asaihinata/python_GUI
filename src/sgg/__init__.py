@@ -7,6 +7,8 @@ from sgg.style import Cursor, Marker
 from sgg.version import __version__, __version_info__, _check_module_versions
 from sgg.widget import *
 
+_MATPLOTLIB_FONTJA_JUDGE = True
+"""`matplotlib_fontja`がimportされたか判断する定数"""
 
 class gui:
     def __init_subclass__(cls):
@@ -236,6 +238,10 @@ class gui:
         return {"type": "Waterfall", "kw": kw}
 
     @staticmethod
+    def Waterfallh(**kw):
+        return {"type": "Waterfallh", "kw": kw}
+
+    @staticmethod
     def GroupBar(**kw):
         _check_module_versions("matplotlib", "3.11")
         return {"type": "GroupBar", "kw": kw}
@@ -287,3 +293,19 @@ class gui:
     @staticmethod
     def Polarhist(**kw):
         return {"type": "Polarhist", "kw": kw}
+
+def matplotlib_font_japanese():
+    """
+    `matplotlib_fontja`を使用可能にする
+
+    :raises ImportError: `matplotlib_fontja`が見つからない場合に発生させる
+    """
+    global _MATPLOTLIB_FONTJA_JUDGE
+    if _MATPLOTLIB_FONTJA_JUDGE is not None and _MATPLOTLIB_FONTJA_JUDGE:
+        try:
+            import matplotlib_fontja
+
+            _MATPLOTLIB_FONTJA_JUDGE = False
+        except ImportError as e:
+            _MATPLOTLIB_FONTJA_JUDGE = None
+            raise ImportError(e)

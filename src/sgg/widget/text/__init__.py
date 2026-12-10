@@ -3,12 +3,14 @@ from tkinter import Text as tktext
 import numpy as np
 from numpy.strings import add
 
-from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg.models import _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("Text", "TextInsert")
 
 
 class TextInsert:
+    __slots__ = ("_text",)
+
     def __init__(self, text, /):
         if np.isscalar(text):
             text = np.asarray([text], dtype=np.str_)
@@ -27,9 +29,6 @@ class TextInsert:
 
     def __reversed__(self):
         return reversed(self._text)
-
-    def __mul__(self, value):
-        return TextInsert(self._text * value)
 
 
 class Text(tktext):
@@ -90,8 +89,9 @@ class Text(tktext):
         self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
         super().__init__(master, **_setDefaultValues2(self._default_dict, {"text"}))
         text = self._default_dict["text"]
-        for i in reversed(TextInsert(text)):
-            self.insert("1.0", i)
+        if text is not None:
+            for i in reversed(TextInsert(text)):
+                self.insert("1.0", i)
 
     def configure(self, cnf={}, **kw):
         if not cnf and not kw:
@@ -99,9 +99,10 @@ class Text(tktext):
         self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
         super().configure(_setDefaultValues2(self._default_dict, {"text"}))
         text = self._default_dict["text"]
-        self.all_clear()
-        for i in reversed(TextInsert(text)):
-            self.insert("1.0", i)
+        if text is not None:
+            self.all_clear()
+            for i in reversed(TextInsert(text)):
+                self.insert("1.0", i)
 
     config = configure
 

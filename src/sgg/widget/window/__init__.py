@@ -73,6 +73,7 @@ from sgg.widget.tspinlist import TSpinlist
 from sgg.widget.tspinnumber import TSpinNumber
 from sgg.widget.violinplot import Violinplot
 from sgg.widget.waterfall import Waterfall
+from sgg.widget.waterfallh import Waterfallh
 
 __all__ = ("Window", "quit")
 
@@ -301,6 +302,8 @@ class Window(Misc, Wm):
                     widget = Ecdf(**kw)
                 elif type_ == "Waterfall":
                     widget = Waterfall(**kw)
+                elif type_ == "Waterfallh":
+                    widget = Waterfallh(**kw)
                 elif type_ == "GroupBar":
                     _check_module_versions("matplotlib", "3.11")
                     widget = GroupBar(**kw)

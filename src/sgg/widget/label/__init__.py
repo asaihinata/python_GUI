@@ -31,7 +31,6 @@ class Label(tklabel):
             "highlightbackground": None,
             "highlightcolor": None,
             "highlightthickness": 0,
-            "image": "",
             "justify": "center",
             "name": None,
             "padx": 1,
