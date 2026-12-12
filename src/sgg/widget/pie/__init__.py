@@ -109,7 +109,7 @@ class Pie(_Top_Graph):
         _check_module_versions("matplotlib", "3.11")
         if not alignment in ("center", "outer", "auto"):
             alignment = "auto"
-        return self._ax.pie_label(
+        pielabel = self._ax.pie_label(
             self._graph,
             labels,
             distance=distance,
@@ -117,3 +117,5 @@ class Pie(_Top_Graph):
             rotate=rotate,
             alignment=alignment,
         )
+        self._redraw()
+        return pielabel

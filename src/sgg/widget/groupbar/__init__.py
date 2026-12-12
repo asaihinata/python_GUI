@@ -61,10 +61,14 @@ class GroupBar(TwoDimensional):
             self._ax.legend()
 
     def bar_label(self, labels=None, *, fmt="%g", label_type="edge", padding=0, **kw):
-        for container in self._graph.bar_containers:
+        barlabel = [
             self._ax.bar_label(
                 container, labels, fmt=fmt, label_type=label_type, padding=padding, **kw
             )
+            for container in self._graph.bar_containers
+        ]
+        self._redraw()
+        return barlabel
 
     def update(self, x=None, y=None, **kw):
         self._clear()

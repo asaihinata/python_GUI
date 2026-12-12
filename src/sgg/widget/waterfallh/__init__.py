@@ -8,14 +8,14 @@ import numpy as np
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._widget.bar import _Bar
+from sgg._widget.bar import _Waterfall
 from sgg.exceptions import FraudAxis
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("Waterfallh",)
 
 
-class Waterfallh(TwoDimensional, _Bar):
+class Waterfallh(TwoDimensional, _Waterfall):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
