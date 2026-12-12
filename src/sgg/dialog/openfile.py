@@ -1,3 +1,9 @@
+"""
+References:
+    https://docs.python.org/ja/3.15/library/dialog.html#module-tkinter.filedialog
+    https://www.tcl-lang.org/man/tcl9.0/TkCmd/getOpenFile.html
+"""
+
 from os.path import split
 
 from sgg.dialog._dialog import _Dialog

@@ -1,25 +1,23 @@
+from collections.abc import Mapping
 from os.path import split
-from tkinter import _destroy_temp_root, _get_temp_root
+from tkinter import Misc, _destroy_temp_root, _get_temp_root
+from typing import Any, ClassVar
 
 __all__ = ("Dialog", "_Dialog")
 
 
 class Dialog:
-    command = None
+    command: ClassVar[str | None] = None
+    master: Misc | None
+    options: Mapping[str, Any]
 
-    def __init__(self, master=None, **options):
+    def __init__(self, master: Misc | None = None, **options: Any) -> None:
         if master is None:
             master = options.get("parent")
         self.master = master
         self.options = options
 
-    def _fixoptions(self):
-        pass
-
-    def _fixresult(self, widget, result):
-        return result
-
-    def show(self, **options):
+    def show(self, **options: Any) -> Any:
         for k, v in options.items():
             self.options[k] = v
         self._fixoptions()
@@ -33,6 +31,12 @@ class Dialog:
         finally:
             _destroy_temp_root(master)
         return s
+
+    def _fixoptions(self):
+        pass
+
+    def _fixresult(self, widget, result):
+        return result
 
     def _test_callback(self, master):
         pass

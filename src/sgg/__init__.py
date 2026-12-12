@@ -1,9 +1,7 @@
 from sgg.dialog import (AskColor, AskDirectoryname, AskOpenFilename,
                         AskSaveAsFilename)
-from sgg.font import TKFont
 from sgg.popup import (Popup, PopupError, PopupInformation, PopupQuestion,
                        PopupWarning)
-from sgg.style import Cursor, Marker
 from sgg.version import __version__, __version_info__, _check_module_versions
 from sgg.widget import *
 
@@ -291,6 +289,48 @@ class gui:
     @staticmethod
     def Polarhist(**kw):
         return {"type": "Polarhist", "kw": kw}
+
+    @staticmethod
+    def AskColor(color=None, **kw):
+        return AskColor(color, **kw)
+
+    @staticmethod
+    def AskDirectoryname(**kw):
+        return AskDirectoryname(**kw)
+
+    @staticmethod
+    def AskOpenFilename(**kw):
+        return AskOpenFilename(**kw)
+
+    @staticmethod
+    def AskSaveAsFilename(**kw):
+        return AskSaveAsFilename(**kw)
+
+    @staticmethod
+    def Popup(
+        title=None, message=None, *, detail=None, icon=None, type=None, default=None
+    ):
+        return Popup(
+            title, message, detail=detail, icon=icon, type=type, default=default
+        )
+
+    @staticmethod
+    def PopupInformation(title="Information", message="Information", *, detail=None):
+        return PopupInformation(title, message, detail=detail)
+
+    @staticmethod
+    def PopupWarning(title="Warning", message="Warning", *, detail=None):
+        return PopupWarning(title, message, detail=detail)
+
+    @staticmethod
+    def PopupError(title="Error", message="Error", *, detail=None):
+        return PopupError(title, message, detail=detail)
+
+    @staticmethod
+    def PopupQuestion(
+        title="Question", message="Question", *, detail=None, default="yes"
+    ):
+        return PopupQuestion(title, message, detail=detail, default=default)
 
 
 class matplotlib_font_japanese:

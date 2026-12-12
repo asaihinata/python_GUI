@@ -1,3 +1,9 @@
+"""
+References:
+    https://docs.python.org/ja/3.15/library/tkinter.colorchooser.html
+    https://www.tcl-lang.org/man/tcl9.0/TkCmd/chooseColor.html
+"""
+
 from sgg.dialog._dialog import Dialog
 
 __all__ = ("AskColor",)
