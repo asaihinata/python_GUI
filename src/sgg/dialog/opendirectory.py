@@ -26,9 +26,9 @@ class Directory(Dialog):
 class AskDirectoryname:
     __slots__ = ("_path",)
 
-    def __new__(cls, **options):
+    def __new__(cls, **kwargs):
         cls = super().__new__(cls)
-        cls._path = Directory(**options).show()
+        cls._path = Directory(**kwargs).show()
         return cls
 
     def __str__(self):

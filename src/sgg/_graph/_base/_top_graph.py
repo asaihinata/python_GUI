@@ -38,8 +38,13 @@ class _Top_Graph:
             loc = "center"
         return self._ax.get_title(loc)
 
-    def set_title(self, label, fontdict=None, loc=None, pad=None, *, y=None, **kw):
-        return self._ax.set_title(label, fontdict, loc, pad, y=y, **kw)
+    def set_title(self, label, fontdict=None, loc=None, pad=None, *, y=None, **kwargs):
+        return self._ax.set_title(label, fontdict, loc, pad, y=y, **kwargs)
+
+    def legend(self, **kwargs):
+        legend = self._ax.legend(**kwargs)
+        self._redraw()
+        return legend
 
     @property
     def graph(self):
@@ -75,8 +80,8 @@ class _Top_Graph:
         self._canvas = self._widget.get_tk_widget()
         return self._canvas
 
-    def configure(self, cnf=None, **kw):
-        return self._canvas.configure(cnf=cnf, **kw)
+    def configure(self, cnf=None, **kwargs):
+        return self._canvas.configure(cnf=cnf, **kwargs)
 
     config = configure
 

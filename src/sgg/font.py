@@ -22,7 +22,7 @@ class TKFont(Font):
         "overstrike": False,
     }
 
-    def __init__(self, root=None, font=None, name=None, **options):
+    def __init__(self, root=None, font=None, name=None, **kwargs):
         if isinstance(font, FontProperties):
             self._set_font(root, font, name)
         elif isinstance(font, Path):
@@ -30,7 +30,7 @@ class TKFont(Font):
         elif isinstance(font, Font):
             super().__init__(root=root, font=font, name=name)
         else:
-            self._default_dict = _setDefaultValues1(self._default_dict, options)
+            self._default_dict = _setDefaultValues1(self._default_dict, kwargs)
             if isinstance(font, tuple):
                 default = ("メイリオ", 12, "normal", "roman", False, False)
                 font = font + default[len(font) :]

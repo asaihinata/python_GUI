@@ -29,9 +29,9 @@ class Open(_Dialog):
 class AskOpenFilename:
     __slots__ = ("_path",)
 
-    def __new__(cls, **options):
+    def __new__(cls, **kwargs):
         cls = super().__new__(cls)
-        cls._path = Open(**options).show()
+        cls._path = Open(**kwargs).show()
         return cls
 
     def __str__(self):

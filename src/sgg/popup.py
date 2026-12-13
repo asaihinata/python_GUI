@@ -27,8 +27,8 @@ class _Popup:
         }
         return cls
 
-    def __init__(self, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, kw)
+    def __init__(self, **kwargs):
+        self._default_dict = _setDefaultValues1(self._default_dict, kwargs)
         self._select = Message(**self._default_dict).show()
 
     def __str__(self):

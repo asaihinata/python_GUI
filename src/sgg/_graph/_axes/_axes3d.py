@@ -30,8 +30,8 @@ class _AXES3D(_AXES):
     def ax(self) -> Axes3D:
         return self._ax
 
-    def grid(self, visible=None, **kw):
-        self._ax.grid(visible, **kw)
+    def grid(self, visible=None, **kwargs):
+        self._ax.grid(visible, **kwargs)
 
     # x軸
     def set_xlim(
@@ -120,23 +120,23 @@ class _AXES3D(_AXES):
     def get_zbound(self):
         return self._ax.get_zbound()
 
-    def set_zlabel(self, label, fontdict=None, labelpad=None, *, loc=None, **kw):
-        self._ax.set_zlabel(label, fontdict, labelpad, loc=loc, **kw)
+    def set_zlabel(self, label, fontdict=None, labelpad=None, *, loc=None, **kwargs):
+        self._ax.set_zlabel(label, fontdict, labelpad, loc=loc, **kwargs)
         self._redraw()
 
     def get_zlabel(self):
         return self._ax.get_zlabel()
 
-    def set_zticks(self, ticks, labels=None, *, minor=False, **kw):
-        self._ax.set_zticks(ticks, labels=labels, minor=minor, **kw)
+    def set_zticks(self, ticks, labels=None, *, minor=False, **kwargs):
+        self._ax.set_zticks(ticks, labels=labels, minor=minor, **kwargs)
         self._redraw()
 
     def get_zticks(self, *, minor=False):
         return self._ax.get_zticks(minor=minor)
 
-    def set_zscale(self, value, **kw):
+    def set_zscale(self, value, **kwargs):
         if value in _SCALE_TUPLE or isinstance(value, ScaleBase):
-            self._ax.set_zscale(value, **kw)
+            self._ax.set_zscale(value, **kwargs)
             self._redraw()
 
     def get_zscale(self):

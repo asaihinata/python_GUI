@@ -6,10 +6,10 @@ __all__ = ("_Ask_Color_Btn", "_Ask_File_Btn", "_Ask_Directory_Btn")
 
 
 class _Ask_Btn_base:
-    def configure(self, cnf={}, **kw):
-        if not cnf and not kw:
+    def configure(self, cnf={}, **kwargs):
+        if not cnf and not kwargs:
             return super().configure()
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
+        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kwargs)
         self._exclusive_dict = _setDefaultValues1(
             self._exclusive_dict, self._default_dict
         )

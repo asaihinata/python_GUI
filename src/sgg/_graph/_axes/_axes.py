@@ -29,8 +29,8 @@ class _AXES:
     def ax(self) -> Axes:
         return self._ax
 
-    def grid(self, visible=None, which="major", axis="both", **kw):
-        self._ax.grid(visible, which, axis, **kw)
+    def grid(self, visible=None, which="major", axis="both", **kwargs):
+        self._ax.grid(visible, which, axis, **kwargs)
 
     # x軸
     def set_xlim(self, min=None, max=None, *, emit=True, auto=False):
@@ -47,23 +47,23 @@ class _AXES:
     def get_xbound(self):
         return self._ax.get_xbound()
 
-    def set_xlabel(self, label, fontdict=None, labelpad=None, *, loc=None, **kw):
-        self._ax.set_xlabel(label, fontdict, labelpad, loc=loc, **kw)
+    def set_xlabel(self, label, fontdict=None, labelpad=None, *, loc=None, **kwargs):
+        self._ax.set_xlabel(label, fontdict, labelpad, loc=loc, **kwargs)
         self._redraw()
 
     def get_xlabel(self):
         return self._ax.get_xlabel()
 
-    def set_xticks(self, ticks, labels=None, *, minor=False, **kw):
-        self._ax.set_xticks(ticks, labels=labels, minor=minor, **kw)
+    def set_xticks(self, ticks, labels=None, *, minor=False, **kwargs):
+        self._ax.set_xticks(ticks, labels=labels, minor=minor, **kwargs)
         self._redraw()
 
     def get_xticks(self, *, minor=False):
         return self._ax.get_xticks(minor=minor)
 
-    def set_xscale(self, value, **kw):
+    def set_xscale(self, value, **kwargs):
         if value in _SCALE_TUPLE or isinstance(value, ScaleBase):
-            self._ax.set_xscale(value, **kw)
+            self._ax.set_xscale(value, **kwargs)
             self._redraw()
 
     def get_xscale(self):
@@ -307,23 +307,23 @@ class _AXES:
     def get_ybound(self):
         return self._ax.get_ybound()
 
-    def set_ylabel(self, label, fontdict=None, labelpad=None, *, loc=None, **kw):
-        self._ax.set_ylabel(label, fontdict, labelpad, loc=loc, **kw)
+    def set_ylabel(self, label, fontdict=None, labelpad=None, *, loc=None, **kwargs):
+        self._ax.set_ylabel(label, fontdict, labelpad, loc=loc, **kwargs)
         self._redraw()
 
     def get_ylabel(self):
         return self._ax.get_ylabel()
 
-    def set_yticks(self, ticks, labels=None, *, minor=False, **kw):
-        self._ax.set_yticks(ticks, labels=labels, minor=minor, **kw)
+    def set_yticks(self, ticks, labels=None, *, minor=False, **kwargs):
+        self._ax.set_yticks(ticks, labels=labels, minor=minor, **kwargs)
         self._redraw()
 
     def get_yticks(self, *, minor=False):
         return self._ax.get_yticks(minor=minor)
 
-    def set_yscale(self, value, **kw):
+    def set_yscale(self, value, **kwargs):
         if value in _SCALE_TUPLE or isinstance(value, ScaleBase):
-            self._ax.set_yscale(value, **kw)
+            self._ax.set_yscale(value, **kwargs)
             self._redraw()
 
     def get_yscale(self):

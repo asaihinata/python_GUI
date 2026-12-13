@@ -31,8 +31,8 @@ class ThreeDimensional(_Top_Graph, _AXES3D):
         }
         return cls
 
-    def __init__(self, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
+    def __init__(self, cnf={}, **kwargs):
+        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kwargs)
         self._fig = Figure(
             figsize=(5, 4),
             dpi=self._default_dict["dpi"],

@@ -16,9 +16,9 @@ class SaveAs(_Dialog):
 class AskSaveAsFilename:
     __slots__ = ("_path",)
 
-    def __new__(cls, **options):
+    def __new__(cls, **kwargs):
         cls = super().__new__(cls)
-        cls._path = SaveAs(**options).show()
+        cls._path = SaveAs(**kwargs).show()
         return cls
 
     def __str__(self):

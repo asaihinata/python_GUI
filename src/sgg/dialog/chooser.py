@@ -28,8 +28,8 @@ class Chooser(Dialog):
 
 
 class AskColor:
-    def __new__(cls, color=None, **options):
+    def __new__(cls, color=None, **kwargs):
         if color:
-            options = options.copy()
-            options["initialcolor"] = color
-        return Chooser(**options).show()
+            kwargs = kwargs.copy()
+            kwargs["initialcolor"] = color
+        return Chooser(**kwargs).show()

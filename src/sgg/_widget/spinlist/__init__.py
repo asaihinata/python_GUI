@@ -3,16 +3,6 @@ from numpy import ndarray
 __all__ = ("_Spinlist", "_to_array")
 
 
-def _to_array(arr):
-    if isinstance(arr, range):
-        return list(arr)
-    elif isinstance(arr, ndarray):
-        return arr.tolist()
-    elif isinstance(arr, list | tuple):
-        return arr
-    raise TypeError
-
-
 class _Spinlist:
     def __len__(self):
         self._val_check()
@@ -35,3 +25,13 @@ class _Spinlist:
             raise NameError("値が存在しません")
         if not isinstance(self._value, list | tuple):
             raise TypeError("値の型が不正です")
+
+
+def _to_array(arr):
+    if isinstance(arr, range):
+        return list(arr)
+    elif isinstance(arr, ndarray):
+        return arr.tolist()
+    elif isinstance(arr, list | tuple):
+        return arr
+    raise TypeError
