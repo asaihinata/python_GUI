@@ -238,6 +238,10 @@ class gui:
         return {"type": "Waterfallh", "kw": kw}
 
     @staticmethod
+    def Specgram(**kw):
+        return {"type": "Specgram", "kw": kw}
+
+    @staticmethod
     def GroupBar(**kw):
         _check_module_versions("matplotlib", "3.11")
         return {"type": "GroupBar", "kw": kw}

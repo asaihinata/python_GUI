@@ -48,6 +48,7 @@ from sgg.widget.radiobutton import Radiobutton
 from sgg.widget.savefilebutton import SaveFileButton
 from sgg.widget.scale import Scale
 from sgg.widget.scatter import Scatter
+from sgg.widget.specgram import Specgram
 from sgg.widget.spinlist import Spinlist
 from sgg.widget.spinnumber import SpinNumber
 from sgg.widget.stackplot import Stackplot
@@ -304,6 +305,8 @@ class Window(Misc, Wm):
                     widget = Waterfall(**kw)
                 elif type_ == "Waterfallh":
                     widget = Waterfallh(**kw)
+                elif type_ == "Specgram":
+                    widget = Specgram(**kw)
                 elif type_ == "GroupBar":
                     _check_module_versions("matplotlib", "3.11")
                     widget = GroupBar(**kw)
