@@ -1,6 +1,6 @@
 import numpy as np
 
-__all__ = ("_to_list", "_to_tuple", "_realnumber_array")
+__all__ = ("_to_list", "_to_tuple", "_realnumber_array", "_is_array1d")
 
 
 def _to_list(arr):
@@ -27,3 +27,7 @@ def _realnumber_array(arr):
     if np.isscalar(arr):
         return False
     return np.asarray(arr).dtype.kind in ("i", "u", "f")
+
+
+def _is_array1d(arr):
+    return np.asarray(arr).ndim == 1

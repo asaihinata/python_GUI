@@ -242,6 +242,10 @@ class gui:
         return {"type": "Specgram", "kw": kw}
 
     @staticmethod
+    def HeatMap(**kw):
+        return {"type": "HeatMap", "kw": kw}
+
+    @staticmethod
     def GroupBar(**kw):
         _check_module_versions("matplotlib", "3.11")
         return {"type": "GroupBar", "kw": kw}

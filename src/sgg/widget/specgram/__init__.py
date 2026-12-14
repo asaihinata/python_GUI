@@ -62,3 +62,19 @@ class Specgram(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    @property
+    def spectrum(self):
+        return self._graph[0]
+
+    @property
+    def freqs(self):
+        return self._graph[1]
+
+    @property
+    def t(self):
+        return self._graph[2]
+
+    @property
+    def im(self):
+        return self._graph[3]

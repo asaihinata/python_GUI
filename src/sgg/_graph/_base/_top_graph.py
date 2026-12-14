@@ -46,6 +46,12 @@ class _Top_Graph:
         self._redraw()
         return legend
 
+    def delete_legend(self):
+        leg = self._ax.get_legend()
+        if leg is not None:
+            leg.remove()
+            self._redraw()
+
     @property
     def graph(self):
         return self._graph

@@ -27,6 +27,7 @@ from sgg.widget.fill_between import Fill_Between
 from sgg.widget.frame import Frame
 from sgg.widget.framelabel import FrameLabel
 from sgg.widget.groupbar import GroupBar
+from sgg.widget.heatmap import HeatMap
 from sgg.widget.hexbin import Hexbin
 from sgg.widget.hist import Hist
 from sgg.widget.hist2d import Hist2D
@@ -307,6 +308,8 @@ class Window(Misc, Wm):
                     widget = Waterfallh(**kw)
                 elif type_ == "Specgram":
                     widget = Specgram(**kw)
+                elif type_ == "HeatMap":
+                    widget = HeatMap(**kw)
                 elif type_ == "GroupBar":
                     _check_module_versions("matplotlib", "3.11")
                     widget = GroupBar(**kw)
