@@ -3,18 +3,20 @@ from typing import Self, overload
 from numpy import floating, integer
 
 __all__ = ("Color",)
-type Type_Int = int | integer
-type Type_Real = int | integer | float | floating
 
 class Color:
     __slots__ = ("r", "g", "b", "a")
     @overload
     def __new__(cls, r: str) -> Self: ...
     @overload
-    def __new__(cls, r: Type_Int, g: Type_Int, b: Type_Int) -> Self: ...
+    def __new__(cls, r: int | integer, g: int | integer, b: int | integer) -> Self: ...
     @overload
     def __new__(
-        cls, r: Type_Int, g: Type_Int, b: Type_Int, a: Type_Real = ...
+        cls,
+        r: int | integer,
+        g: int | integer,
+        b: int | integer,
+        a: int | integer | float | floating = ...,
     ) -> Self: ...
     def __repr__(self) -> str: ...
     def __str__(self) -> str: ...
