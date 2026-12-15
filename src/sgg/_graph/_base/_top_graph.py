@@ -34,12 +34,14 @@ class _Top_Graph:
         return self._ax
 
     def get_title(self, loc="center"):
-        if not loc.lower() in ("left", "center", "right"):
-            loc = "center"
-        return self._ax.get_title(loc)
+        return self._ax.get_title(
+            loc if loc.lower() in ("left", "center", "right") else "center"
+        )
 
     def set_title(self, label, fontdict=None, loc=None, pad=None, *, y=None, **kwargs):
-        return self._ax.set_title(label, fontdict, loc, pad, y=y, **kwargs)
+        title = self._ax.set_title(label, fontdict, loc, pad, y=y, **kwargs)
+        self._redraw()
+        return title
 
     def legend(self, **kwargs):
         legend = self._ax.legend(**kwargs)

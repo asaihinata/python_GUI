@@ -1,9 +1,9 @@
 from sgg.version import _check_module_versions
 
-__all__ = ("_Bar", "_Waterfall")
+__all__ = ("_Bar",)
 
 
-class _Waterfall:
+class _Bar:
     @property
     def bottoms(self):
         _check_module_versions("matplotlib", "3.11")
@@ -19,8 +19,6 @@ class _Waterfall:
         _check_module_versions("matplotlib", "3.11")
         return self._graph.position_centers
 
-
-class _Bar(_Waterfall):
     def bar_label(
         self, labels=None, *, fmt="%g", label_type="edge", padding=0, **kwargs
     ):

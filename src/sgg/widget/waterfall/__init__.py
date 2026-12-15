@@ -8,14 +8,14 @@ import numpy as np
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._widget.bar import _Waterfall
+from sgg._widget.bar import _Bar
 from sgg.exceptions import FraudAxis
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("Waterfall",)
 
 
-class Waterfall(TwoDimensional, _Waterfall):
+class Waterfall(TwoDimensional, _Bar):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -48,7 +48,7 @@ class Waterfall(TwoDimensional, _Waterfall):
         if not self._y.dtype.kind in ("b", "i", "u", "f"):
             raise TypeError
         _len = len(self._y)
-        x = np.asarray(kw["x"], dtype=str)
+        x = np.asarray(kw["x"])
         if x.ndim != 1:
             raise FraudAxis
         elif len(x) != _len:
@@ -62,7 +62,6 @@ class Waterfall(TwoDimensional, _Waterfall):
             color=color,
             **_setDefaultValues2(kw, {"x", "y", "bottom", "downcolor", "upcolor"}),
         )
-        self._ax.set_xticks(np.arange(_len), x)
         if kw["label"] is not None:
             self._ax.legend()
 

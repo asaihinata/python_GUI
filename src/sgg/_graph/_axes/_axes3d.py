@@ -32,6 +32,7 @@ class _AXES3D(_AXES):
 
     def grid(self, visible=None, **kwargs):
         self._ax.grid(visible, **kwargs)
+        self._redraw()
 
     # x軸
     def set_xlim(

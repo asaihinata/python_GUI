@@ -31,6 +31,7 @@ class _AXES:
 
     def grid(self, visible=None, which="major", axis="both", **kwargs):
         self._ax.grid(visible, which, axis, **kwargs)
+        self._redraw()
 
     # x軸
     def set_xlim(self, min=None, max=None, *, emit=True, auto=False):
