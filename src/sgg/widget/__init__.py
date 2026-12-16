@@ -27,6 +27,7 @@ from sgg.widget.image import Image
 from sgg.widget.label import Label
 from sgg.widget.listbox import Listbox
 from sgg.widget.menu import Menu
+from sgg.widget.percentagebar import PercentageBar
 from sgg.widget.pie import Pie
 from sgg.widget.plot import Plot
 from sgg.widget.polarhist import Polarhist

@@ -246,6 +246,10 @@ class gui:
         return {"type": "HeatMap", "kw": kw}
 
     @staticmethod
+    def PercentageBar(**kw):
+        return {"type": "PercentageBar", "kw": kw}
+
+    @staticmethod
     def GroupBar(**kw):
         _check_module_versions("matplotlib", "3.11")
         return {"type": "GroupBar", "kw": kw}

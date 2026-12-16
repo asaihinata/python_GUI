@@ -35,6 +35,7 @@ from sgg.widget.image import Image
 from sgg.widget.label import Label
 from sgg.widget.listbox import Listbox
 from sgg.widget.menu import Menu
+from sgg.widget.percentagebar import PercentageBar
 from sgg.widget.pie import Pie
 from sgg.widget.plot import Plot
 from sgg.widget.polarhist import Polarhist
@@ -310,6 +311,8 @@ class Window(Misc, Wm):
                     widget = Specgram(**kw)
                 elif type_ == "HeatMap":
                     widget = HeatMap(**kw)
+                elif type_ == "PercentageBar":
+                    widget = PercentageBar(**kw)
                 elif type_ == "GroupBar":
                     _check_module_versions("matplotlib", "3.11")
                     widget = GroupBar(**kw)
