@@ -21,7 +21,6 @@ class PercentageBar(TwoDimensional):
         cls = super().__new__(cls)
         cls._exclusive_dict = {
             "align": "center",
-            "bottom": None,
             "label": None,
             "width": 0.8,
             "log": False,
@@ -45,15 +44,14 @@ class PercentageBar(TwoDimensional):
         yshape = y.shape
         if y.ndim != 2:
             raise FraudAxis(2, y.ndim)
-        y = y / y.sum(axis=0, keepdims=True)
+        y = (y / y.sum(axis=1, keepdims=True)).T
+        bottom = np.zeros(yshape[0])
         label = kw.get("label", None)
-        if label is None:
-            label = [None] * yshape[0]
-        elif not np.isscalar(label):
+        if label is not None and not np.isscalar(label):
             label = np.asarray(label)
             if label.ndim != 1:
                 raise FraudAxis(1, label.ndim)
-            if yshape[0] != label.shape[0]:
+            if yshape[1] != label.shape[0]:
                 raise ValueError("'y'と'label'のサイズが合いません")
         self._graph = []
         for i, ys in enumerate(y):
@@ -61,13 +59,13 @@ class PercentageBar(TwoDimensional):
                 self._ax.bar(
                     kw["x"],
                     ys,
-                    label=label[min(i, len(label) - 1)],
-                    bottom=np.zeros(yshape[1]),
+                    label=None if label is None else label[min(i, len(label) - 1)],
+                    bottom=bottom,
                     **_setDefaultValues2(kw, {"x", "y", "bottom", "label"}),
                 )
             )
             bottom += ys
-        if np.all(np.asarray(label) == None):
+        if label is not None:
             self._ax.legend()
 
     def update(self, x=None, y=None, **kw):

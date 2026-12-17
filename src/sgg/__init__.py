@@ -250,6 +250,18 @@ class gui:
         return {"type": "PercentageBar", "kw": kw}
 
     @staticmethod
+    def PercentageBarh(**kw):
+        return {"type": "PercentageBarh", "kw": kw}
+
+    @staticmethod
+    def StackedBar(**kw):
+        return {"type": "StackedBar", "kw": kw}
+
+    @staticmethod
+    def StackedBarh(**kw):
+        return {"type": "StackedBarh", "kw": kw}
+
+    @staticmethod
     def GroupBar(**kw):
         _check_module_versions("matplotlib", "3.11")
         return {"type": "GroupBar", "kw": kw}

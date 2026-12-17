@@ -36,6 +36,7 @@ from sgg.widget.label import Label
 from sgg.widget.listbox import Listbox
 from sgg.widget.menu import Menu
 from sgg.widget.percentagebar import PercentageBar
+from sgg.widget.percentagebarh import PercentageBarh
 from sgg.widget.pie import Pie
 from sgg.widget.plot import Plot
 from sgg.widget.polarhist import Polarhist
@@ -53,6 +54,8 @@ from sgg.widget.scatter import Scatter
 from sgg.widget.specgram import Specgram
 from sgg.widget.spinlist import Spinlist
 from sgg.widget.spinnumber import SpinNumber
+from sgg.widget.stackedbar import StackedBar
+from sgg.widget.stackedbarh import StackedBarh
 from sgg.widget.stackplot import Stackplot
 from sgg.widget.stairs import Stairs
 from sgg.widget.stem import Stem
@@ -313,6 +316,12 @@ class Window(Misc, Wm):
                     widget = HeatMap(**kw)
                 elif type_ == "PercentageBar":
                     widget = PercentageBar(**kw)
+                elif type_ == "PercentageBarh":
+                    widget = PercentageBarh(**kw)
+                elif type_ == "StackedBar":
+                    widget = StackedBar(**kw)
+                elif type_ == "StackedBarh":
+                    widget = StackedBarh(**kw)
                 elif type_ == "GroupBar":
                     _check_module_versions("matplotlib", "3.11")
                     widget = GroupBar(**kw)
