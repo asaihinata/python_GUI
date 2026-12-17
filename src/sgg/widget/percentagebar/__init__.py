@@ -40,32 +40,41 @@ class PercentageBar(TwoDimensional):
 
     def _graph_draw(self, kw):
         self._set_style()
+        x = kw.get("x")
         y = np.asarray(kw.get("y"))
         yshape = y.shape
         if y.ndim != 2:
             raise FraudAxis(2, y.ndim)
-        y = (y / y.sum(axis=1, keepdims=True)).T
-        bottom = np.zeros(yshape[0])
-        label = kw.get("label", None)
         if label is not None and not np.isscalar(label):
             label = np.asarray(label)
             if label.ndim != 1:
                 raise FraudAxis(1, label.ndim)
-            if yshape[1] != label.shape[0]:
+            if yshape[0] != label.shape[0]:
                 raise ValueError("'y'と'label'のサイズが合いません")
-        self._graph = []
-        for i, ys in enumerate(y):
-            self._graph.append(
+        y = y / y.sum(axis=0, keepdims=True)
+        bottom = np.vstack([np.zeros(yshape[1]), np.cumsum(y, axis=0)[:-1]])
+        label = kw.get("label", None)
+        if label is None:
+            self._graph = [
                 self._ax.bar(
-                    kw["x"],
+                    x,
                     ys,
-                    label=None if label is None else label[min(i, len(label) - 1)],
-                    bottom=bottom,
-                    **_setDefaultValues2(kw, {"x", "y", "bottom", "label"}),
+                    bottom=bottom[i],
+                    **_setDefaultValues2(kw, {"x", "y", "left", "label"}),
                 )
-            )
-            bottom += ys
-        if label is not None:
+                for i, ys in enumerate(y)
+            ]
+        else:
+            self._graph = [
+                self._ax.bar(
+                    x,
+                    ys,
+                    bottom=bottom[i],
+                    label=label[i],
+                    **_setDefaultValues2(kw, {"x", "y", "left", "label"}),
+                )
+                for i, ys in enumerate(y)
+            ]
             self._ax.legend()
 
     def update(self, x=None, y=None, **kw):
