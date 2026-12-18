@@ -2,7 +2,10 @@ import numpy as np
 
 from sgg.models import _update_dict
 
-__all__ = ("_Scatter", "_Radarscatter")
+__all__ = (
+    "_Scatter",
+    "_Radarscatter"
+)
 
 
 class _Scatter:
@@ -44,6 +47,39 @@ class _Scatter:
             "zorder": None,
         }
         return self._ax.plot(x_smooth, poly_func(x_smooth), **_update_dict(dicts, kw))
+
+    def date_label(
+        self,
+        func,
+        xytext=None,
+        xycoords="data",
+        textcoords=None,
+        arrowprops=None,
+        annotation_clip=None,
+        **kwargs,
+    ):
+        """
+        References:
+            https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.annotate.html
+            https://matplotlib.org/stable/api/text_api.html#matplotlib.text.Text
+        """
+        # func:書式設定
+        x, y = self.coordinate()
+        result = [
+            self._ax.annotate(
+                func(xi, yi),
+                (xi, yi),
+                xytext=xytext,
+                xycoords=xycoords,
+                textcoords=textcoords,
+                arrowprops=arrowprops,
+                annotation_clip=annotation_clip,
+                **kwargs,
+            )
+            for xi, yi in zip(x, y)
+        ]
+        self._redraw()
+        return result
 
 
 class _Radarscatter(_Scatter):
