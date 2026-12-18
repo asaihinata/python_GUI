@@ -2,6 +2,8 @@ from inspect import stack
 from pathlib import Path
 from tkinter import Misc
 
+from matplotlib import matplotlib_fname
+
 from sgg._graph._base import _Base_Graph
 
 __all__ = ("_Top_Graph",)
@@ -33,12 +35,23 @@ class _Top_Graph:
     def ax(self):
         return self._ax
 
+    @property
+    def matplotlib_fname(self):
+        return matplotlib_fname()
+
     def get_title(self, loc="center"):
         return self._ax.get_title(
             loc if loc.lower() in ("left", "center", "right") else "center"
         )
 
-    def set_title(self, label, fontdict=None, loc=None, pad=None, *, y=None, **kwargs):
+    def set_title(
+        self, label=None, fontdict=None, loc=None, pad=None, *, y=None, **kwargs
+    ):
+        if label is None:
+            label = self._default_dict["title"]
+        if label is None:
+            raise ValueError('"title"の値がありません')
+        self._default_dict["title"] = label
         title = self._ax.set_title(label, fontdict, loc, pad, y=y, **kwargs)
         self._redraw()
         return title

@@ -42,13 +42,13 @@ class Waterfallh(TwoDimensional, _Bar):
 
     def _graph_draw(self, kw):
         self._set_style()
-        self._y = np.asarray(kw["y"])
+        self._y = np.asarray(kw.get("y"))
         if self._y.ndim != 1:
             raise FraudAxis
         if not self._y.dtype.kind in ("b", "i", "u", "f"):
             raise TypeError
         _len = len(self._y)
-        x = np.asarray(kw["x"], dtype=str)
+        x = np.asarray(kw.get("x"))
         if x.ndim != 1:
             raise FraudAxis
         elif len(x) != _len:

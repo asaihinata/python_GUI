@@ -49,8 +49,16 @@ class _AXES:
         return self._ax.get_xbound()
 
     def set_xlabel(self, label, fontdict=None, labelpad=None, *, loc=None, **kwargs):
-        self._ax.set_xlabel(label, fontdict, labelpad, loc=loc, **kwargs)
-        self._redraw()
+        if "xlabel" in self._default_dict:
+            if label is None:
+                label = self._default_dict.get("xlabel", None)
+            if label is None:
+                raise ValueError('"label"の値がありません')
+            self._default_dict["xlabel"] = label
+            self._ax.set_ylabel(label, fontdict, labelpad, loc=loc, **kwargs)
+            self._redraw()
+        else:
+            raise AttributeError("xlabelというパラメータが存在しません")
 
     def get_xlabel(self):
         return self._ax.get_xlabel()
@@ -308,9 +316,19 @@ class _AXES:
     def get_ybound(self):
         return self._ax.get_ybound()
 
-    def set_ylabel(self, label, fontdict=None, labelpad=None, *, loc=None, **kwargs):
-        self._ax.set_ylabel(label, fontdict, labelpad, loc=loc, **kwargs)
-        self._redraw()
+    def set_ylabel(
+        self, label=None, fontdict=None, labelpad=None, *, loc=None, **kwargs
+    ):
+        if "ylabel" in self._default_dict:
+            if label is None:
+                label = self._default_dict.get("ylabel", None)
+            if label is None:
+                raise ValueError('"label"の値がありません')
+            self._default_dict["ylabel"] = label
+            self._ax.set_ylabel(label, fontdict, labelpad, loc=loc, **kwargs)
+            self._redraw()
+        else:
+            raise AttributeError("ylabelというパラメータが存在しません")
 
     def get_ylabel(self):
         return self._ax.get_ylabel()

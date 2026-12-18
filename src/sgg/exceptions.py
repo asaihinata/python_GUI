@@ -27,7 +27,7 @@ class VersionError(AttributeError):
 class ArrayDTypeError(TypeError):
     """配列のデータ型が不正の場合に発生させる例外"""
 
-    __slots__ = "type_"
+    __slots__ = ("type_",)
 
     def __init__(self, type_, /):
         if isinstance(type_, type):
