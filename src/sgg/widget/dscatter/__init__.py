@@ -5,12 +5,13 @@ References:
 
 from sgg._constant import _THREEDIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.threedimensional import ThreeDimensional
+from sgg._widget.scatter import _Scatter3D
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("DScatter",)
 
 
-class DScatter(ThreeDimensional):
+class DScatter(ThreeDimensional, _Scatter3D):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -66,24 +67,3 @@ class DScatter(ThreeDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
-
-    def coordinate(self, position=None):
-        if isinstance(position, str):
-            position = position.lower()
-        if position == "x":
-            return self._graph._offsets3d[0]
-        elif position == "y":
-            return self._graph._offsets3d[1]
-        elif position == "z":
-            return self._graph._offsets3d[2]
-        else:
-            return self._graph._offsets3d
-
-    def coordinate_x(self):
-        return self.coordinate("x")
-
-    def coordinate_y(self):
-        return self.coordinate("y")
-
-    def coordinate_z(self):
-        return self.coordinate("z")

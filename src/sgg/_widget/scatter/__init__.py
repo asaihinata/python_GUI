@@ -1,11 +1,10 @@
+from types import FunctionType
+
 import numpy as np
 
 from sgg.models import _update_dict
 
-__all__ = (
-    "_Scatter",
-    "_Radarscatter"
-)
+__all__ = ("_Radarscatter", "_Scatter", "_Scatter3D")
 
 
 class _Scatter:
@@ -50,7 +49,8 @@ class _Scatter:
 
     def date_label(
         self,
-        func,
+        obj,
+        *,
         xytext=None,
         xycoords="data",
         textcoords=None,
@@ -67,7 +67,7 @@ class _Scatter:
         x, y = self.coordinate()
         result = [
             self._ax.annotate(
-                func(xi, yi),
+                obj(xi, yi) if isinstance(obj, FunctionType) else obj,
                 (xi, yi),
                 xytext=xytext,
                 xycoords=xycoords,
@@ -128,3 +128,47 @@ class _Radarscatter(_Scatter):
             return self._ax.plot(
                 x_smooth, poly_func(x_smooth), **_update_dict(dicts, kw)
             )
+
+
+class _Scatter3D:
+    def coordinate(self, position=None):
+        if isinstance(position, str):
+            position = position.lower()
+        if position == "x":
+            return self._graph._offsets3d[0]
+        elif position == "y":
+            return self._graph._offsets3d[1]
+        elif position == "z":
+            return self._graph._offsets3d[2]
+        else:
+            return self._graph._offsets3d
+
+    def coordinate_x(self):
+        return self.coordinate("x")
+
+    def coordinate_y(self):
+        return self.coordinate("y")
+
+    def coordinate_z(self):
+        return self.coordinate("z")
+
+    def date_label(self, obj, *, zdir="z", **kwargs):
+        """
+        References:
+            https://matplotlib.org/stable/api/_as_gen/mpl_toolkits.mplot3d.axes3d.Axes3D.text.html
+        """
+        # func:書式設定もしくは文字列
+        x, y, z = self.coordinate()
+        result = [
+            self._ax.text(
+                xi,
+                yi,
+                zi,
+                obj(xi, yi, zi) if isinstance(obj, FunctionType) else obj,
+                zdir=zdir,
+                **kwargs,
+            )
+            for xi, yi, zi in zip(x, y, z)
+        ]
+        self._redraw()
+        return result

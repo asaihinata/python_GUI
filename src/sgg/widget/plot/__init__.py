@@ -6,12 +6,13 @@ References:
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
+from sgg._widget.plot import _Plot
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("Plot",)
 
 
-class Plot(TwoDimensional):
+class Plot(TwoDimensional, _Plot):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

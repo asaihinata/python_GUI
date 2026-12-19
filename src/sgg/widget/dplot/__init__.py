@@ -5,12 +5,13 @@ References:
 
 from sgg._constant import _THREEDIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.threedimensional import ThreeDimensional
+from sgg._widget.plot import _Plot3D
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("DPlot",)
 
 
-class DPlot(ThreeDimensional):
+class DPlot(ThreeDimensional, _Plot3D):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):

@@ -1,11 +1,12 @@
 from sgg._constant import _POLAR_PROPERTY_DICT
 from sgg._graph.base.polar import Polar
+from sgg._widget.plot import _Plot
 from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("Polarplot",)
 
 
-class Polarplot(Polar):
+class Polarplot(Polar, _Plot):
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
