@@ -3,7 +3,7 @@ from mpl_toolkits.mplot3d import Axes3D
 
 from sgg._graph._axes import _AXES3D
 from sgg._graph._base import _Top_Graph
-from sgg.models import _setDefaultValues1
+from sgg._models import _setDefaultValues1
 
 __all__ = ("ThreeDimensional",)
 

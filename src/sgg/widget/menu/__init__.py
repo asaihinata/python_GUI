@@ -1,6 +1,6 @@
 from tkinter import Menu as tkmenu
 
-from sgg.models import _do_func, _setDefaultValues1, _setDefaultValues2
+from sgg._models import _do_func, _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("Menu",)
 

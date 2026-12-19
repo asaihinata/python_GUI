@@ -4,7 +4,7 @@ from tkinter import Misc, Tk, Wm
 from tkinter.ttk import Scrollbar
 
 from sgg._graph._base import _Top_Graph
-from sgg.models import _setDefaultValues1
+from sgg._models import _setDefaultValues1
 from sgg.version import _check_module_versions
 from sgg.widget.askcolorbutton import AskColorButton
 from sgg.widget.askdirectorybutton import AskDirectoryButton

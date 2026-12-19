@@ -4,7 +4,7 @@ from tkinter import Text as tktext
 import numpy as np
 from numpy.strings import add
 
-from sgg.models import _setDefaultValues1, _setDefaultValues2
+from sgg._models import _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("Text", "TextInsert")
 

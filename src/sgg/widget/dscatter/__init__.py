@@ -5,8 +5,8 @@ References:
 
 from sgg._constant import _THREEDIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.threedimensional import ThreeDimensional
+from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
 from sgg._widget.scatter import _Scatter3D
-from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("DScatter",)
 

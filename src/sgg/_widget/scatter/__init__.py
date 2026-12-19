@@ -2,7 +2,7 @@ from types import FunctionType
 
 import numpy as np
 
-from sgg.models import _update_dict
+from sgg._models import _update_dict
 
 __all__ = ("_Radarscatter", "_Scatter", "_Scatter3D")
 

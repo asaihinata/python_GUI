@@ -5,8 +5,8 @@ from tkinter.ttk import Label
 from PIL.Image import open
 from PIL.ImageTk import PhotoImage
 
+from sgg._models import _setDefaultValues1, _setDefaultValues2
 from sgg._widget.image import _Image
-from sgg.models import _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("TImage",)
 

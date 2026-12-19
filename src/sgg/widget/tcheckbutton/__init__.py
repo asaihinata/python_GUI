@@ -1,8 +1,8 @@
 from tkinter import BooleanVar
 from tkinter.ttk import Checkbutton
 
-from sgg.models import (_do_func, _setDefaultValues1, _setDefaultValues2,
-                        _update_dict)
+from sgg._models import (_do_func, _setDefaultValues1, _setDefaultValues2,
+                         _update_dict)
 
 __all__ = ("TCheckbutton",)
 

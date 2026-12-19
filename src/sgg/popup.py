@@ -1,5 +1,5 @@
+from sgg._models import _setDefaultValues1
 from sgg.dialog._dialog import Dialog
-from sgg.models import _setDefaultValues1
 
 __all__ = (
     "Popup",

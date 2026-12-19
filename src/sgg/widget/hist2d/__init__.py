@@ -5,7 +5,7 @@ References:
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
 
 __all__ = ("Hist2D",)
 

@@ -5,7 +5,7 @@ from tkinter.font import Font
 
 from matplotlib.font_manager import FontProperties
 
-from sgg.models import _setDefaultValues1
+from sgg._models import _setDefaultValues1
 
 __all__ = ("TKFont",)
 

@@ -1,7 +1,7 @@
 from tkinter.ttk import Scale
 
-from sgg.models import (_do_func, _setDefaultValues1, _setDefaultValues2,
-                        _update_dict)
+from sgg._models import (_do_func, _setDefaultValues1, _setDefaultValues2,
+                         _update_dict)
 
 __all__ = ("TScale",)
 

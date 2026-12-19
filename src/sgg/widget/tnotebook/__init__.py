@@ -1,6 +1,6 @@
 from tkinter.ttk import Notebook
 
-from sgg.models import _setDefaultValues1
+from sgg._models import _setDefaultValues1
 
 __all__ = ("TNotebook",)
 

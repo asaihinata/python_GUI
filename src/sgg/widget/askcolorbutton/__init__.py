@@ -1,8 +1,8 @@
 from tkinter import Button as tkbutton
 
+from sgg._models import _delete_keys, _setDefaultValues1, _setDefaultValues2
 from sgg._widget.askbtn import _Ask_Color_Btn
 from sgg.dialog.chooser import AskColor
-from sgg.models import _delete_keys, _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("AskColorButton",)
 

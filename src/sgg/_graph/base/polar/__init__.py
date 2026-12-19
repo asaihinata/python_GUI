@@ -2,7 +2,7 @@ from matplotlib.figure import Figure
 
 from sgg._graph._axes import _AXESPOLAR
 from sgg._graph._base import _Top_Graph
-from sgg.models import _setDefaultValues1
+from sgg._models import _setDefaultValues1
 
 __all__ = ("Polar",)
 

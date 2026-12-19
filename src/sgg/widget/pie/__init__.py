@@ -7,8 +7,8 @@ import numpy as np
 from matplotlib.figure import Figure
 
 from sgg._graph._base import _Top_Graph
+from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
 from sgg.exceptions import FraudAxis
-from sgg.models import _setDefaultValues1, _setDefaultValues2, _update_dict
 from sgg.version import __matplotlib_version_info__, _check_module_versions
 
 __all__ = ("Pie",)

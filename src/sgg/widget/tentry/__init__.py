@@ -1,7 +1,7 @@
 from tkinter import Variable
 from tkinter.ttk import Entry
 
-from sgg.models import _setDefaultValues1, _setDefaultValues2
+from sgg._models import _setDefaultValues1, _setDefaultValues2
 
 __all__ = ("TEntry",)
 

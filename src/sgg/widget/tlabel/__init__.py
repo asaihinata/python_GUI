@@ -1,7 +1,7 @@
 from tkinter import Variable
 from tkinter.ttk import Label
 
-from sgg.models import _setDefaultValues1
+from sgg._models import _setDefaultValues1
 
 __all__ = ("TLabel",)
 
