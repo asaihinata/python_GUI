@@ -15,6 +15,8 @@ class Message(Dialog):
 
 
 class _Popup:
+    __slots__ = ("_default_dict", "_select")
+
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
         cls._default_dict = {
@@ -33,9 +35,6 @@ class _Popup:
 
     def __str__(self):
         return str(self._select)
-
-    def __dir__(self):
-        return ["__dir__", "__init__", "__str__", "select"]
 
     @property
     def select(self):
@@ -112,13 +111,11 @@ class PopupQuestion(_Popup):
             default=default if default in ("yes", "no") else "yes",
         )
 
-    def __dir__(self):
-        return ["__bool__", "__dir__", "__init__", "__str__", "select"]
-
     def __bool__(self):
-        return True if self.select == "yes" else False
+        return True if self._select == "yes" else False
 
     def __invert__(self):
-        return False if self.select == "yes" else True
+        return False if self._select == "yes" else True
 
-    __not__ = __invert__
+    def __not__(self):
+        return False if self._select == "yes" else True

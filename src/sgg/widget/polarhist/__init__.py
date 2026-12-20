@@ -21,7 +21,7 @@ class Polarhist(Polar, _Hist):
             "histtype": "bar",
             "label": None,
             "range": None,
-            "rwidth": None,
+            "width": None,
             "stacked": False,
             "values": None,
             "weights": None,
@@ -40,7 +40,10 @@ class Polarhist(Polar, _Hist):
     def _graph_draw(self, kw):
         self._set_style()
         self._graph = self._ax.hist(
-            kw["values"], orientation="vertical", **_setDefaultValues2(kw, {"values"})
+            kw["values"],
+            rwidth=kw["width"],
+            orientation="vertical",
+            **_setDefaultValues2(kw, {"values", "orientation", "width"}),
         )
         if kw["label"] is not None:
             self._ax.legend()

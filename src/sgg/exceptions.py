@@ -6,11 +6,17 @@ from numpy.exceptions import AxisError
 __all__ = (
     "ArrayDTypeError",
     "ColorError",
+    "FirstWeekdayError",
     "FraudAxis",
     "FraudLessAxis",
     "FraudMoreAxis",
     "VersionError",
 )
+
+
+# 日付関連
+class FirstWeekdayError(ValueError):
+    """カレンダーの週の開始日の設定に関する例外"""
 
 
 # 値関連

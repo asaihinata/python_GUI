@@ -28,7 +28,7 @@ class Hist(TwoDimensional, _Hist):
             "log": False,
             "orientation": "vertical",
             "range": None,
-            "rwidth": None,
+            "width": None,
             "stacked": False,
             "values": None,
             "weights": None,
@@ -48,7 +48,11 @@ class Hist(TwoDimensional, _Hist):
 
     def _graph_draw(self, kw):
         self._set_style()
-        self._graph = self._ax.hist(kw["values"], **_setDefaultValues2(kw, {"values"}))
+        self._graph = self._ax.hist(
+            kw["values"],
+            rwidth=kw["width"],
+            **_setDefaultValues2(kw, {"values", "width"}),
+        )
         if kw["label"] is not None:
             self._ax.legend()
 

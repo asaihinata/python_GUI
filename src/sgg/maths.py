@@ -1,6 +1,6 @@
 import numpy as np
 
-__all__ = ("ceil", "floor", "round", "todegrees", "toradians")
+__all__ = ("ceil", "floor", "hist_bin_edges", "round", "todegrees", "toradians")
 
 
 def ceil(val, digit=None):
@@ -33,3 +33,7 @@ def todegrees(val):
 
 def toradians(val):
     return np.radians(val)
+
+
+def hist_bin_edges(a, bins=10, range=None, weights=None):
+    return np.histogram_bin_edges(a, bins, range, weights)

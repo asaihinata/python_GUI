@@ -1,11 +1,14 @@
-from enum import StrEnum
+from enum import IntEnum, StrEnum
 
 __all__ = (
     "Direction_enum",
     "Grid_Axis_enum",
     "Grid_Which_enum",
+    "HistType_enum",
     "Legend_Loc_enum",
+    "Month_enum",
     "Popup_icon_enum",
+    "WeekDay_enum",
 )
 
 
@@ -45,3 +48,46 @@ class Legend_Loc_enum(StrEnum):
     LOWERCENTER = "lower center"
     UPPERCENTER = "upper center"
     CENTER = "center"
+
+
+class HistType_enum(StrEnum):
+    BAR = "bar"
+    BARSTACKED = "barstacked"
+    STEP = "step"
+    STEPFILLED = "stepfilled"
+
+
+class HistKind_enum(StrEnum):
+    AUTO = "auto"
+    FD = "fd"
+    DOANE = "doane"
+    SCOTT = "scott"
+    STONE = "stone"
+    RICE = "rice"
+    STURGES = "sturges"
+    SQRT = "sqrt"
+
+
+class Month_enum(IntEnum):
+    JANUARY = 1
+    FEBRUARY = 2
+    MARCH = 3
+    APRIL = 4
+    MAY = 5
+    JUNE = 6
+    JULY = 7
+    AUGUST = 8
+    SEPTEMBER = 9
+    OCTOBER = 10
+    NOVEMBER = 11
+    DECEMBER = 12
+
+
+class WeekDay_enum(IntEnum):
+    MONDAY = 0
+    TUESDAY = 1
+    WEDNESDAY = 2
+    THURSDAY = 3
+    FRIDAY = 4
+    SATURDAY = 5
+    SUNDAY = 6

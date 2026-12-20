@@ -1,7 +1,11 @@
-import numpy as np
-from numpy.typing import NDArray
+from typing import Literal, SupportsIndex
 
-__all__ = ("ceil", "floor", "round", "todegrees", "toradians")
+import numpy as np
+from numpy._typing import (ArrayLike, NDArray, _ArrayLikeComplex_co,
+                           _ArrayLikeObject_co)
+
+__all__ = ("ceil", "floor", "hist_bin_edges", "round", "todegrees", "toradians")
+type _Array1D[ScalarT: np.generic] = np.ndarray[tuple[int], np.dtype[ScalarT]]
 
 def ceil(
     val: np.number | NDArray[np.number], digit: int | None = ...
@@ -39,3 +43,20 @@ def toradians(
     val: np.number | NDArray[np.number],
 ) -> np.float64 | np.complexfloating | NDArray[np.float64 | np.complexfloating]:
     """度数からラジアンに角度を変換する。"""
+
+def histogram_bin_edges(
+    a: NDArray[np.number],
+    bins: (
+        Literal["auto", "fd", "doane", "scott", "stone", "rice", "sturges", "sqrt"]
+        | SupportsIndex
+        | ArrayLike
+    ) = ...,
+    range: tuple[float, float] | None = ...,
+    weights: _ArrayLikeComplex_co | _ArrayLikeObject_co | None = ...,
+) -> _Array1D[np.float64 | np.complex128]:
+    """
+    ヒストグラムのビンの範囲を計算する。
+
+    References:
+        https://numpy.org/doc/stable/reference/generated/numpy.histogram.html
+    """
