@@ -70,3 +70,8 @@ class Radar(_Top_Graph, _AXESPOLAR):
         for k, v in kw.items():
             if k != "value":
                 self._default_dict[k] = v
+
+    def Text(self, text, x=0, y=0, **kwargs):
+        text = self._ax.text(x, y, text, **kwargs)
+        self._redraw()
+        return text

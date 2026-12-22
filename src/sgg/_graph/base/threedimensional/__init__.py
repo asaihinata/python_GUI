@@ -68,3 +68,8 @@ class ThreeDimensional(_Top_Graph, _AXES3D):
         if vertical_axis not in {"x", "y", "z"}:
             vertical_axis = "z"
         self._ax.view_init(elev, azim, roll, vertical_axis, share)
+
+    def Text(self, text, x=0, y=0, z=0, zdir=None, **kwargs):
+        text = self._ax.text(x, y, z, text, zdir, **kwargs)
+        self._redraw()
+        return text

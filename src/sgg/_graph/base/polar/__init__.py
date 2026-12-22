@@ -63,3 +63,8 @@ class Polar(_Top_Graph, _AXESPOLAR):
         ax.set_theta_zero_location(
             dicts["theta_zero_location_loc"], dicts["theta_zero_location_offset"]
         )
+
+    def Text(self, text, x=0, y=0, **kwargs):
+        text = self._ax.text(x, y, text, **kwargs)
+        self._redraw()
+        return text

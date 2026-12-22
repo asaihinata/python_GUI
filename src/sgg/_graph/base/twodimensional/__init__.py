@@ -55,3 +55,8 @@ class TwoDimensional(_Top_Graph, _AXES):
         ax.set_title(dicts["title"])
         ax.set_xlabel(dicts["xlabel"])
         ax.set_ylabel(dicts["ylabel"])
+
+    def Text(self, text, x=0, y=0, **kwargs):
+        text = self._ax.text(x, y, text, **kwargs)
+        self._redraw()
+        return text
