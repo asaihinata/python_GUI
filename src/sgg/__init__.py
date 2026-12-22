@@ -1,3 +1,4 @@
+__lazy_modules__ = ("sgg.widget",)
 from sgg.dialog import (AskColor, AskDirectoryname, AskOpenFilename,
                         AskSaveAsFilename)
 from sgg.popup import (Popup, PopupError, PopupInformation, PopupQuestion,
@@ -6,7 +7,7 @@ from sgg.version import __version__, __version_info__, _check_module_versions
 from sgg.widget import *
 
 
-class gui:
+class gui(object):
     def __init_subclass__(cls):
         super().__init_subclass__()
         raise TypeError(f"{gui.__name__}は継承できません")
@@ -355,6 +356,12 @@ class gui:
         title="Question", message="Question", *, detail=None, default="yes"
     ):
         return PopupQuestion(title, message, detail=detail, default=default)
+
+
+def quit(win):
+    if not isinstance(win, Window):
+        raise TypeError
+    win.quit()
 
 
 class matplotlib_font_japanese:

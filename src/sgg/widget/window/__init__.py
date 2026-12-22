@@ -476,9 +476,3 @@ class Window(Misc, Wm):
 
     def destroy(self):
         self._root.destroy()
-
-
-def quit(win):
-    if not isinstance(win, Window):
-        raise TypeError
-    win.quit()
