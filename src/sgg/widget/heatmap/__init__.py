@@ -3,6 +3,7 @@ References:
     https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.pcolormesh.html
 """
 
+import matplotlib.pyplot as plt
 from numpy import meshgrid
 
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
@@ -75,3 +76,8 @@ class HeatMap(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    def colorbar(self, **kwargs):
+        colorbar = self._fig.colorbar(self._graph, ax=self._ax, **kwargs)
+        self._redraw()
+        return colorbar

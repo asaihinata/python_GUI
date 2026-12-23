@@ -81,6 +81,11 @@ class _Scatter:
         self._redraw()
         return result
 
+    def colorbar(self, **kwargs):
+        colorbar = self._fig.colorbar(self._graph, ax=self._ax, **kwargs)
+        self._redraw()
+        return colorbar
+
 
 class _Radarscatter(_Scatter):
     def coordinate(self, position=None):
@@ -172,3 +177,8 @@ class _Scatter3D:
         ]
         self._redraw()
         return result
+
+    def colorbar(self, **kwargs):
+        colorbar = self._fig.colorbar(self._graph, ax=self._ax, **kwargs)
+        self._redraw()
+        return colorbar
