@@ -45,13 +45,13 @@ class GroupBar(TwoDimensional):
 
     def _graph_draw(self, kw):
         self._set_style()
-        y = np.asarray(kw["y"])
+        y = np.asarray(kw.get("y"))
         yndim = y.ndim
         if yndim == 1:
             y = y[:, None]
         elif 2 < yndim | yndim < 1:
             raise FraudAxis("配列の次元数が不正です")
-        x = kw["x"]
+        x = kw.get("x")
         if x is None:
             x = np.arange(y.shape[1])
         self._graph = self._ax.grouped_bar(
