@@ -1,3 +1,8 @@
+"""
+References:
+    https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.violinplot.html
+"""
+
 from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
 from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
@@ -11,50 +16,25 @@ class Violinplot(TwoDimensional):
 
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
-        if __matplotlib_version_info__ >= (3, 11):
-            cls._exclusive_dict = {
-                "bw_method": None,
-                "facecolor": None,
-                "linecolor": None,
-                "orientation": "vertical",
-                "points": 100,
-                "positions": None,
-                "quantiles": None,
-                "showextrema": True,
-                "showmeans": False,
-                "showmedians": False,
-                "side": "both",
-                "values": None,
-                "widths": 0.5,
-            }
+        cls._exclusive_dict = {
+            "bw_method": None,
+            "points": 100,
+            "positions": None,
+            "quantiles": None,
+            "showextrema": True,
+            "showmeans": False,
+            "showmedians": False,
+            "side": "both",
+            "values": None,
+            "widths": 0.5,
+        }
+        if __matplotlib_version_info__ < (3, 10):
+            cls._exclusive_dict.update({"vert": True})
         elif __matplotlib_version_info__ >= (3, 10):
-            cls._exclusive_dict = {
-                "bw_method": None,
-                "orientation": "vertical",
-                "points": 100,
-                "positions": None,
-                "quantiles": None,
-                "showextrema": True,
-                "showmeans": False,
-                "showmedians": False,
-                "side": "both",
-                "values": None,
-                "widths": 0.5,
-            }
-        else:
-            cls._exclusive_dict = {
-                "bw_method": None,
-                "points": 100,
-                "positions": None,
-                "quantiles": None,
-                "showextrema": True,
-                "showmeans": False,
-                "showmedians": False,
-                "side": "both",
-                "values": None,
-                "vert": True,
-                "widths": 0.5,
-            }
+            cls._exclusive_dict.update({"orientation": "vertical"})
+        elif __matplotlib_version_info__ >= (3, 11):
+            cls._exclusive_dict.update({"facecolor": None, "linecolor": None})
+
         cls._default_dict = cls._exclusive_dict | _TWODIMENSIONAL_PROPERTY_DICT
         return cls
 

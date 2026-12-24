@@ -74,3 +74,8 @@ class Hist2D(TwoDimensional):
     @property
     def image(self):
         return self._graph[3]
+
+    def colorbar(self, **kwargs):
+        colorbar = self._fig.colorbar(self._graph, ax=self._ax, **kwargs)
+        self._redraw()
+        return colorbar

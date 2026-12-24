@@ -70,3 +70,8 @@ class Hexbin(TwoDimensional):
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()
+
+    def colorbar(self, **kwargs):
+        colorbar = self._fig.colorbar(self._graph, ax=self._ax, **kwargs)
+        self._redraw()
+        return colorbar

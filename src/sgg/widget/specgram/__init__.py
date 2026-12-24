@@ -78,3 +78,8 @@ class Specgram(TwoDimensional):
     @property
     def im(self):
         return self._graph[3]
+
+    def colorbar(self, **kwargs):
+        colorbar = self._fig.colorbar(self._graph[3], ax=self._ax, **kwargs)
+        self._redraw()
+        return colorbar
