@@ -62,14 +62,12 @@ class ThreeDimensional(_Top_Graph, _AXES3D):
     def disable_mouse_rotation(self):
         self._ax.disable_mouse_rotation()
 
-    def view_init(
-        self, elev=None, azim=None, roll=None, vertical_axis="z", share=False
-    ):
-        if vertical_axis not in {"x", "y", "z"}:
-            vertical_axis = "z"
-        self._ax.view_init(elev, azim, roll, vertical_axis, share)
+    def view_init(self, elev=None, azim=None, roll=None, vertical="z", share=False):
+        if vertical not in {"x", "y", "z"}:
+            vertical = "z"
+        self._ax.view_init(elev, azim, roll, vertical, share)
 
-    def Text(self, text, x=0, y=0, z=0, zdir=None, **kwargs):
+    def text(self, text, x=0, y=0, z=0, zdir=None, **kwargs):
         text = self._ax.text(x, y, z, text, zdir, **kwargs)
         self._redraw()
         return text

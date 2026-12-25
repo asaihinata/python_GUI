@@ -41,6 +41,7 @@ class Radar(_Top_Graph, _AXESPOLAR):
             edgecolor=self._default_dict["edgecolor"],
         )
         self._ax = self._fig.add_subplot(111, projection="radar")
+        self._set_style()
 
     def _set_style(self):
         dicts = self._default_dict
@@ -71,7 +72,17 @@ class Radar(_Top_Graph, _AXESPOLAR):
             if k != "value":
                 self._default_dict[k] = v
 
-    def Text(self, text, x=0, y=0, **kwargs):
+    def text(self, text, x=0, y=0, **kwargs):
         text = self._ax.text(x, y, text, **kwargs)
         self._redraw()
         return text
+
+    def axvspan(self, xmin, xmax, ymin=0, ymax=1, **kwargs):
+        result = self._ax.axvspan(xmin, xmax, ymin, ymax, **kwargs)
+        self._redraw()
+        return result
+
+    def axhspan(self, ymin, ymax, xmin=0, xmax=1, **kwargs):
+        result = self._ax.axhspan(ymin, ymax, xmin, xmax, **kwargs)
+        self._redraw()
+        return result
