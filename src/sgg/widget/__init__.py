@@ -1,3 +1,4 @@
+from sgg.widget.acorr import Acorr
 from sgg.widget.askcolorbutton import AskColorButton
 from sgg.widget.askdirectorybutton import AskDirectoryButton
 from sgg.widget.askfilebutton import AskFileButton
@@ -26,6 +27,7 @@ from sgg.widget.hist2d import Hist2D
 from sgg.widget.image import Image
 from sgg.widget.label import Label
 from sgg.widget.listbox import Listbox
+from sgg.widget.loglog import Loglog
 from sgg.widget.menu import Menu
 from sgg.widget.percentagebar import PercentageBar
 from sgg.widget.percentagebarh import PercentageBarh

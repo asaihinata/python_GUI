@@ -263,6 +263,14 @@ class gui(object):
         return {"type": "StackedBarh", "kw": kw}
 
     @staticmethod
+    def Loglog(**kw):
+        return {"type": "Loglog", "kw": kw}
+
+    @staticmethod
+    def Acorr(**kw):
+        return {"type": "Acorr", "kw": kw}
+
+    @staticmethod
     def GroupBar(**kw):
         _check_module_versions("matplotlib", "3.11")
         return {"type": "GroupBar", "kw": kw}

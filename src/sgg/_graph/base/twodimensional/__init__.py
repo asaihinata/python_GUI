@@ -56,7 +56,17 @@ class TwoDimensional(_Top_Graph, _AXES):
         ax.set_xlabel(dicts["xlabel"])
         ax.set_ylabel(dicts["ylabel"])
 
-    def Text(self, text, x=0, y=0, **kwargs):
+    def text(self, text, x=0, y=0, **kwargs):
         text = self._ax.text(x, y, text, **kwargs)
         self._redraw()
         return text
+
+    def axvspan(self, xmin, xmax, ymin=0, ymax=1, **kwargs):
+        result = self._ax.axvspan(xmin, xmax, ymin, ymax, **kwargs)
+        self._redraw()
+        return result
+
+    def axhspan(self, ymin, ymax, xmin=0, xmax=1, **kwargs):
+        result = self._ax.axhspan(ymin, ymax, xmin, xmax, **kwargs)
+        self._redraw()
+        return result

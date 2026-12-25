@@ -6,6 +6,7 @@ from tkinter.ttk import Scrollbar
 from sgg._graph._base import _Top_Graph
 from sgg._models import _setDefaultValues1
 from sgg.version import _check_module_versions
+from sgg.widget.acorr import Acorr
 from sgg.widget.askcolorbutton import AskColorButton
 from sgg.widget.askdirectorybutton import AskDirectoryButton
 from sgg.widget.askfilebutton import AskFileButton
@@ -34,6 +35,7 @@ from sgg.widget.hist2d import Hist2D
 from sgg.widget.image import Image
 from sgg.widget.label import Label
 from sgg.widget.listbox import Listbox
+from sgg.widget.loglog import Loglog
 from sgg.widget.menu import Menu
 from sgg.widget.percentagebar import PercentageBar
 from sgg.widget.percentagebarh import PercentageBarh
@@ -272,6 +274,8 @@ class Window(Misc, Wm):
                         self._win_creat(frame, tab.get("layout", None))
                 elif type_ == "Plot":
                     widget = Plot(**kw)
+                elif type_ == "Loglog":
+                    widget = Loglog(**kw)
                 elif type_ == "Bar":
                     widget = Bar(**kw)
                 elif type_ == "Barh":
@@ -322,6 +326,8 @@ class Window(Misc, Wm):
                     widget = StackedBar(**kw)
                 elif type_ == "StackedBarh":
                     widget = StackedBarh(**kw)
+                elif type_ == "Acorr":
+                    widget = Acorr(**kw)
                 elif type_ == "GroupBar":
                     _check_module_versions("matplotlib", "3.11")
                     widget = GroupBar(**kw)
