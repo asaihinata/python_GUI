@@ -61,7 +61,9 @@ class _AXES:
             raise AttributeError("xlabelというパラメータが存在しません")
 
     def get_xlabel(self):
-        return self._ax.get_xlabel()
+        if "xlabel" in self._default_dict:
+            return self._ax.get_xlabel()
+        raise AttributeError("xlabelというパラメータが存在しません")
 
     def set_xticks(self, ticks, labels=None, *, minor=False, **kwargs):
         self._ax.set_xticks(ticks, labels=labels, minor=minor, **kwargs)
@@ -331,7 +333,9 @@ class _AXES:
             raise AttributeError("ylabelというパラメータが存在しません")
 
     def get_ylabel(self):
-        return self._ax.get_ylabel()
+        if "ylabel" in self._default_dict:
+            return self._ax.get_ylabel()
+        raise AttributeError("ylabelというパラメータが存在しません")
 
     def set_yticks(self, ticks, labels=None, *, minor=False, **kwargs):
         self._ax.set_yticks(ticks, labels=labels, minor=minor, **kwargs)

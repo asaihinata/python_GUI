@@ -42,8 +42,6 @@ _RADAR_PROPERTY_DICT = MappingProxyType(
         "grid_which": "major",
         "title": None,
         "value": None,
-        "xlabel": None,
-        "ylabel": None,
     }
 )
 if __matplotlib_version_info__ >= (3, 10):

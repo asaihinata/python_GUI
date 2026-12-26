@@ -26,8 +26,6 @@ class Radar(_Top_Graph, _AXESPOLAR):
             "grid_linewidth": 0.7,
             "grid_which": "major",
             "title": None,
-            "xlabel": None,
-            "ylabel": None,
         }
         return cls
 
@@ -57,8 +55,6 @@ class Radar(_Top_Graph, _AXESPOLAR):
             )
         self._set_theta()
         ax.set_title(dicts["title"])
-        ax.set_xlabel(dicts["xlabel"])
-        ax.set_ylabel(dicts["ylabel"])
         ax.set_xticks(self._theta)
         ax.set_theta_zero_location("N")  # 方向の決定
         ax.set_theta_direction(-1)  # 時計回り
@@ -69,8 +65,9 @@ class Radar(_Top_Graph, _AXESPOLAR):
 
     def _update(self, kw):
         for k, v in kw.items():
-            if k != "value":
-                self._default_dict[k] = v
+            if k == "value":
+                continue
+            self._default_dict[k] = v
 
     def text(self, text, x=0, y=0, **kwargs):
         text = self._ax.text(x, y, text, **kwargs)

@@ -2,6 +2,7 @@ from tkinter import Canvas
 from tkinter import Frame as tkframe
 from tkinter import Misc, Tk, Wm
 from tkinter.ttk import Scrollbar
+from inspect import isclass
 
 from sgg._graph._base import _Top_Graph
 from sgg._models import _setDefaultValues1
@@ -482,3 +483,12 @@ class Window(Misc, Wm):
 
     def destroy(self):
         self._root.destroy()
+
+    def allwidget(self, typename=None):
+        # typename:object | None
+        list_ = list(self._key_widget_save.values())
+        # typename -> None or not object
+        if typename is None or not isclass(typename):
+            return list_
+        # typename -> object
+        return [i for i in list_ if isinstance(i, typename)]
