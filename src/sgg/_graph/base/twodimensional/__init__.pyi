@@ -1,11 +1,16 @@
 from typing import Any
 
 from matplotlib.axes._axes import Axes
+from matplotlib.collections import LineCollection
+from matplotlib.lines import Line2D
 from matplotlib.patches import Rectangle
 from matplotlib.text import Text
+from matplotlib.typing import LineStyleType
+from numpy._typing import ArrayLike
 
 from sgg._graph._axes import _AXES
 from sgg._graph._base import _Top_Graph
+from sgg._typing import ColorListType
 
 __all__ = ("TwoDimensional",)
 
@@ -77,4 +82,90 @@ class TwoDimensional(_Top_Graph, _AXES):
         :type xmax: int | float
         :return:
         :rtype: `matplotlib.patches.Rectangle`
+        """
+
+    def axvline(
+        self, x: float = ..., ymin: float = ..., ymax: float = ..., **kwargs: Any
+    ) -> Line2D:
+        """
+        軸全体またはその一部にわたる水平線を追加します。
+
+        :py:references:`https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.axvline.html`
+
+        :param x: データ座標におけるx座標を指定する。
+        :type x: float
+        :param ymin: 軸座標における開始位置のy座標を指定する。
+        :type ymin: float
+        :param ymax: 軸座標における終了位置のy座標を指定する。
+        :type ymax: float
+        """
+
+    def axhline(
+        self, y: float = ..., xmin: float = ..., xmax: float = ..., **kwargs: Any
+    ) -> Line2D:
+        """
+        軸全体またはその一部にわたる水平線を追加します。
+
+        :py:references:`https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.axhline.html`
+
+        :param y: データ座標におけるy座標を指定する。
+        :type y: float
+        :param xmin: 軸座標における開始位置のx座標を指定する。
+        :type xmin: float
+        :param xmax: 軸座標における終了位置のx座標を指定する。
+        :type xmax: float
+        """
+
+    def vlines(
+        self,
+        x: float | ArrayLike,
+        ymin: float | ArrayLike,
+        ymax: float | ArrayLike,
+        colors: ColorListType | None = ...,
+        linestyles: LineStyleType = ...,
+        label: str = ...,
+        **kwargs: Any,
+    ) -> LineCollection:
+        """
+        `ymin`から`ymax`までの各x座標に水平線を描画する。
+
+        :py:references:`https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.vlines.html`
+
+        :param x: 線を描画する位置を示すx座標を指定する。
+        :type x: float | ArrayLike
+        :param ymin, ymax: 各行の始点および終点を指定する。
+        :type ymin, ymax: float | ArrayLike
+        :param colors:
+        :type colors: ColorListType | None
+        :param linestyles:
+        :type linestyles: LineStyleType
+        :param label:
+        :type label: str
+        """
+
+    def hlines(
+        self,
+        y: float | ArrayLike,
+        xmin: float | ArrayLike,
+        xmax: float | ArrayLike,
+        colors: ColorListType | None = ...,
+        linestyles: LineStyleType = ...,
+        label: str = ...,
+        **kwargs: Any,
+    ) -> LineCollection:
+        """
+        `xmin`から`xmax`までの各y座標に水平線を描画する。
+
+        :py:references:`https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.hlines.html`
+
+        :param y: 線を描画する位置を示すy座標を指定する。
+        :type y: float | ArrayLike
+        :param xmin, xmax: 各行の始点および終点を指定する。
+        :type xmin, xmax: float | ArrayLike
+        :param colors:
+        :type colors: ColorListType | None
+        :param linestyles:
+        :type linestyles: LineStyleType
+        :param label:
+        :type label: str
         """

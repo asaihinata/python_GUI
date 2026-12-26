@@ -67,6 +67,14 @@ class _Top_Graph:
             leg.remove()
             self._redraw()
 
+    def set_axis_on(self):
+        self._ax.set_axis_on()
+        self._redraw()
+
+    def set_axis_off(self):
+        self._ax.set_axis_off()
+        self._redraw()
+
     @property
     def graph(self):
         return self._graph

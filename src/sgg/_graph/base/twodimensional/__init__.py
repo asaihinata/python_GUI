@@ -70,3 +70,27 @@ class TwoDimensional(_Top_Graph, _AXES):
         result = self._ax.axhspan(ymin, ymax, xmin, xmax, **kwargs)
         self._redraw()
         return result
+
+    def axvline(self, x=0, ymin=0, ymax=1, **kwargs):
+        line = self._ax.axvline(x, ymin, ymax, **kwargs)
+        self._redraw()
+        return line
+
+    def axhline(self, y=0, xmin=0, xmax=1, **kwargs):
+        line = self._ax.axhline(y, xmin, xmax, **kwargs)
+        self._redraw()
+        return line
+
+    def vlines(
+        self, x, ymin, ymax, colors=None, linestyles="solid", label="", **kwargs
+    ):
+        line = self._ax.vlines(x, ymin, ymax, colors, linestyles, label, **kwargs)
+        self._redraw()
+        return line
+
+    def hlines(
+        self, y, xmin, xmax, colors=None, linestyles="solid", label="", **kwargs
+    ):
+        line = self._ax.hlines(y, xmin, xmax, colors, linestyles, label, **kwargs)
+        self._redraw()
+        return line
