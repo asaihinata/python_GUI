@@ -56,8 +56,8 @@ class _Top_Graph:
         self._redraw()
         return title
 
-    def legend(self, **kwargs):
-        legend = self._ax.legend(**kwargs)
+    def legend(self, labels, **kwargs):
+        legend = self._ax.legend(labels=labels, **kwargs)
         self._redraw()
         return legend
 

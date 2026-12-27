@@ -8,10 +8,6 @@ from sgg.widget import *
 
 
 class gui(object):
-    def __init_subclass__(cls):
-        super().__init_subclass__()
-        raise TypeError(f"{gui.__name__}は継承できません")
-
     @classmethod
     def window(cls, cnf={}, **kw):
         return Window(cnf, **kw)
@@ -365,6 +361,10 @@ class gui(object):
     ):
         return PopupQuestion(title, message, detail=detail, default=default)
 
+    def __init_subclass__(cls):
+        super().__init_subclass__()
+        raise TypeError(f'type "{gui.__name__}" is not an acceptable base type')
+
 
 def quit(win):
     if not isinstance(win, Window):
@@ -394,4 +394,6 @@ class matplotlib_font_japanese:
 
     def __init_subclass__(cls):
         super().__init_subclass__()
-        raise TypeError(f"{matplotlib_font_japanese.__name__}は継承できません")
+        raise TypeError(
+            f'type "{matplotlib_font_japanese.__name__}" is not an acceptable base type'
+        )

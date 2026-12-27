@@ -1,6 +1,6 @@
 from tkinter import Canvas
 from tkinter import Frame as tkframe
-from tkinter import Misc, Tk, Wm
+from tkinter import Tk
 from tkinter.ttk import Scrollbar
 
 from sgg._graph._base import _Top_Graph
@@ -83,10 +83,10 @@ from sgg.widget.violinplot import Violinplot
 from sgg.widget.waterfall import Waterfall
 from sgg.widget.waterfallh import Waterfallh
 
-__all__ = ("Window", "quit")
+__all__ = ("Window",)
 
 
-class Window(Misc, Wm):
+class Window:
     _default_dict = {}
 
     def __new__(cls, *args, **kw):
@@ -131,6 +131,16 @@ class Window(Misc, Wm):
 
     def __repr__(self):
         return repr(self._root)
+
+    def __getattr__(self, name):
+        raise AttributeError(f"{type(self).__name__} has no attribute {name}")
+
+    def __getitem__(self, key):
+        if isinstance(key, str):
+            if key in self._default_dict:
+                return self._default_dict[key]
+            raise KeyError(key)
+        raise TypeError("keyには文字列で指定してください。")
 
     def _setup_scroll(self, scroll_x, scroll_y):
         canvas = Canvas(self._root, highlightthickness=0)
@@ -429,50 +439,8 @@ class Window(Misc, Wm):
         self._default_dict["alpha"] = alpha
         self._root.attributes("-alpha", alpha)
 
-    def cget(self, key):
-        return self._root.cget(key)
-
     def keys(self):
         return self._root.keys()
-
-    def configure(self, cnf=None, **kw):
-        if cnf is None and not kw:
-            return self._root.configure()
-        if isinstance(cnf, dict):
-            cnf.update(kw)
-        else:
-            cnf = kw
-        cnf = {
-            k: v
-            for k, v in cnf.items()
-            if k
-            in (
-                "background",
-                "bd",
-                "bg",
-                "border",
-                "borderwidth",
-                "cursor",
-                "height",
-                "highlightbackground",
-                "highlightcolor",
-                "highlightthickness",
-                "menu",
-                "padx",
-                "pady",
-                "relief",
-                "takefocus",
-                "width",
-            )
-        }
-        if isinstance(cnf["menu"], dict) is not None:
-            self._root.configure(menu=Menu(self._root, cnf.pop("menu")["kw"]))
-        self._root.configure(cnf)
-        for child in self._root.winfo_children():
-            if isinstance(child, Frame):
-                child.config(cnf)
-
-    config = configure
 
     def maximize(self):
         self._root.state("zoomed")
