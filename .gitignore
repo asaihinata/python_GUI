@@ -18,7 +18,7 @@ demo*.py
 *.csv
 
 # Python 本体
-pyproject.toml
+# pyproject.toml
 __pycache__/
 *.py
 *.pyc
@@ -49,7 +49,7 @@ pip-wheel-metadata
 .venv/
 venv/
 env/
-.python-version
+# .python-version
 
 # テスト・カバレッジ
 .pytest_cache/
@@ -64,7 +64,7 @@ htmlcov/
 dmypy.json
 .pyright/
 pyrightconfig.json
-uv.lock
+# uv.lock
 
 # Jupyter Notebook
 .ipynb_checkpoints
@@ -75,13 +75,13 @@ node_modules
 # VSCode / エディタ設定
 my-project.code-workspace
 # .code-snippets
-.vscode
+# .vscode
 
 # Git関連
 .git
 **/.git
 **/git
-.gitmessage
+# .gitmessage
 
 # OS生成ファイル
 .DS_Store
@@ -128,3 +128,5 @@ GEMINI.md
 _hide*.*
 _hide*.py
 _hide*
+
+!src/test

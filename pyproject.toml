@@ -1,0 +1,34 @@
+[build-system]
+requires = ["uv_build>=0.12.20,<0.13.0"]
+build-backend = "uv_build"
+[project]
+name = "sgg"
+version = "0.0.0"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "MIT" }
+dependencies = [
+    "dateparser>=1.5.1",
+    "matplotlib-fontja>=1.1.0",
+    "matplotlib>=3.10",
+    "pillow>=9.0",
+    "scipy>=1.18.1",
+]
+[tool.setuptools]
+package-dir = { "" = "src" }
+include-package-data = true
+[tool.setuptools.packages.find]
+where = ["src"]
+[tool.setuptools.package-data]
+"*" = ["*.pyi", "py.typed"]
+[tool.setuptools.exclude-package-data]
+"*" = ["__pycache__", "*.pyc"]
+[dependency-groups]
+dev = [
+    "black",
+    "isort",
+    "matplotlib-fontja",
+    "openpyxl",
+    "pandas",
+    "pytest",
+]
