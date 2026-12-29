@@ -333,6 +333,8 @@ class gui(object):
     def AskSaveAsFilename(**kw):
         return AskSaveAsFilename(**kw)
 
+    # popup
+
     @staticmethod
     def Popup(
         title=None, message=None, *, detail=None, icon=None, type=None, default=None

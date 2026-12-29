@@ -140,7 +140,7 @@ class Window:
             if key in self._default_dict:
                 return self._default_dict[key]
             raise KeyError(key)
-        raise TypeError("keyには文字列で指定してください。")
+        raise TypeError("'key'にはstr型で指定してください。")
 
     def _setup_scroll(self, scroll_x, scroll_y):
         canvas = Canvas(self._root, highlightthickness=0)
@@ -276,10 +276,10 @@ class Window:
                 elif type_ == "TNotebook":
                     tabs = kw.pop("tab", None)
                     widget = TNotebook(row_frame, **kw)
-                    for tab in tabs:
+                    for k, tab in enumerate(tabs):
                         if not isinstance(tab, dict):
                             raise TypeError
-                        frame = tkframe(widget, name="tab_parent_frame")
+                        frame = tkframe(widget, name=f"tab_parent_frame_{k}")
                         widget.add(frame, text=tab.get("tabname", ""))
                         self._win_creat(frame, tab.get("layout", None))
                 elif type_ == "Plot":

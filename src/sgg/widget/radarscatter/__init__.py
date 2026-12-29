@@ -6,8 +6,6 @@ References:
     https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.scatter.html
 """
 
-import numpy as np
-
 from sgg._constant import _RADAR_PROPERTY_DICT
 from sgg._graph.base.radar import Radar
 from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
