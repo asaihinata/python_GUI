@@ -3,28 +3,25 @@ from datetime import date, datetime, timedelta
 import numpy as np
 from dateparser import parse
 
-__all__ = (
-    "dates_arange",
-    "dates_weekdays",
-)
+__all__ = ("dates_arange", "dates_weekdays", "dates_isleap")
 
 
 def dates_arange(start, end, step=1, dtype="datetime64[D]"):
-    if isinstance(start, str):
-        start = _parse(start)
-    elif not isinstance(start, date | datetime | np.datetime64):
-        raise TypeError(f"{start}の型が不正です")
-    if isinstance(end, str):
-        end = _parse(end)
-    elif not isinstance(end, date | datetime | np.datetime64):
-        raise TypeError(f"{end}の型が不正です")
     dt = np.dtype(dtype)
     if dt.kind != "M":
         raise ValueError(f"{dtype}の値が不正です")
     if not isinstance(step, int | timedelta | np.timedelta64):
-        raise TypeError("'step'の型が不正です")
+        raise TypeError('"step"の型が不正です')
     elif step < 1:
         raise ValueError(f"{step}には1以上の値にしてください")
+    if isinstance(start, str):
+        start = _parse(start, dt)
+    elif not isinstance(start, date | datetime | np.datetime64):
+        raise TypeError(f"{start}の型が不正です")
+    if isinstance(end, str):
+        end = _parse(end, dt)
+    elif not isinstance(end, date | datetime | np.datetime64):
+        raise TypeError(f"{end}の型が不正です")
     return np.arange(
         start, end, np.timedelta64(step, np.datetime_data(dt)[0]), dtype=dt
     )
@@ -36,7 +33,28 @@ def dates_weekdays(dates):
     elif isinstance(dates, np.datetime64):
         return datetime.fromisoformat(str(dates)).weekday()
     elif isinstance(dates, np.ndarray) and dates.dtype.kind == "M":
-        return [datetime.fromisoformat(str(d)).weekday() for d in dates]
+
+        def _func(_date):
+            return datetime.fromisoformat(str(_date)).weekday()
+
+        return np.frompyfunc(_func, 1, 1)(dates)
+    raise TypeError(f'"dates"が不正の型です')
+
+
+def dates_isleap(dates):
+    def _func1(year):
+        return year % 4 == 0 and (year % 100 != 0 or year % 400 == 0)
+
+    if isinstance(dates, date | datetime):
+        return _func1(dates.year)
+    elif isinstance(dates, np.datetime64):
+        return _func1(date.fromisoformat(str(dates)).year)
+    elif isinstance(dates, np.ndarray) and dates.dtype.kind == "M":
+
+        def _func2(_date):
+            return _func1(date.fromisoformat(str(_date)).year)
+
+        return np.frompyfunc(_func2, 1, 1)(dates)
     raise TypeError(f'"dates"が不正の型です')
 
 

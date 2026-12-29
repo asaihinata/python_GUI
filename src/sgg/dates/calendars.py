@@ -1,12 +1,15 @@
 from calendar import Calendar
+from datetime import date, timedelta
 
 import numpy as np
 
 from sgg.exceptions import FirstWeekdayError
 
 __all__ = (
-    "yeardatescalendar",
+    "itermonthdates",
+    "iteryeardates",
     "monthdatescalendar",
+    "yeardatescalendar",
 )
 
 
@@ -18,9 +21,19 @@ def _firstweekday(firstweekday):
     return firstweekday
 
 
-def yeardatescalendar(year, width=3, firstweekday=0):
+def itermonthdates(year, month, firstweekday=0):
     return np.asarray(
-        Calendar(_firstweekday(firstweekday)).yeardatescalendar(year, width),
+        list(Calendar(_firstweekday(firstweekday)).itermonthdates(year, month)),
+        dtype="datetime64[D]",
+    )
+
+
+def iteryeardates(year, firstweekday=0):
+    first = date(year, 1, 1)
+    last = date(year, 12, 31)
+    return np.arange(
+        first - timedelta(days=(first.weekday() - firstweekday) % 7),
+        last + timedelta(days=(firstweekday - last.weekday() - 1) % 7 + 1),
         dtype="datetime64[D]",
     )
 
@@ -30,3 +43,8 @@ def monthdatescalendar(year, month, firstweekday=0):
         Calendar(_firstweekday(firstweekday)).monthdatescalendar(year, month),
         dtype="datetime64[D]",
     )
+
+
+def yeardatescalendar(year, firstweekday=0):
+    arr = iteryeardates(year, firstweekday)
+    return arr.reshape(len(arr) // 7, 7)
