@@ -1,7 +1,6 @@
 from tkinter.ttk import Spinbox
 
-from sgg._models import (_do_func, _setDefaultValues1, _setDefaultValues2,
-                         _update_dict)
+from sgg._models import _do_func, _setDefaultValues1, _setDefaultValues2, _update_dict
 from sgg._widget.spinlist import _Spinlist, _to_array
 
 __all__ = ("TSpinlist",)

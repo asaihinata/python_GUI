@@ -1,8 +1,7 @@
 from typing import Literal, SupportsIndex
 
 import numpy as np
-from numpy._typing import (ArrayLike, NDArray, _ArrayLikeComplex_co,
-                           _ArrayLikeObject_co)
+from numpy._typing import ArrayLike, NDArray, _ArrayLikeComplex_co, _ArrayLikeObject_co
 
 __all__ = ("ceil", "floor", "hist_bin_edges", "round", "todegrees", "toradians")
 type _Array1D[ScalarT: np.generic] = np.ndarray[tuple[int], np.dtype[ScalarT]]

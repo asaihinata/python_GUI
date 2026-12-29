@@ -6,15 +6,30 @@ References:
 """
 
 from matplotlib.axes import Axes
-from matplotlib.dates import (AutoDateLocator, DateFormatter, DayLocator,
-                              HourLocator, MicrosecondLocator, MinuteLocator,
-                              MonthLocator, SecondLocator, WeekdayLocator,
-                              YearLocator)
+from matplotlib.dates import (
+    AutoDateLocator,
+    DateFormatter,
+    DayLocator,
+    HourLocator,
+    MicrosecondLocator,
+    MinuteLocator,
+    MonthLocator,
+    SecondLocator,
+    WeekdayLocator,
+    YearLocator,
+)
 from matplotlib.scale import ScaleBase
-from matplotlib.ticker import (AutoLocator, FuncFormatter, LogLocator,
-                               MaxNLocator, NullFormatter, NullLocator,
-                               PercentFormatter, ScalarFormatter,
-                               StrMethodFormatter)
+from matplotlib.ticker import (
+    AutoLocator,
+    FuncFormatter,
+    LogLocator,
+    MaxNLocator,
+    NullFormatter,
+    NullLocator,
+    PercentFormatter,
+    ScalarFormatter,
+    StrMethodFormatter,
+)
 
 from sgg._constant import _SCALE_TUPLE
 

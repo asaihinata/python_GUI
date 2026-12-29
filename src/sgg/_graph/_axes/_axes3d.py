@@ -5,15 +5,30 @@ References:
     https://matplotlib.org/stable/api/dates_api.html
 """
 
-from matplotlib.dates import (AutoDateLocator, DateFormatter, DayLocator,
-                              HourLocator, MicrosecondLocator, MinuteLocator,
-                              MonthLocator, SecondLocator, WeekdayLocator,
-                              YearLocator)
+from matplotlib.dates import (
+    AutoDateLocator,
+    DateFormatter,
+    DayLocator,
+    HourLocator,
+    MicrosecondLocator,
+    MinuteLocator,
+    MonthLocator,
+    SecondLocator,
+    WeekdayLocator,
+    YearLocator,
+)
 from matplotlib.scale import ScaleBase
-from matplotlib.ticker import (AutoLocator, FuncFormatter, LogLocator,
-                               MaxNLocator, NullFormatter, NullLocator,
-                               PercentFormatter, ScalarFormatter,
-                               StrMethodFormatter)
+from matplotlib.ticker import (
+    AutoLocator,
+    FuncFormatter,
+    LogLocator,
+    MaxNLocator,
+    NullFormatter,
+    NullLocator,
+    PercentFormatter,
+    ScalarFormatter,
+    StrMethodFormatter,
+)
 from mpl_toolkits.mplot3d import Axes3D
 
 from sgg._constant import _SCALE_TUPLE

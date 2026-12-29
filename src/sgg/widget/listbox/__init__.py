@@ -1,8 +1,7 @@
 from tkinter import Listbox as tklistbox
 from tkinter import Variable
 
-from sgg._models import (_setDefaultValues1, _setDefaultValues2, _to_list,
-                         _update_dict)
+from sgg._models import _setDefaultValues1, _setDefaultValues2, _to_list, _update_dict
 
 __all__ = ("Listbox",)
 

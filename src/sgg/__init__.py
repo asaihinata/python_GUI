@@ -1,8 +1,6 @@
 __lazy_modules__ = ("sgg.widget",)
-from sgg.dialog import (AskColor, AskDirectoryname, AskOpenFilename,
-                        AskSaveAsFilename)
-from sgg.popup import (Popup, PopupError, PopupInformation, PopupQuestion,
-                       PopupWarning)
+from sgg.dialog import AskColor, AskDirectoryname, AskOpenFilename, AskSaveAsFilename
+from sgg.popup import Popup, PopupError, PopupInformation, PopupQuestion, PopupWarning
 from sgg.version import __version__, __version_info__, _check_module_versions
 from sgg.widget import *
 

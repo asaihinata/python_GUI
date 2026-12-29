@@ -1,7 +1,7 @@
 from datetime import date, datetime, timedelta
 
 import numpy as np
-from dateparser import parse
+from dateutil.parser import parse
 
 __all__ = ("dates_arange", "dates_weekdays", "dates_isleap")
 

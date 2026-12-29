@@ -1,3 +1,6 @@
 matplotlib>=3.10
-pillow>=9.0
 matplotlib-fontja>=1.1.0
+numpy>=2.5.5
+packaging>=26.4
+pillow>=9.0
+python-dateutil>=4.0.0
