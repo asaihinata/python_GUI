@@ -1,6 +1,9 @@
 from enum import IntEnum, StrEnum
 
+from sgg.style import Cursor_enum
+
 __all__ = (
+    "Cursor_enum",
     "Direction_enum",
     "Grid_Axis_enum",
     "Grid_Which_enum",
