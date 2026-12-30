@@ -3,7 +3,12 @@ from datetime import date, datetime, timedelta
 import numpy as np
 from dateutil.parser import parse
 
-__all__ = ("dates_arange", "dates_weekdays", "dates_isleap")
+__all__ = (
+    "dates_arange",
+    "dates_isleap",
+    "dates_weekdays",
+    "leapyears",
+)
 
 
 def dates_arange(start, end, step=1, dtype="datetime64[D]"):
@@ -12,8 +17,6 @@ def dates_arange(start, end, step=1, dtype="datetime64[D]"):
         raise ValueError(f"{dtype}の値が不正です")
     if not isinstance(step, int | timedelta | np.timedelta64):
         raise TypeError('"step"の型が不正です')
-    elif step < 1:
-        raise ValueError(f"{step}には1以上の値にしてください")
     if isinstance(start, str):
         start = _parse(start, dt)
     elif not isinstance(start, date | datetime | np.datetime64):
@@ -56,6 +59,26 @@ def dates_isleap(dates):
 
         return np.frompyfunc(_func2, 1, 1)(dates)
     raise TypeError(f'"dates"が不正の型です')
+
+
+def leapyears(y1, y2):
+    if not isinstance(y1, int):
+        y1 = _to_datetime(y1).year
+    if not isinstance(y2, int):
+        y2 = _to_datetime(y2).year
+    result = np.arange(y1, y2)
+    result = (
+        result[(result % 4 == 0) & ((result % 100 != 0) | (result % 400 == 0))] - 1970
+    )
+    return result.astype("datetime64[Y]")
+
+
+def _to_datetime(obj):
+    if not isinstance(obj, datetime | date | np.datetime64):
+        raise TypeError
+    if isinstance(obj, np.datetime64):
+        return datetime.fromisoformat(str(obj))
+    return obj
 
 
 def _parse(txt, dt):

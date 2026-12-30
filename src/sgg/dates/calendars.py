@@ -1,5 +1,5 @@
-from calendar import Calendar
-from datetime import date, timedelta
+from calendar import Calendar, monthrange
+from datetime import date, datetime, timedelta
 
 import numpy as np
 
@@ -10,7 +10,13 @@ __all__ = (
     "iteryeardates",
     "monthdatescalendar",
     "yeardatescalendar",
+    "monthstart",
 )
+
+
+def monthstart(year, month):
+    w, d = monthrange(year, month)
+    return w.value, d
 
 
 def _firstweekday(firstweekday):
