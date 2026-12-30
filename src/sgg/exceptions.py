@@ -10,6 +10,7 @@ __all__ = (
     "FraudAxis",
     "FraudLessAxis",
     "FraudMoreAxis",
+    "RangeError",
     "VersionError",
 )
 
@@ -18,6 +19,9 @@ __all__ = (
 class FirstWeekdayError(ValueError):
     """カレンダーの週の開始日の設定に関する例外"""
 
+# 数値関連
+class RangeError(ValueError):
+    """数値が範囲外に存在する時に発生させる例外"""
 
 # 値関連
 class ColorError(ValueError):
