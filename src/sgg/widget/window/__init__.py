@@ -1,10 +1,12 @@
+__lazy_modules__ = ("sgg",)
 from tkinter import Canvas
 from tkinter import Frame as tkframe
-from tkinter import Tk
+from tkinter import PhotoImage, Tk
 from tkinter.ttk import Scrollbar
 
 from sgg._graph._base import _Top_Graph
 from sgg._models import _setDefaultValues1
+from sgg.path import Paths
 from sgg.version import _check_module_versions
 from sgg.widget.acorr import Acorr
 from sgg.widget.askcolorbutton import AskColorButton
@@ -131,9 +133,6 @@ class Window:
 
     def __repr__(self):
         return repr(self._root)
-
-    def __getattr__(self, name):
-        raise AttributeError(f"{type(self).__name__} has no attribute {name}")
 
     def __getitem__(self, key):
         if isinstance(key, str):
@@ -439,8 +438,38 @@ class Window:
         self._default_dict["alpha"] = alpha
         self._root.attributes("-alpha", alpha)
 
-    def keys(self):
-        return self._root.keys()
+    def iconphoto(self, icon):
+        icon = Paths(icon)
+        if not icon.is_file():
+            raise FileNotFoundError(f"{icon}というファイルが見つかりませんでした")
+        elif not icon.suffix.lower() in ("pgm", "ppm", "gif", "png"):
+            raise IsADirectoryError(f"couldn't recognize data in image file {icon}")
+        self.root.iconphoto(False, PhotoImage(file=icon))
+
+    def iconbitmap(self, icon):
+        icon = Paths(icon)
+        if not icon.is_file():
+            raise FileNotFoundError(f"{icon}というファイルが見つかりませんでした")
+        elif not icon.suffix.lower() in ("pgm", "ppm", "gif", "png"):
+            raise IsADirectoryError(f"couldn't recognize data in image file {icon}")
+        self.root.iconbitmap(icon)
+
+    def resizable(self, width=None, height=None):
+        return self.root.resizable(width=width, height=height)
+
+    def geometry(self, **kwargs):
+        # win.geometry(x=...,y=...)
+        # win.geometry(width=...,height=...)
+        # win.geometry(x=...,y=...,width=...,height=...)
+        # win.geometry()
+        if len(kwargs):
+            size, pos, keys, txt = {"width", "height"}, {"x", "y"}, set(kwargs), ""
+            if size <= keys:
+                txt += f"{kwargs["width"]}x{kwargs["height"]}"
+            if pos <= keys:
+                txt += f"+{kwargs["x"]}+{kwargs["y"]}"
+            self.root.geometry(txt)
+        return self.root.geometry()
 
     def maximize(self):
         self._root.state("zoomed")

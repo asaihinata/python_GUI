@@ -1,6 +1,6 @@
 from enum import IntEnum, StrEnum
 
-from sgg.color import Color_enum
+from sgg.color import Color_enum, TkColor_enum
 from sgg.style import Cursor_enum
 
 __all__ = (
@@ -13,6 +13,7 @@ __all__ = (
     "Legend_Loc_enum",
     "Month_enum",
     "Popup_icon_enum",
+    "TkColor_enum",
     "WeekDay_enum",
 )
 
