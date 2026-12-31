@@ -3,10 +3,24 @@ from pathlib import Path
 from tkinter import Misc
 
 from matplotlib import matplotlib_fname
+from matplotlib.pyplot import rcParams
 
 from sgg._graph._base import _Base_Graph
 
 __all__ = ("_Top_Graph",)
+rcParams.update(
+    {
+        "axes.grid": True,
+        "axes.grid.axis": "both",
+        "axes.grid.which": "major",
+        "figure.dpi": 100,
+        "figure.figsize": [5.0, 4.0],
+        "grid.alpha": 0.5,
+        "grid.color": "gray",
+        "grid.linestyle": "--",
+        "grid.linewidth": 0.7,
+    }
+)
 
 
 class _Top_Graph:
