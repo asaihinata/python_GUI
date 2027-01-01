@@ -15,11 +15,11 @@ class Message(Dialog):
 
 
 class _Popup:
-    __slots__ = ("_default_dict", "_select")
+    __slots__ = ("_common_dict", "_select")
 
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
-        cls._default_dict = {
+        cls._common_dict = {
             "default": None,
             "detail": None,
             "icon": None,
@@ -30,8 +30,8 @@ class _Popup:
         return cls
 
     def __init__(self, **kwargs):
-        self._default_dict = _setDefaultValues1(self._default_dict, kwargs)
-        self._select = Message(**self._default_dict).show()
+        self._common_dict = _setDefaultValues1(self._common_dict, kwargs)
+        self._select = Message(**self._common_dict).show()
 
     def __str__(self):
         return str(self._select)

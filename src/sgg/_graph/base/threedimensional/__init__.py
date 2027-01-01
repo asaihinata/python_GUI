@@ -9,11 +9,10 @@ __all__ = ("ThreeDimensional",)
 
 
 class ThreeDimensional(_Top_Graph, _AXES3D):
-    _default_dict = {}
 
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
-        cls._default_dict = {
+        cls._common_dict = {
             "dpi": 100,
             "edgecolor": None,
             "facecolor": None,
@@ -32,18 +31,18 @@ class ThreeDimensional(_Top_Graph, _AXES3D):
         return cls
 
     def __init__(self, cnf={}, **kwargs):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kwargs)
+        self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kwargs)
         self._fig = Figure(
             figsize=(5, 4),
-            dpi=self._default_dict["dpi"],
-            facecolor=self._default_dict["facecolor"],
-            edgecolor=self._default_dict["edgecolor"],
+            dpi=self._common_dict["dpi"],
+            facecolor=self._common_dict["facecolor"],
+            edgecolor=self._common_dict["edgecolor"],
         )
         self._ax: Axes3D = self._fig.add_subplot(111, projection="3d")
         self._set_style()
 
     def _set_style(self):
-        dicts = self._default_dict
+        dicts = self._common_dict
         ax = self._ax
         if dicts["grid"]:
             self._ax.grid(

@@ -8,11 +8,10 @@ __all__ = ("Polar",)
 
 
 class Polar(_Top_Graph, _AXESPOLAR):
-    _default_dict = {}
 
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
-        cls._default_dict = {
+        cls._common_dict = {
             "dpi": 100,
             "edgecolor": None,
             "facecolor": None,
@@ -32,8 +31,8 @@ class Polar(_Top_Graph, _AXESPOLAR):
         return cls
 
     def __init__(self, cnf={}, **kwargs):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kwargs)
-        dicts = self._default_dict
+        self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kwargs)
+        dicts = self._common_dict
         self._fig = Figure(
             figsize=(5, 4),
             dpi=dicts["dpi"],
@@ -44,7 +43,7 @@ class Polar(_Top_Graph, _AXESPOLAR):
         self._set_style()
 
     def _set_style(self):
-        dicts = self._default_dict
+        dicts = self._common_dict
         ax = self._ax
         if dicts["grid"]:
             ax.grid(

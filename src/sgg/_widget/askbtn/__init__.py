@@ -9,11 +9,11 @@ class _Ask_Btn_base:
     def configure(self, cnf={}, **kwargs):
         if not cnf and not kwargs:
             return super().configure()
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kwargs)
+        self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kwargs)
         self._exclusive_dict = _setDefaultValues1(
-            self._exclusive_dict, self._default_dict
+            self._exclusive_dict, self._common_dict
         )
-        return super().configure(_delete_keys(self._default_dict, self._exclusive_dict))
+        return super().configure(_delete_keys(self._common_dict, self._exclusive_dict))
 
     config = configure
 

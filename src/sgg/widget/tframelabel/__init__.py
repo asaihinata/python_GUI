@@ -1,37 +1,18 @@
 from tkinter.ttk import LabelFrame
 
-from sgg._models import _setDefaultValues1, _setDefaultValues2
+from sgg._models import _setDefaultValues2
 
 __all__ = ("TFrameLabel",)
 
 
 class TFrameLabel(LabelFrame):
-    _default_dict = {}
-
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._default_dict = {
-            "border": None,
-            "borderwidth": None,
-            "cursor": "",
-            "labelanchor": "nw",
-            "name": None,
-            "padding": None,
-            "relief": None,
-            "takefocus": "",
-            "title": "",
-            "underline": -1,
-        }
-        return cls
-
-    def __init__(self, master=None, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
+    def __init__(self, master=None, **kw):
         super().__init__(
             master,
-            text=self._default_dict["title"],
+            text=kw["title"],
             class_="TLabelframe",
             style="TLabelframe",
-            **_setDefaultValues2(self._default_dict, {"title"}),
+            **_setDefaultValues2(kw, {"title"}),
         )
 
     @property
@@ -40,5 +21,4 @@ class TFrameLabel(LabelFrame):
 
     @title.setter
     def title(self, title):
-        self._default_dict["title"] = title
         self["text"] = title

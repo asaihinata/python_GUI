@@ -137,12 +137,12 @@ class _AXES3D(_AXES):
         return self._ax.get_zbound()
 
     def set_zlabel(self, label, fontdict=None, labelpad=None, *, loc=None, **kwargs):
-        if "zlabel" in self._default_dict:
+        if "zlabel" in self._common_dict:
             if label is None:
-                label = self._default_dict.get("zlabel", None)
+                label = self._common_dict.get("zlabel", None)
             if label is None:
                 raise ValueError('"label"の値がありません')
-            self._default_dict["zlabel"] = label
+            self._common_dict["zlabel"] = label
             self._ax.set_ylabel(label, fontdict, labelpad, loc=loc, **kwargs)
             self._redraw()
         else:

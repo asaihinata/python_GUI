@@ -62,10 +62,10 @@ class _Top_Graph:
         self, label=None, fontdict=None, loc=None, pad=None, *, y=None, **kwargs
     ):
         if label is None:
-            label = self._default_dict["title"]
+            label = self._common_dict["title"]
         if label is None:
             raise ValueError('"title"の値がありません')
-        self._default_dict["title"] = label
+        self._common_dict["title"] = label
         title = self._ax.set_title(label, fontdict, loc, pad, y=y, **kwargs)
         self._redraw()
         return title
@@ -138,4 +138,4 @@ class _Top_Graph:
     def _update(self, kw):
         for i in self._common_set:
             if i in kw:
-                self._common_dict[i]=kw[i]
+                self._common_dict[i] = kw[i]

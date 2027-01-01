@@ -2,53 +2,23 @@ from numbers import Real
 from tkinter import DoubleVar, IntVar
 from tkinter.ttk import Spinbox
 
-from sgg._models import _do_func, _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _do_func, _setDefaultValues2
 from sgg._widget.spinnumber import _Spinnumber
 
 __all__ = ("TSpinNumber",)
 
 
 class TSpinNumber(Spinbox, _Spinnumber):
-    _default_dict = {}
-
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._default_dict = {
-            "background": None,
-            "command": None,
-            "cursor": "",
-            "exportselection": None,
-            "font": None,
-            "foreground": None,
-            "format": "",
-            "from_": 0.0,
-            "increment": 1.0,
-            "invalidcommand": None,
-            "justify": None,
-            "name": None,
-            "show": None,
-            "state": "normal",
-            "takefocus": None,
-            "to": 100.0,
-            "value": 0.0,
-            "validate": "none",
-            "validatecommand": "",
-            "width": None,
-            "wrap": False,
-        }
-        return cls
-
-    def __init__(self, master=None, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        to = self._default_dict["to"]
-        from_ = self._default_dict["from_"]
+    def __init__(self, master=None, **kw):
+        to = kw["to"]
+        from_ = kw["from_"]
         if not isinstance(to, Real):
             raise TypeError
         if not isinstance(from_, Real):
             raise TypeError
         if to <= from_:
             to, from_ = from_, to
-        val = self._default_dict["value"]
+        val = kw["value"]
         if not (from_ <= val <= to):
             val = from_
         if isinstance(val, int):
@@ -61,23 +31,12 @@ class TSpinNumber(Spinbox, _Spinnumber):
             master,
             class_="TSpinbox",
             style="TSpinbox",
-            command=lambda x=self._default_dict["command"]: _do_func(x),
+            command=lambda x=kw["command"]: _do_func(x),
             textvariable=self._textvariable,
             from_=from_,
             to=to,
             **_setDefaultValues2(
-                self._default_dict,
+                kw,
                 {"command", "values", "value", "textvariable", "from_", "to"},
             ),
         )
-
-    def configure(self, cnf={}, **kw):
-        if not cnf and not kw:
-            return super().configure()
-        self._default_dict = _update_dict(self._default_dict, cnf | kw)
-        super().configure(
-            command=lambda x=self._default_dict["command"]: _do_func(x),
-            **_setDefaultValues2(self._default_dict, {"command", "values", "value"}),
-        )
-
-    config = configure

@@ -37,7 +37,7 @@ class _Spinnumber:
 
     def __format__(self, format_spec):
         self.configure(format=format_spec)
-        self._default_dict["format"] = format_spec
+        self._common_dict["format"] = format_spec
 
     format = __format__
 

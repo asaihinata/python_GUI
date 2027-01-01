@@ -1,33 +1,13 @@
 from tkinter.ttk import Scale
 
-from sgg._models import _do_func, _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _do_func, _setDefaultValues2
 
 __all__ = ("TScale",)
 
 
 class TScale(Scale):
-    _default_dict = {}
-
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._default_dict = {
-            "command": None,
-            "cursor": "",
-            "from_": 0.0,
-            "length": 100,
-            "name": None,
-            "orient": "horizontal",
-            "state": None,
-            "takefocus": None,
-            "to": 100.0,
-            "value": 0.0,
-            "variable": None,
-        }
-        return cls
-
-    def __init__(self, master=None, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        orient = self._default_dict["orient"]
+    def __init__(self, master=None, **kw):
+        orient = kw["orient"]
         if orient not in ("horizontal", "vertical"):
             orient = "horizontal"
         stylename = "Horizontal.TScale" if orient == "horizontal" else "Vertical.TScale"
@@ -35,17 +15,6 @@ class TScale(Scale):
             master,
             class_="TScale",
             style=stylename,
-            command=lambda _: _do_func(self._default_dict["command"]),
-            **_setDefaultValues2(self._default_dict, {"command"}),
+            command=lambda _: _do_func(kw["command"]),
+            **_setDefaultValues2(kw, {"command"}),
         )
-
-    def configure(self, cnf={}, **kw):
-        if not cnf and not kw:
-            return super().configure()
-        self._default_dict = _update_dict(self._default_dict, cnf | kw)
-        super().configure(
-            command=lambda x=self._default_dict["command"]: _do_func(x),
-            **_setDefaultValues2(self._default_dict, {"command"}),
-        )
-
-    config = configure

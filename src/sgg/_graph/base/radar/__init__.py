@@ -10,11 +10,10 @@ __all__ = ("Radar",)
 
 
 class Radar(_Top_Graph, _AXESPOLAR):
-    _default_dict = {}
 
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
-        cls._default_dict = {
+        cls._common_dict = {
             "dpi": 100,
             "edgecolor": None,
             "facecolor": None,
@@ -30,19 +29,19 @@ class Radar(_Top_Graph, _AXESPOLAR):
         return cls
 
     def __init__(self, cnf={}, **kwargs):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kwargs)
+        self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kwargs)
         self._set_theta()
         self._fig = Figure(
             figsize=(5, 4),
-            dpi=self._default_dict["dpi"],
-            facecolor=self._default_dict["facecolor"],
-            edgecolor=self._default_dict["edgecolor"],
+            dpi=self._common_dict["dpi"],
+            facecolor=self._common_dict["facecolor"],
+            edgecolor=self._common_dict["edgecolor"],
         )
         self._ax = self._fig.add_subplot(111, projection="radar")
         self._set_style()
 
     def _set_style(self):
-        dicts = self._default_dict
+        dicts = self._common_dict
         ax = self._ax
         if dicts["grid"]:
             ax.grid(
@@ -60,14 +59,14 @@ class Radar(_Top_Graph, _AXESPOLAR):
         ax.set_theta_direction(-1)  # 時計回り
 
     def _set_theta(self):
-        self._theta = radar_factory(np.asarray(self._default_dict["value"]).shape[-1])
+        self._theta = radar_factory(np.asarray(self._common_dict["value"]).shape[-1])
         return self._theta
 
     def _update(self, kw):
         for k, v in kw.items():
             if k == "value":
                 continue
-            self._default_dict[k] = v
+            self._common_dict[k] = v
 
     def text(self, text, x=0, y=0, **kwargs):
         text = self._ax.text(x, y, text, **kwargs)

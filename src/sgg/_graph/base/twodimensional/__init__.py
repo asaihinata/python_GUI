@@ -1,5 +1,7 @@
-from matplotlib.figure import Figure
 import copy
+
+from matplotlib.figure import Figure
+
 from sgg._graph._axes import _AXES
 from sgg._graph._base import _Top_Graph
 from sgg._models import _getdictkv
@@ -8,24 +10,22 @@ __all__ = ("TwoDimensional",)
 
 
 class TwoDimensional(_Top_Graph, _AXES):
-    _default_dict = {}
-
-    def __new__(cls,**kw):
+    def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._kwargs_dict=copy.copy(kw)
-        cls._common_set=set(["dpi","facecolor","edgecolor","grid","xlabel","ylabel","title"])
-        cls._common_dict=dict()
+        cls._kwargs_dict = copy.copy(kw)
+        cls._common_set = set(
+            ["dpi", "facecolor", "edgecolor", "grid", "xlabel", "ylabel", "title"]
+        )
+        cls._common_dict = dict()
         for key in cls._common_set:
             if key in kw:
                 cls._common_dict[key] = kw.pop(key)
-        cls._exclusive_dict=kw
+        cls._exclusive_dict = kw
         return cls
-
 
     def __init__(self, **kw):
         self._fig = Figure(
-            figsize=(5, 4),
-            **_getdictkv(kw,"dpi","facecolor","edgecolor")
+            figsize=(5, 4), **_getdictkv(kw, "dpi", "facecolor", "edgecolor")
         )
         self._ax = self._fig.add_subplot(111)
         self._set_style()

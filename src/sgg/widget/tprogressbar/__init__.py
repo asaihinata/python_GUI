@@ -1,38 +1,20 @@
 from tkinter import DoubleVar, IntVar
 from tkinter.ttk import Progressbar
 
-from sgg._models import _setDefaultValues1, _setDefaultValues2
+from sgg._models import _setDefaultValues2
 
 __all__ = ("TProgressbar",)
 
 
 class TProgressbar(Progressbar):
-    _default_dict = {}
-
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._default_dict = {
-            "cursor": "",
-            "length": 100,
-            "maximum": None,
-            "mode": "determinate",
-            "name": None,
-            "orient": "horizontal",
-            "phase": 0,
-            "takefocus": "",
-            "value": 0.0,
-        }
-        return cls
-
-    def __init__(self, master=None, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        self.set_value(self._default_dict["value"])
-        maximum = self._default_dict["maximum"]
+    def __init__(self, master=None, **kw):
+        self.set_value(kw["value"])
+        maximum = kw["maximum"]
         if maximum is None or not isinstance(maximum, int | float):
             maximum = self._maximum(100)
         else:
             maximum = self._maximum(maximum)
-        orient = self._default_dict["orient"]
+        orient = kw["orient"]
         if orient not in ("horizontal", "vertical"):
             orient = "horizontal"
         if orient == "horizontal":
@@ -45,7 +27,7 @@ class TProgressbar(Progressbar):
             maximum=maximum,
             class_="TProgressbar",
             style=stylename,
-            **_setDefaultValues2(self._default_dict, {"maximum"}),
+            **_setDefaultValues2(kw, {"maximum"}),
         )
 
     def get_value(self):

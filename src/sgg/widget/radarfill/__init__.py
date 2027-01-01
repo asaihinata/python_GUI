@@ -14,7 +14,6 @@ __all__ = ("Radarfill",)
 
 
 class Radarfill(Radar):
-    _default_dict = {}
 
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
@@ -29,15 +28,11 @@ class Radarfill(Radar):
             "value": None,
             "zorder": None,
         }
-        cls._default_dict = cls._exclusive_dict | _RADAR_PROPERTY_DICT
+        cls._common_dict = cls._exclusive_dict | _RADAR_PROPERTY_DICT
         return cls
 
-    def __init__(self, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        self._exclusive_dict = _setDefaultValues1(
-            self._exclusive_dict, self._default_dict
-        )
-        super().__init__(self._default_dict)
+    def __init__(self, **kw):
+        super().__init__(**kw)
         self._graph_draw(self._exclusive_dict)
 
     def _graph_draw(self, kw):
@@ -52,7 +47,7 @@ class Radarfill(Radar):
         self._clear()
         self._update(kw)
         if value is not None:
-            self._default_dict["value"] = self._exclusive_dict["value"] = value
+            self._common_dict["value"] = self._exclusive_dict["value"] = value
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
         self._redraw()

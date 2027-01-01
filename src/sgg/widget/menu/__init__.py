@@ -1,47 +1,15 @@
 from tkinter import Menu as tkmenu
 
-from sgg._models import _do_func, _setDefaultValues1, _setDefaultValues2
+from sgg._models import _do_func, _setDefaultValues2
 
 __all__ = ("Menu",)
 
 
 class Menu(tkmenu):
-    _default_dict = {}
-
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._default_dict = {
-            "activebackground": None,
-            "activeborderwidth": None,
-            "activeforeground": None,
-            "background": None,
-            "bd": None,
-            "bg": None,
-            "border": None,
-            "borderwidth": None,
-            "cursor": "arrow",
-            "disabledforeground": None,
-            "fg": None,
-            "font": None,
-            "foreground": None,
-            "menubar": None,
-            "name": None,
-            "postcommand": "",
-            "relief": None,
-            "selectcolor": None,
-            "takefocus": 0,
-            "tearoff": 1,
-            "tearoffcommand": "",
-            "title": "",
-            "type": "normal",
-        }
-        return cls
-
-    def __init__(self, master=None, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        _set_dict = _setDefaultValues2(self._default_dict, {"menubar"})
+    def __init__(self, master=None, **kw):
+        _set_dict = _setDefaultValues2(kw, {"menubar"})
         super().__init__(master, **_set_dict)
-        menubar = self._default_dict["menubar"]
+        menubar = kw.get("menubar")
         if menubar is not None:
             self._create_menu(menubar, _set_dict)
 

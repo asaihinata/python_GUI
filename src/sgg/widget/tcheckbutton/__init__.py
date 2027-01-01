@@ -1,38 +1,17 @@
 from tkinter import BooleanVar
 from tkinter.ttk import Checkbutton
 
-from sgg._models import _do_func, _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _do_func, _setDefaultValues2
 
 __all__ = ("TCheckbutton",)
 
 
 class TCheckbutton(Checkbutton):
     _group_setting = {}
-    _default_dict = {}
     _count = 0
 
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._default_dict = {
-            "command": None,
-            "compound": "",
-            "cursor": "",
-            "image": "",
-            "name": None,
-            "padding": None,
-            "state": "normal",
-            "takefocus": None,
-            "text": "",
-            "textvariable": None,
-            "underline": -1,
-            "width": "",
-            "group": "default",
-        }
-        return cls
-
-    def __init__(self, master=None, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        groupname = self._default_dict["group"]
+    def __init__(self, master=None, **kw):
+        groupname = kw["group"]
         if not isinstance(groupname, str):
             groupname = "default"
         self._variable = BooleanVar(
@@ -44,10 +23,10 @@ class TCheckbutton(Checkbutton):
             class_="TCheckbutton",
             style="TCheckbutton",
             variable=self._variable,
-            command=lambda x=self._default_dict["command"]: _do_func(x),
+            command=lambda x=kw["command"]: _do_func(x),
             onvalue=True,
             offvalue=False,
-            **_setDefaultValues2(self._default_dict, {"variable", "command", "group"}),
+            **_setDefaultValues2(kw, {"variable", "command", "group"}),
         )
         if groupname in self._group_setting:
             self._group_setting[groupname].append(self)
@@ -56,17 +35,6 @@ class TCheckbutton(Checkbutton):
 
     def __bool__(self):
         return self._variable.get()
-
-    def configure(self, cnf={}, **kw):
-        if not cnf and not kw:
-            return super().configure()
-        self._default_dict = _update_dict(self._default_dict, cnf | kw)
-        super().configure(
-            command=lambda x=self._default_dict["command"]: _do_func(x),
-            **_setDefaultValues2(self._default_dict, {"variable", "command", "group"}),
-        )
-
-    config = configure
 
     def get(self):
         return self._variable.get()

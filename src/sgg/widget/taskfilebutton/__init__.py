@@ -1,6 +1,7 @@
+import copy
 from tkinter.ttk import Button
 
-from sgg._models import _delete_keys, _setDefaultValues1
+from sgg._models import _delete_keys
 from sgg._widget.askbtn import _Ask_File_Btn
 from sgg.dialog.openfile import AskOpenFilename
 
@@ -8,48 +9,25 @@ __all__ = ("TAskFileButton",)
 
 
 class TAskFileButton(Button, _Ask_File_Btn):
-    _default_dict = {}
-
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
-        cls._default_dict = {
-            "compound": "",
-            "cursor": "",
-            "default": "normal",
-            "image": "",
-            "name": None,
-            "padding": None,
-            "state": "normal",
-            "takefocus": None,
-            "text": "",
-            "textvariable": None,
-            "underline": -1,
-            "width": "",
-        }
-        cls._exclusive_dict = {
-            "defaultextension": "",
-            "filetypes": [("all files", "*")],
-            "initialdir": None,
-            "initialfile": None,
-            "parent": None,
-            "typevariable": None,
-            "title": None,
-        }
-        cls._path = ""
+        cls._kwargs_dict = copy.copy(kw)
+        cls._ask_keyname_set = set(["initialdir", "mustexist", "parent", "title"])
+        cls._common_dict = dict()
+        for key in cls._ask_keyname_set:
+            if key in kw:
+                cls._common_dict[key] = kw.pop(key)
+        cls._exclusive_dict = kw
         return cls
 
-    def __init__(self, master=None, cnf={}, **kw):
+    def __init__(self, master=None, **kw):
         def _click_ask(kw):
             self._path = AskOpenFilename(**kw)
 
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        self._exclusive_dict = _setDefaultValues1(
-            self._exclusive_dict, self._default_dict
-        )
         super().__init__(
             master,
             command=lambda: _click_ask(self._exclusive_dict),
             class_="TButton",
             style="TButton",
-            **_delete_keys(self._default_dict, self._exclusive_dict),
+            **_delete_keys(self._common_dict, self._exclusive_dict),
         )

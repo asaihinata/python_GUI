@@ -7,9 +7,8 @@ References:
 
 import numpy as np
 
-from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues2, _update_dict
 from sgg.exceptions import FraudAxis
 from sgg.version import _check_module_versions
 
@@ -17,30 +16,9 @@ __all__ = ("GroupBar",)
 
 
 class GroupBar(TwoDimensional):
-    _default_dict = {}
-
-    def __new__(cls, *args, **kw):
+    def __init__(self, **kw):
         _check_module_versions("matplotlib", "3.11")
-        cls = super().__new__(cls)
-        cls._exclusive_dict = {
-            "bar_spacing": 0,
-            "colors": None,
-            "group_spacing": 1.5,
-            "labels": None,
-            "orientation": "vertical",
-            "positions": None,
-            "x": None,
-            "y": None,
-        }
-        cls._default_dict = cls._exclusive_dict | _TWODIMENSIONAL_PROPERTY_DICT
-        return cls
-
-    def __init__(self, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        self._exclusive_dict = _setDefaultValues1(
-            self._exclusive_dict, self._default_dict
-        )
-        super().__init__(self._default_dict)
+        super().__init__(**kw)
         self._graph_draw(self._exclusive_dict)
 
     def _graph_draw(self, kw):
@@ -59,6 +37,17 @@ class GroupBar(TwoDimensional):
         )
         if kw["labels"] is not None:
             self._ax.legend()
+        self._redraw()
+
+    def update(self, x=None, y=None, **kw):
+        self._clear()
+        self._update(kw)
+        if x is not None:
+            self._common_dict["x"] = self._exclusive_dict["x"] = x
+        if y is not None:
+            self._common_dict["y"] = self._exclusive_dict["y"] = y
+        self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
+        self._graph_draw(self._exclusive_dict)
 
     def bar_label(self, labels=None, *, fmt="%g", label_type="edge", padding=0, **kw):
         barlabel = [
@@ -69,17 +58,6 @@ class GroupBar(TwoDimensional):
         ]
         self._redraw()
         return barlabel
-
-    def update(self, x=None, y=None, **kw):
-        self._clear()
-        if x is not None:
-            self._default_dict["x"] = self._exclusive_dict["x"] = x
-        if y is not None:
-            self._default_dict["y"] = self._exclusive_dict["y"] = y
-        self._update(kw)
-        self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
-        self._graph_draw(self._exclusive_dict)
-        self._redraw()
 
     @property
     def bar_containers(self):

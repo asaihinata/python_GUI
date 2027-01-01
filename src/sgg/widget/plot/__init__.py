@@ -12,7 +12,7 @@ __all__ = ("Plot",)
 
 
 class Plot(TwoDimensional, _Plot):
-    def __init__(self,**kw):
+    def __init__(self, **kw):
         super().__init__(**kw)
         self._graph_draw(self._exclusive_dict)
 

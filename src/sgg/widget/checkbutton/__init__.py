@@ -1,66 +1,17 @@
 from tkinter import BooleanVar
 from tkinter import Checkbutton as tkcheckbutton
 
-from sgg._models import _do_func, _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _do_func, _setDefaultValues2
 
 __all__ = ("Checkbutton",)
 
 
 class Checkbutton(tkcheckbutton):
     _group_setting = {}
-    _default_dict = {}
     _count = 0
 
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._default_dict = {
-            "activebackground": None,
-            "activeforeground": None,
-            "anchor": "center",
-            "background": None,
-            "bd": None,
-            "bg": None,
-            "bitmap": "",
-            "border": None,
-            "borderwidth": None,
-            "group": "default",
-            "command": None,
-            "compound": "none",
-            "cursor": "",
-            "disabledforeground": None,
-            "fg": None,
-            "font": None,
-            "foreground": None,
-            "height": 0,
-            "highlightbackground": None,
-            "highlightcolor": None,
-            "highlightthickness": 1,
-            "image": "",
-            "indicatoron": True,
-            "justify": "center",
-            "name": None,
-            "offrelief": None,
-            "overrelief": "",
-            "padx": 1,
-            "pady": 1,
-            "relief": "flat",
-            "selectcolor": None,
-            "selectimage": "",
-            "state": "normal",
-            "takefocus": "",
-            "text": "",
-            "textvariable": None,
-            "tristateimage": "",
-            "tristatevalue": "",
-            "underline": -1,
-            "width": 0,
-            "wraplength": 0,
-        }
-        return cls
-
-    def __init__(self, master=None, cnf={}, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
-        groupname = self._default_dict["group"]
+    def __init__(self, master=None, **kw):
+        groupname = kw["group"]
         if not isinstance(groupname, str):
             groupname = "default"
         self._variable = BooleanVar(
@@ -70,10 +21,10 @@ class Checkbutton(tkcheckbutton):
         super().__init__(
             master,
             variable=self._variable,
-            command=lambda x=self._default_dict["command"]: _do_func(x),
+            command=lambda x=kw["command"]: _do_func(x),
             onvalue=True,
             offvalue=False,
-            **_setDefaultValues2(self._default_dict, {"variable", "command", "group"}),
+            **_setDefaultValues2(kw, {"variable", "command", "group"}),
         )
         if groupname in self._group_setting:
             self._group_setting[groupname].append(self)
@@ -86,11 +37,16 @@ class Checkbutton(tkcheckbutton):
     def configure(self, cnf={}, **kw):
         if not cnf and not kw:
             return super().configure()
-        self._default_dict = _update_dict(self._default_dict, cnf | kw)
-        super().configure(
-            command=lambda x=self._default_dict["command"]: _do_func(x),
-            **_setDefaultValues2(self._default_dict, {"variable", "command", "group"}),
-        )
+        cnf.update(kw)
+        if "command" in cnf:
+            super().configure(
+                command=lambda x=cnf["command"]: _do_func(x),
+                **_setDefaultValues2(cnf, {"variable", "command", "group"}),
+            )
+        else:
+            super().configure(
+                **_setDefaultValues2(cnf, {"variable", "group"}),
+            )
 
     config = configure
 

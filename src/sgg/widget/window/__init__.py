@@ -195,8 +195,8 @@ class Window:
             row_frame.pack(fill="x")
             for j in i:
                 type_ = j.get("type", None)
-                kw:dict = j.get("kw", {})
-                key=kw.pop("key", None)
+                kw = j.get("kw", {})
+                key = kw.pop("key", None)
                 if type_ == "Label":
                     widget = Label(row_frame, **kw)
                 elif type_ == "Image":
