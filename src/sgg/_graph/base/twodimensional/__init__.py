@@ -1,8 +1,8 @@
 from matplotlib.figure import Figure
-
+import copy
 from sgg._graph._axes import _AXES
 from sgg._graph._base import _Top_Graph
-from sgg._models import _setDefaultValues1
+from sgg._models import _getdictkv
 
 __all__ = ("TwoDimensional",)
 
@@ -10,51 +10,33 @@ __all__ = ("TwoDimensional",)
 class TwoDimensional(_Top_Graph, _AXES):
     _default_dict = {}
 
-    def __new__(cls, *args, **kw):
+    def __new__(cls,**kw):
         cls = super().__new__(cls)
-        cls._default_dict = {
-            "dpi": 100,
-            "edgecolor": None,
-            "facecolor": None,
-            "grid": True,
-            "grid_alpha": 0.5,
-            "grid_axis": "both",
-            "grid_color": "gray",
-            "grid_linestyle": "--",
-            "grid_linewidth": 0.7,
-            "grid_which": "major",
-            "title": None,
-            "xlabel": None,
-            "ylabel": None,
-        }
+        cls._kwargs_dict=copy.copy(kw)
+        cls._common_set=set(["dpi","facecolor","edgecolor","grid","xlabel","ylabel","title"])
+        cls._common_dict=dict()
+        for key in cls._common_set:
+            if key in kw:
+                cls._common_dict[key] = kw.pop(key)
+        cls._exclusive_dict=kw
         return cls
 
-    def __init__(self, cnf={}, **kwargs):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kwargs)
+
+    def __init__(self, **kw):
         self._fig = Figure(
             figsize=(5, 4),
-            dpi=self._default_dict["dpi"],
-            facecolor=self._default_dict["facecolor"],
-            edgecolor=self._default_dict["edgecolor"],
+            **_getdictkv(kw,"dpi","facecolor","edgecolor")
         )
         self._ax = self._fig.add_subplot(111)
         self._set_style()
 
     def _set_style(self):
-        dicts = self._default_dict
-        ax = self._ax
-        if dicts["grid"]:
-            self._ax.grid(
-                alpha=dicts["grid_alpha"],
-                axis=dicts["grid_axis"],
-                color=dicts["grid_color"],
-                linestyle=dicts["grid_linestyle"],
-                linewidth=dicts["grid_linewidth"],
-                which=dicts["grid_which"],
-            )
-        ax.set_title(dicts["title"])
-        ax.set_xlabel(dicts["xlabel"])
-        ax.set_ylabel(dicts["ylabel"])
+        if self._common_dict["grid"]:
+            self._ax.grid(True)
+        self._ax.set_title(self._common_dict["title"])
+        self._ax.set_xlabel(self._common_dict["xlabel"])
+        self._ax.set_ylabel(self._common_dict["ylabel"])
+        self._redraw()
 
     def text(self, text, x=0, y=0, **kwargs):
         text = self._ax.text(x, y, text, **kwargs)

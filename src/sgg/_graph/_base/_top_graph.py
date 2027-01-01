@@ -136,5 +136,6 @@ class _Top_Graph:
         self._ax.clear()
 
     def _update(self, kw):
-        for k, v in kw.items():
-            self._default_dict[k] = v
+        for i in self._common_set:
+            if i in kw:
+                self._common_dict[i]=kw[i]

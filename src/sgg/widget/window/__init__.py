@@ -195,7 +195,8 @@ class Window:
             row_frame.pack(fill="x")
             for j in i:
                 type_ = j.get("type", None)
-                kw = j.get("kw", {})
+                kw:dict = j.get("kw", {})
+                key=kw.pop("key", None)
                 if type_ == "Label":
                     widget = Label(row_frame, **kw)
                 elif type_ == "Image":
@@ -366,7 +367,7 @@ class Window:
                     widget = Polarhist(**kw)
                 else:
                     widget = Label(row_frame, text="ウィジェットが存在しません")
-                self._key_set(kw.get("key", None), widget)
+                self._key_set(key, widget)
                 if isinstance(widget, Menu):
                     self._root.config(menu=widget)
                 elif isinstance(widget, _Top_Graph):

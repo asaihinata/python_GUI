@@ -32,6 +32,7 @@ dev = [
     "openpyxl",
     "pandas",
     "pyautogui>=0.9.54",
+    "pyperclip>=1.11.0",
     "pytest",
 ]
 [tool.isort]

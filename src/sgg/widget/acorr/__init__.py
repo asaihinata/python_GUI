@@ -39,7 +39,6 @@ class Acorr(TwoDimensional):
     def _graph_draw(self, kw):
         self._set_style()
         self._graph = self._ax.acorr(kw["x"], **_setDefaultValues2(kw, {"x"}))
-        print(self._graph)
         if kw["label"] is not None:
             self._ax.legend()
 
