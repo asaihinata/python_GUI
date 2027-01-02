@@ -31,8 +31,6 @@ from matplotlib.ticker import (
     StrMethodFormatter,
 )
 
-from sgg._constant import _SCALE_TUPLE
-
 __all__ = ("_AXES",)
 
 
@@ -88,7 +86,15 @@ class _AXES:
         return self._ax.get_xticks(minor=minor)
 
     def set_xscale(self, value, **kwargs):
-        if value in _SCALE_TUPLE or isinstance(value, ScaleBase):
+        if value in (
+            "asinh",
+            "function",
+            "functionlog",
+            "linear",
+            "log",
+            "logit",
+            "symlog",
+        ) or isinstance(value, ScaleBase):
             self._ax.set_xscale(value, **kwargs)
             self._redraw()
 
@@ -360,7 +366,15 @@ class _AXES:
         return self._ax.get_yticks(minor=minor)
 
     def set_yscale(self, value, **kwargs):
-        if value in _SCALE_TUPLE or isinstance(value, ScaleBase):
+        if value in (
+            "asinh",
+            "function",
+            "functionlog",
+            "linear",
+            "log",
+            "logit",
+            "symlog",
+        ) or isinstance(value, ScaleBase):
             self._ax.set_yscale(value, **kwargs)
             self._redraw()
 

@@ -31,6 +31,6 @@ class Radarscatter(Radar, _Radarscatter):
         self._clear()
         self._update(kw)
         if value is not None:
-            self._common_dict["value"] = self._exclusive_dict["value"] = value
+            self._exclusive_dict["value"] = value
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)

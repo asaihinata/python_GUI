@@ -13,14 +13,6 @@ __all__ = ("Boxplot",)
 
 
 class Boxplot(TwoDimensional):
-    # if __matplotlib_version_info__ >= (3, 10):
-    #     cls._exclusive_dict["orientation"] = "vertical"
-    # else:
-    #     cls._exclusive_dict["vert"] = None
-    # if __matplotlib_version_info__ >= (3, 9):
-    #     cls._exclusive_dict["tick_labels"] = None
-    # else:
-    #     cls._exclusive_dict["labels"] = None
     def __init__(self, **kw):
         super().__init__(**kw)
         self._graph_draw(self._exclusive_dict)
@@ -41,7 +33,7 @@ class Boxplot(TwoDimensional):
         self._clear()
         self._update(kw)
         if values is not None:
-            self._common_dict["values"] = self._exclusive_dict["values"] = values
+            self._exclusive_dict["values"] = values
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
 

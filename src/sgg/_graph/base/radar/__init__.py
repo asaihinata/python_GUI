@@ -1,5 +1,3 @@
-import copy
-
 import numpy as np
 from matplotlib.figure import Figure
 
@@ -14,7 +12,6 @@ __all__ = ("Radar",)
 class Radar(_Top_Graph, _AXESPOLAR):
     def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._kwargs_dict = copy.copy(kw)
         cls._common_set = set(["dpi", "facecolor", "edgecolor", "grid", "title"])
         cls._common_dict = dict()
         for key in cls._common_set:

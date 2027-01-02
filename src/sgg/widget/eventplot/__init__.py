@@ -26,7 +26,7 @@ class Eventplot(TwoDimensional):
         self._clear()
         self._update(kw)
         if values is not None:
-            self._common_dict["values"] = self._exclusive_dict["values"] = values
+            self._exclusive_dict["values"] = values
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
 

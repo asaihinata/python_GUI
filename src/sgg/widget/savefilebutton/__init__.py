@@ -1,4 +1,3 @@
-import copy
 from tkinter import Button as tkbutton
 
 from sgg._widget.askbtn import _Ask_File_Btn
@@ -10,7 +9,6 @@ __all__ = ("SaveFileButton",)
 class SaveFileButton(tkbutton, _Ask_File_Btn):
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
-        cls._kwargs_dict = copy.copy(kw)
         cls._ask_keyname_set = set(
             [
                 "confirmoverwrite",

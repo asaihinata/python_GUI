@@ -11,14 +11,10 @@ __all__ = ("Violinplot",)
 
 
 class Violinplot(TwoDimensional):
-    # if __matplotlib_version_info__ < (3, 10):
-    #     cls._exclusive_dict.update({"vert": True})
-    # elif __matplotlib_version_info__ >= (3, 10):
-    #     cls._exclusive_dict.update({"orientation": "vertical"})
-    # elif __matplotlib_version_info__ >= (3, 11):
-    #     cls._exclusive_dict.update({"facecolor": None, "linecolor": None})
     def __init__(self, **kw):
         super().__init__(**kw)
+        if __matplotlib_version_info__ < (3, 11):
+            del self._exclusive_dict["facecolor"], self._exclusive_dict["linecolor"]
         self._graph_draw(self._exclusive_dict)
 
     def _graph_draw(self, kw):
@@ -32,6 +28,6 @@ class Violinplot(TwoDimensional):
         self._clear()
         self._update(kw)
         if values is not None:
-            self._common_dict["values"] = self._exclusive_dict["values"] = values
+            self._exclusive_dict["values"] = values
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)

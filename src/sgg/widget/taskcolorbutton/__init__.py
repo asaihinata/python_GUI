@@ -1,4 +1,3 @@
-import copy
 from tkinter.ttk import Button
 
 from sgg._models import _setDefaultValues
@@ -11,7 +10,6 @@ __all__ = ("TAskColorButton",)
 class TAskColorButton(Button, _Ask_Color_Btn):
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
-        cls._kwargs_dict = copy.copy(kw)
         cls._ask_keyname_set = set(["color", "initialcolor", "parent", "title"])
         cls._common_dict = dict()
         for key in cls._ask_keyname_set:

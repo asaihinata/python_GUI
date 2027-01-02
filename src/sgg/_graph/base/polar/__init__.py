@@ -1,5 +1,3 @@
-import copy
-
 from matplotlib.figure import Figure
 
 from sgg._graph._axes import _AXESPOLAR
@@ -10,10 +8,8 @@ __all__ = ("Polar",)
 
 
 class Polar(_Top_Graph, _AXESPOLAR):
-
     def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._kwargs_dict = copy.copy(kw)
         cls._common_set = set(
             [
                 "dpi",

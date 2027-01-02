@@ -31,7 +31,6 @@ from matplotlib.ticker import (
 )
 from mpl_toolkits.mplot3d import Axes3D
 
-from sgg._constant import _SCALE_TUPLE
 from sgg._graph._axes import _AXES
 
 __all__ = ("_AXES3D",)
@@ -159,7 +158,15 @@ class _AXES3D(_AXES):
         return self._ax.get_zticks(minor=minor)
 
     def set_zscale(self, value, **kwargs):
-        if value in _SCALE_TUPLE or isinstance(value, ScaleBase):
+        if value in (
+            "asinh",
+            "function",
+            "functionlog",
+            "linear",
+            "log",
+            "logit",
+            "symlog",
+        ) or isinstance(value, ScaleBase):
             self._ax.set_zscale(value, **kwargs)
             self._redraw()
 

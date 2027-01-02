@@ -25,7 +25,7 @@ class Polarhist(Polar, _Hist):
     def update(self, values=None, **kw):
         self._clear()
         if values is not None:
-            self._common_dict["values"] = self._exclusive_dict["values"] = values
+            self._exclusive_dict["values"] = values
         self._update(kw)
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)

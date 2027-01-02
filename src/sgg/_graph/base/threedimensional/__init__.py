@@ -1,5 +1,3 @@
-import copy
-
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
@@ -13,7 +11,6 @@ __all__ = ("ThreeDimensional",)
 class ThreeDimensional(_Top_Graph, _AXES3D):
     def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._kwargs_dict = copy.copy(kw)
         cls._common_set = set(
             [
                 "dpi",

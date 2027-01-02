@@ -50,11 +50,11 @@ class DStem(ThreeDimensional):
     def update(self, x=None, y=None, z=None, **kw):
         self._clear()
         if x is not None:
-            self._common_dict["x"] = self._exclusive_dict["x"] = x
+            self._exclusive_dict["x"] = x
         if y is not None:
-            self._common_dict["y"] = self._exclusive_dict["y"] = y
+            self._exclusive_dict["y"] = y
         if z is not None:
-            self._common_dict["z"] = self._exclusive_dict["z"] = z
+            self._exclusive_dict["z"] = z
         self._update(kw)
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)

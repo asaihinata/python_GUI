@@ -4,6 +4,8 @@ __all__ = ("_Ask_Color_Btn", "_Ask_File_Btn", "_Ask_Directory_Btn")
 
 
 class _Ask_Color_Btn:
+    _color = (None, None)
+
     def get_color(self):
         return self._color
 
@@ -15,6 +17,8 @@ class _Ask_Color_Btn:
 
 
 class _Ask_Path_Btn:
+    _path = ""
+
     def __fspath__(self):
         return str(self._path)
 

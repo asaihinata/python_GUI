@@ -41,11 +41,11 @@ class HeatMap(TwoDimensional):
         self._clear()
         self._update(kw)
         if x is not None:
-            self._common_dict["x"] = self._exclusive_dict["x"] = x
+            self._exclusive_dict["x"] = x
         if y is not None:
-            self._common_dict["y"] = self._exclusive_dict["y"] = y
+            self._exclusive_dict["y"] = y
         if C is not None:
-            self._common_dict["C"] = self._exclusive_dict["C"] = C
+            self._exclusive_dict["C"] = C
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
 

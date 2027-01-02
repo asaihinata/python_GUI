@@ -3,8 +3,6 @@ References:
     https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.pie.html#matplotlib.axes.Axes.pie
 """
 
-import copy
-
 import numpy as np
 from matplotlib.figure import Figure
 
@@ -19,7 +17,6 @@ __all__ = ("Pie",)
 class Pie(_Top_Graph):
     def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._kwargs_dict = copy.copy(kw)
         cls._common_set = set(["dpi", "facecolor", "edgecolor", "title"])
         cls._common_dict = dict()
         for key in cls._common_set:
@@ -56,7 +53,7 @@ class Pie(_Top_Graph):
     def update(self, value=None, **kw):
         self._clear()
         if value is not None:
-            self._common_dict["value"] = self._exclusive_dict["value"] = value
+            self._exclusive_dict["value"] = value
         self._update(kw)
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)

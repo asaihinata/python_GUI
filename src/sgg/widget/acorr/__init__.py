@@ -25,7 +25,7 @@ class Acorr(TwoDimensional):
         self._clear()
         self._update(kw)
         if x is not None:
-            self._common_dict["x"] = self._exclusive_dict["x"] = x
+            self._exclusive_dict["x"] = x
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
 

@@ -1,5 +1,3 @@
-import copy
-
 from matplotlib.figure import Figure
 
 from sgg._graph._axes import _AXES
@@ -12,7 +10,6 @@ __all__ = ("TwoDimensional",)
 class TwoDimensional(_Top_Graph, _AXES):
     def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._kwargs_dict = copy.copy(kw)
         cls._common_set = set(
             ["dpi", "facecolor", "edgecolor", "grid", "xlabel", "ylabel", "title"]
         )
