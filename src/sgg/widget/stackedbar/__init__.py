@@ -7,7 +7,7 @@ References:
 import numpy as np
 
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg.exceptions import FraudAxis
 
 __all__ = ("StackedBar",)
@@ -40,7 +40,7 @@ class StackedBar(TwoDimensional):
                     ys,
                     label=None if label is None else label[min(i, len(label) - 1)],
                     bottom=bottom,
-                    **_setDefaultValues2(kw, {"x", "y", "bottom", "label"}),
+                    **_setDefaultValues(kw, {"x", "y", "bottom", "label"}),
                 )
             )
             bottom += ys

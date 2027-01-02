@@ -1,7 +1,7 @@
 from tkinter import BooleanVar
 from tkinter import Checkbutton as tkcheckbutton
 
-from sgg._models import _do_func, _setDefaultValues2
+from sgg._models import _do_func, _setDefaultValues
 
 __all__ = ("Checkbutton",)
 
@@ -24,7 +24,7 @@ class Checkbutton(tkcheckbutton):
             command=lambda x=kw["command"]: _do_func(x),
             onvalue=True,
             offvalue=False,
-            **_setDefaultValues2(kw, {"variable", "command", "group"}),
+            **_setDefaultValues(kw, {"variable", "command", "group"}),
         )
         if groupname in self._group_setting:
             self._group_setting[groupname].append(self)
@@ -33,22 +33,6 @@ class Checkbutton(tkcheckbutton):
 
     def __bool__(self):
         return self._variable.get()
-
-    def configure(self, cnf={}, **kw):
-        if not cnf and not kw:
-            return super().configure()
-        cnf.update(kw)
-        if "command" in cnf:
-            super().configure(
-                command=lambda x=cnf["command"]: _do_func(x),
-                **_setDefaultValues2(cnf, {"variable", "command", "group"}),
-            )
-        else:
-            super().configure(
-                **_setDefaultValues2(cnf, {"variable", "group"}),
-            )
-
-    config = configure
 
     def get(self):
         return self._variable.get()

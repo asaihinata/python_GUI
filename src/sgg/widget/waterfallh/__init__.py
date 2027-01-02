@@ -7,7 +7,7 @@ References:
 import numpy as np
 
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg._widget.bar import _Bar
 from sgg.exceptions import FraudAxis
 
@@ -39,7 +39,7 @@ class Waterfallh(TwoDimensional, _Bar):
             self._y,
             left=left,
             color=color,
-            **_setDefaultValues2(kw, {"x", "y", "left", "downcolor", "upcolor"}),
+            **_setDefaultValues(kw, {"x", "y", "left", "downcolor", "upcolor"}),
         )
         if kw["label"] is not None:
             self._ax.legend()

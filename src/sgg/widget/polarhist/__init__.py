@@ -1,6 +1,5 @@
-from sgg._constant import _POLAR_PROPERTY_DICT
 from sgg._graph.base.polar import Polar
-from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg._widget.hist import _Hist
 
 __all__ = ("Polarhist",)
@@ -17,10 +16,11 @@ class Polarhist(Polar, _Hist):
             kw["values"],
             rwidth=kw["width"],
             orientation="vertical",
-            **_setDefaultValues2(kw, {"values", "orientation", "width"}),
+            **_setDefaultValues(kw, {"values", "orientation", "width"}),
         )
         if kw["label"] is not None:
             self._ax.legend()
+        self._redraw()
 
     def update(self, values=None, **kw):
         self._clear()
@@ -29,4 +29,3 @@ class Polarhist(Polar, _Hist):
         self._update(kw)
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
-        self._redraw()

@@ -1,7 +1,7 @@
 from tkinter import Entry as tkentry
 from tkinter import Variable
 
-from sgg._models import _setDefaultValues2
+from sgg._models import _setDefaultValues
 
 __all__ = ("Entry",)
 
@@ -12,7 +12,7 @@ class Entry(tkentry):
         super().__init__(
             master,
             textvariable=self._variable,
-            **_setDefaultValues2(kw, {"value", "textvariable"}),
+            **_setDefaultValues(kw, {"value", "textvariable"}),
         )
 
     def set(self, value):

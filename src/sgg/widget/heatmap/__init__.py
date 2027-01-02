@@ -6,12 +6,7 @@ References:
 from numpy import meshgrid
 
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import (
-    _is_array1d,
-    _realnumber_array,
-    _setDefaultValues2,
-    _update_dict,
-)
+from sgg._models import _is_array1d, _realnumber_array, _setDefaultValues, _update_dict
 
 __all__ = ("HeatMap",)
 
@@ -27,7 +22,7 @@ class HeatMap(TwoDimensional):
         y = kw.get("y", None)
         if x is None or y is None:
             self._graph = self._ax.pcolormesh(
-                kw["C"], **_setDefaultValues2(kw, {"x", "y", "C"})
+                kw["C"], **_setDefaultValues(kw, {"x", "y", "C"})
             )
         else:
             if not (_is_array1d(x) and _realnumber_array(x)):
@@ -36,7 +31,7 @@ class HeatMap(TwoDimensional):
                 raise ValueError
             X, Y = meshgrid(x, y)
             self._graph = self._ax.pcolormesh(
-                X, Y, kw["C"], **_setDefaultValues2(kw, {"x", "y", "C"})
+                X, Y, kw["C"], **_setDefaultValues(kw, {"x", "y", "C"})
             )
         if kw["label"] is not None:
             self._ax.legend()

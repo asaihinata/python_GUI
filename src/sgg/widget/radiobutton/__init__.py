@@ -1,7 +1,7 @@
 from tkinter import BooleanVar
 from tkinter import Radiobutton as tkradiobutton
 
-from sgg._models import _do_func, _setDefaultValues2
+from sgg._models import _do_func, _setDefaultValues
 
 __all__ = ("Radiobutton",)
 
@@ -23,21 +23,5 @@ class Radiobutton(tkradiobutton):
             command=lambda x=kw["command"]: _do_func(x),
             variable=self._variable,
             value=self,
-            **_setDefaultValues2(kw, {"command", "group", "value", "variable"}),
+            **_setDefaultValues(kw, {"command", "group", "value", "variable"}),
         )
-
-    def configure(self, cnf={}, **kw):
-        if not cnf and not kw:
-            return super().configure()
-        cnf.update(kw)
-        if "command" in cnf:
-            super().configure(
-                command=lambda x=kw["command"]: _do_func(x),
-                **_setDefaultValues2(kw, {"command", "group", "value", "variable"}),
-            )
-        else:
-            super().configure(
-                **_setDefaultValues2(kw, {"group", "value", "variable"}),
-            )
-
-    config = configure

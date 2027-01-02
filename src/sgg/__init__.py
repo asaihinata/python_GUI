@@ -14,8 +14,8 @@ class gui(object):
     @classmethod
     def window(
         cls,
-        alpha=1.0,
         layout=None,
+        alpha=1.0,
         maximize=False,
         scroll=False,
         scroll_x=False,
@@ -100,7 +100,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Label", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Label", "kw": bound.arguments}
 
     @staticmethod
     def Image(
@@ -174,7 +174,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Image", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Image", "kw": bound.arguments}
 
     @staticmethod
     def Button(
@@ -258,7 +258,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Button", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Button", "kw": bound.arguments}
 
     @staticmethod
     def AskColorButton(
@@ -348,7 +348,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "AskColorButton", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "AskColorButton", "kw": bound.arguments}
 
     @staticmethod
     def AskDirectoryButton(
@@ -438,7 +438,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "AskDirectoryButton", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "AskDirectoryButton", "kw": bound.arguments}
 
     @staticmethod
     def AskFileButton(
@@ -534,7 +534,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "AskFileButton", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "AskFileButton", "kw": bound.arguments}
 
     @staticmethod
     def SaveFileButton(
@@ -632,7 +632,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "SaveFileButton", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "SaveFileButton", "kw": bound.arguments}
 
     @staticmethod
     def Checkbutton(
@@ -724,7 +724,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Checkbutton", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Checkbutton", "kw": bound.arguments}
 
     @staticmethod
     def Radiobutton(
@@ -816,8 +816,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        bound.apply_defaults()
-        return {"type": "Radiobutton", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Radiobutton", "kw": bound.arguments}
 
     @staticmethod
     def Scale(
@@ -897,7 +896,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Scale", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Scale", "kw": bound.arguments}
 
     @staticmethod
     def Listbox(
@@ -959,7 +958,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Listbox", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Listbox", "kw": bound.arguments}
 
     @staticmethod
     def Text(
@@ -1059,7 +1058,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Text", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Text", "kw": bound.arguments}
 
     @staticmethod
     def Entry(
@@ -1143,7 +1142,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Entry", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Entry", "kw": bound.arguments}
 
     @staticmethod
     def Spinlist(
@@ -1245,7 +1244,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Spinlist", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Spinlist", "kw": bound.arguments}
 
     @staticmethod
     def SpinNumber(
@@ -1353,7 +1352,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "SpinNumber", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "SpinNumber", "kw": bound.arguments}
 
     @staticmethod
     def Menu(
@@ -1409,7 +1408,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Menu", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Menu", "kw": bound.arguments}
 
     @staticmethod
     def Frame(
@@ -1431,7 +1430,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Frame", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "Frame", "kw": bound.arguments}
 
     @staticmethod
     def FrameLabel(
@@ -1475,7 +1474,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "FrameLabel", "kw": bound.arguments}
+        return {"type": 1, "widgetname": "FrameLabel", "kw": bound.arguments}
 
     @staticmethod
     def TLabel(
@@ -1521,7 +1520,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TLabel", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TLabel", "kw": bound.arguments}
 
     @staticmethod
     def TImage(
@@ -1571,7 +1570,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TImage", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TImage", "kw": bound.arguments}
 
     @staticmethod
     def TButton(
@@ -1607,7 +1606,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TButton", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TButton", "kw": bound.arguments}
 
     @staticmethod
     def TAskColorButton(
@@ -1649,7 +1648,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TAskColorButton", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TAskColorButton", "kw": bound.arguments}
 
     @staticmethod
     def TAskDirectoryButton(
@@ -1691,7 +1690,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TAskDirectoryButton", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TAskDirectoryButton", "kw": bound.arguments}
 
     @staticmethod
     def TAskFileButton(
@@ -1739,7 +1738,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TAskFileButton", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TAskFileButton", "kw": bound.arguments}
 
     @staticmethod
     def TSaveFileButton(
@@ -1789,7 +1788,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TSaveFileButton", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TSaveFileButton", "kw": bound.arguments}
 
     @staticmethod
     def TCheckbutton(
@@ -1825,7 +1824,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TCheckbutton", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TCheckbutton", "kw": bound.arguments}
 
     @staticmethod
     def TRadiobutton(
@@ -1861,7 +1860,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TRadiobutton", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TRadiobutton", "kw": bound.arguments}
 
     @staticmethod
     def TSpinlist(
@@ -1907,7 +1906,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TSpinlist", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TSpinlist", "kw": bound.arguments}
 
     @staticmethod
     def TSpinNumber(
@@ -1959,7 +1958,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TSpinNumber", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TSpinNumber", "kw": bound.arguments}
 
     @staticmethod
     def TEntry(
@@ -1999,7 +1998,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TEntry", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TEntry", "kw": bound.arguments}
 
     @staticmethod
     def TScale(
@@ -2031,7 +2030,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TScale", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TScale", "kw": bound.arguments}
 
     @staticmethod
     def TProgressbar(
@@ -2059,7 +2058,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TProgressbar", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TProgressbar", "kw": bound.arguments}
 
     @staticmethod
     def TFrame(
@@ -2079,7 +2078,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TFrame", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TFrame", "kw": bound.arguments}
 
     @staticmethod
     def TFrameLabel(
@@ -2111,11 +2110,11 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TFrameLabel", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TFrameLabel", "kw": bound.arguments}
 
     @staticmethod
     def TNotebook(
-        layout=None,
+        tab=None,
         cursor="",
         height=0,
         name=None,
@@ -2125,7 +2124,7 @@ class gui(object):
         key=None,
     ):
         bound = signature(gui.TNotebook).bind(
-            layout,
+            tab,
             cursor,
             height,
             name,
@@ -2135,7 +2134,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "TNotebook", "kw": bound.arguments}
+        return {"type": 2, "widgetname": "TNotebook", "kw": bound.arguments}
 
     # グラフ
     @staticmethod
@@ -2162,6 +2161,7 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         title=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Pie).bind(
@@ -2187,10 +2187,11 @@ class gui(object):
             edgecolor,
             facecolor,
             title,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Pie", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Pie", "kw": bound.arguments}
 
     @staticmethod
     def Loglog(
@@ -2223,15 +2224,10 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="both",  # "both"
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Loglog).bind(
@@ -2267,10 +2263,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Loglog", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Loglog", "kw": bound.arguments}
 
     @staticmethod
     def Plot(
@@ -2303,6 +2300,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Plot).bind(
@@ -2335,10 +2333,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Plot", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Plot", "kw": bound.arguments}
 
     @staticmethod
     def Bar(
@@ -2358,6 +2357,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Bar).bind(
@@ -2377,10 +2377,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Bar", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Bar", "kw": bound.arguments}
 
     @staticmethod
     def Barh(
@@ -2400,6 +2401,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Barh).bind(
@@ -2419,10 +2421,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Barh", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Barh", "kw": bound.arguments}
 
     @staticmethod
     def Scatter(
@@ -2449,6 +2452,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Scatter).bind(
@@ -2475,10 +2479,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Scatter", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Scatter", "kw": bound.arguments}
 
     @staticmethod
     def Stem(
@@ -2497,6 +2502,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Stem).bind(
@@ -2515,10 +2521,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Stem", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Stem", "kw": bound.arguments}
 
     @staticmethod
     def Stackplot(
@@ -2535,6 +2542,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Stackplot).bind(
@@ -2551,10 +2559,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Stackplot", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Stackplot", "kw": bound.arguments}
 
     @staticmethod
     def Stairs(
@@ -2571,6 +2580,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Stairs).bind(
@@ -2587,10 +2597,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Stairs", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Stairs", "kw": bound.arguments}
 
     @staticmethod
     def Fill(
@@ -2609,6 +2620,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Fill).bind(
@@ -2627,10 +2639,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Fill", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Fill", "kw": bound.arguments}
 
     @staticmethod
     def Fill_Between(
@@ -2649,6 +2662,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Fill_Between).bind(
@@ -2667,10 +2681,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Fill_Between", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Fill_Between", "kw": bound.arguments}
 
     @staticmethod
     def Hist(
@@ -2695,6 +2710,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Hist).bind(
@@ -2719,10 +2735,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Hist", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Hist", "kw": bound.arguments}
 
     @staticmethod
     def Boxplot(
@@ -2759,6 +2776,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Boxplot).bind(
@@ -2795,10 +2813,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Boxplot", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Boxplot", "kw": bound.arguments}
 
     @staticmethod
     def Errorbar(
@@ -2834,6 +2853,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Errorbar).bind(
@@ -2869,10 +2889,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Errorbar", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Errorbar", "kw": bound.arguments}
 
     @staticmethod
     def Violinplot(
@@ -2893,6 +2914,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Violinplot).bind(
@@ -2913,10 +2935,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Violinplot", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Violinplot", "kw": bound.arguments}
 
     @staticmethod
     def Eventplot(
@@ -2936,6 +2959,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Eventplot).bind(
@@ -2955,10 +2979,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Eventplot", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Eventplot", "kw": bound.arguments}
 
     @staticmethod
     def Hist2D(
@@ -2981,6 +3006,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Hist2D).bind(
@@ -3003,10 +3029,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Hist2D", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Hist2D", "kw": bound.arguments}
 
     @staticmethod
     def Hexbin(
@@ -3038,6 +3065,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Hexbin).bind(
@@ -3069,10 +3097,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Hexbin", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Hexbin", "kw": bound.arguments}
 
     @staticmethod
     def Ecdf(
@@ -3098,6 +3127,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Ecdf).bind(
@@ -3123,10 +3153,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Ecdf", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Ecdf", "kw": bound.arguments}
 
     @staticmethod
     def Waterfall(
@@ -3144,6 +3175,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Waterfall).bind(
@@ -3161,10 +3193,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Waterfall", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Waterfall", "kw": bound.arguments}
 
     @staticmethod
     def Waterfallh(
@@ -3182,6 +3215,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Waterfallh).bind(
@@ -3199,10 +3233,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Waterfallh", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Waterfallh", "kw": bound.arguments}
 
     @staticmethod
     def Specgram(
@@ -3231,6 +3266,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Specgram).bind(
@@ -3259,10 +3295,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Specgram", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Specgram", "kw": bound.arguments}
 
     @staticmethod
     def HeatMap(
@@ -3285,6 +3322,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.HeatMap).bind(
@@ -3307,10 +3345,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "HeatMap", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "HeatMap", "kw": bound.arguments}
 
     @staticmethod
     def PercentageBar(
@@ -3327,6 +3366,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.PercentageBar).bind(
@@ -3343,10 +3383,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "PercentageBar", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "PercentageBar", "kw": bound.arguments}
 
     @staticmethod
     def PercentageBarh(
@@ -3363,6 +3404,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.PercentageBarh).bind(
@@ -3379,10 +3421,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "PercentageBarh", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "PercentageBarh", "kw": bound.arguments}
 
     @staticmethod
     def StackedBar(
@@ -3399,6 +3442,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.StackedBar).bind(
@@ -3415,10 +3459,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "StackedBar", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "StackedBar", "kw": bound.arguments}
 
     @staticmethod
     def StackedBarh(
@@ -3435,6 +3480,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.StackedBarh).bind(
@@ -3451,10 +3497,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "StackedBarh", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "StackedBarh", "kw": bound.arguments}
 
     @staticmethod
     def Acorr(
@@ -3471,6 +3518,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Acorr).bind(
@@ -3487,10 +3535,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Acorr", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Acorr", "kw": bound.arguments}
 
     @staticmethod
     def GroupBar(
@@ -3509,6 +3558,7 @@ class gui(object):
         title=None,
         xlabel=None,
         ylabel=None,
+        cursor=None,
         key=None,
     ):
         _check_module_versions("matplotlib", "3.11")
@@ -3528,10 +3578,11 @@ class gui(object):
             title,
             xlabel,
             ylabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "GroupBar", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "GroupBar", "kw": bound.arguments}
 
     @staticmethod
     def DPlot(
@@ -3563,16 +3614,11 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         title=None,
         xlabel=None,
         ylabel=None,
         zlabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.DPlot).bind(
@@ -3608,10 +3654,11 @@ class gui(object):
             xlabel,
             ylabel,
             zlabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "DPlot", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "DPlot", "kw": bound.arguments}
 
     @staticmethod
     def DBar(
@@ -3627,16 +3674,11 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         title=None,
         xlabel=None,
         ylabel=None,
         zlabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.DBar).bind(
@@ -3656,10 +3698,11 @@ class gui(object):
             xlabel,
             ylabel,
             zlabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "DBar", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "DBar", "kw": bound.arguments}
 
     @staticmethod
     def DStem(
@@ -3676,16 +3719,11 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         title=None,
         xlabel=None,
         ylabel=None,
         zlabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.DStem).bind(
@@ -3706,10 +3744,11 @@ class gui(object):
             xlabel,
             ylabel,
             zlabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "DStem", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "DStem", "kw": bound.arguments}
 
     @staticmethod
     def DScatter(
@@ -3735,16 +3774,11 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         title=None,
         xlabel=None,
         ylabel=None,
         zlabel=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.DScatter).bind(
@@ -3774,10 +3808,11 @@ class gui(object):
             xlabel,
             ylabel,
             zlabel,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "DScatter", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "DScatter", "kw": bound.arguments}
 
     @staticmethod
     def Radarplot(
@@ -3806,13 +3841,8 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         title=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Radarplot).bind(
@@ -3842,10 +3872,11 @@ class gui(object):
             facecolor,
             grid,
             title,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Radarplot", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Radarplot", "kw": bound.arguments}
 
     @staticmethod
     def Radarplotclose(
@@ -3874,13 +3905,8 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         title=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Radarplotclose).bind(
@@ -3910,10 +3936,11 @@ class gui(object):
             facecolor,
             grid,
             title,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Radarplotclose", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Radarplotclose", "kw": bound.arguments}
 
     @staticmethod
     def Radarscatter(
@@ -3934,13 +3961,8 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         title=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Radarscatter).bind(
@@ -3962,10 +3984,11 @@ class gui(object):
             facecolor,
             grid,
             title,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Radarscatter", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Radarscatter", "kw": bound.arguments}
 
     @staticmethod
     def Radarfill(
@@ -3982,13 +4005,8 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         title=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Radarfill).bind(
@@ -4006,10 +4024,11 @@ class gui(object):
             facecolor,
             grid,
             title,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Radarfill", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Radarfill", "kw": bound.arguments}
 
     @staticmethod
     def Polarplot(
@@ -4039,17 +4058,12 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         theta_direction=True,
         theta_offset=0,
         theta_zero_location_loc="E",
         theta_zero_location_offset=0.0,
         title=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Polarplot).bind(
@@ -4084,10 +4098,11 @@ class gui(object):
             theta_zero_location_loc,
             theta_zero_location_offset,
             title,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Polarplot", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Polarplot", "kw": bound.arguments}
 
     @staticmethod
     def Polarscatter(
@@ -4111,17 +4126,12 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         theta_direction=True,
         theta_offset=0,
         theta_zero_location_loc="E",
         theta_zero_location_offset=0.0,
         title=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Polarscatter).bind(
@@ -4150,10 +4160,11 @@ class gui(object):
             theta_zero_location_loc,
             theta_zero_location_offset,
             title,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Polarscatter", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Polarscatter", "kw": bound.arguments}
 
     @staticmethod
     def Polarstem(
@@ -4168,17 +4179,12 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         theta_direction=True,
         theta_offset=0,
         theta_zero_location_loc="E",
         theta_zero_location_offset=0.0,
         title=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Polarstem).bind(
@@ -4198,10 +4204,11 @@ class gui(object):
             theta_zero_location_loc,
             theta_zero_location_offset,
             title,
+            cursor,
             key,
         )
         bound.apply_defaults()
-        return {"type": "Polarstem", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Polarstem", "kw": bound.arguments}
 
     @staticmethod
     def Polarhist(
@@ -4222,17 +4229,12 @@ class gui(object):
         edgecolor=None,
         facecolor=None,
         grid=True,
-        grid_alpha=0.5,
-        grid_axis="both",
-        grid_color="gray",
-        grid_linestyle="--",
-        grid_linewidth=0.7,
-        grid_which="major",
         theta_direction=True,
         theta_offset=0,
         theta_zero_location_loc="E",
         theta_zero_location_offset=0.0,
         title=None,
+        cursor=None,
         key=None,
     ):
         bound = signature(gui.Polarhist).bind(
@@ -4261,7 +4263,7 @@ class gui(object):
             key,
         )
         bound.apply_defaults()
-        return {"type": "Polarhist", "kw": bound.arguments}
+        return {"type": 3, "widgetname": "Polarhist", "kw": bound.arguments}
 
     @staticmethod
     def AskColor(color=None, **kw):

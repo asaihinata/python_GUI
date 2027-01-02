@@ -6,7 +6,7 @@ References:
 import numpy as np
 
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _realnumber_array, _setDefaultValues2, _update_dict
+from sgg._models import _realnumber_array, _setDefaultValues, _update_dict
 from sgg.version import __matplotlib_version_info__
 
 __all__ = ("Boxplot",)
@@ -31,7 +31,7 @@ class Boxplot(TwoDimensional):
         if values is None or not _realnumber_array(values):
             raise TypeError
         self._graph = self._ax.boxplot(
-            np.asarray(values).T, **_setDefaultValues2(kw, {"values"})
+            np.asarray(values).T, **_setDefaultValues(kw, {"values"})
         )
         if kw["label"] is not None:
             self._ax.legend()

@@ -1,7 +1,7 @@
 from tkinter import DoubleVar, IntVar
 from tkinter.ttk import Progressbar
 
-from sgg._models import _setDefaultValues2
+from sgg._models import _setDefaultValues
 
 __all__ = ("TProgressbar",)
 
@@ -27,7 +27,7 @@ class TProgressbar(Progressbar):
             maximum=maximum,
             class_="TProgressbar",
             style=stylename,
-            **_setDefaultValues2(kw, {"maximum"}),
+            **_setDefaultValues(kw, {"maximum"}),
         )
 
     def get_value(self):

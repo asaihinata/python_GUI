@@ -1,65 +1,48 @@
+import copy
+
 import numpy as np
 from matplotlib.figure import Figure
 
 from sgg._graph._axes import _AXESPOLAR
 from sgg._graph._base import _Top_Graph
 from sgg._graph.base.radar.custom import radar_factory
-from sgg._models import _setDefaultValues1
+from sgg._models import _getdictkv
 
 __all__ = ("Radar",)
 
 
 class Radar(_Top_Graph, _AXESPOLAR):
-
-    def __new__(cls, *args, **kw):
+    def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._common_dict = {
-            "dpi": 100,
-            "edgecolor": None,
-            "facecolor": None,
-            "grid": True,
-            "grid_alpha": 0.5,
-            "grid_axis": "both",
-            "grid_color": "gray",
-            "grid_linestyle": "--",
-            "grid_linewidth": 0.7,
-            "grid_which": "major",
-            "title": None,
-        }
+        cls._kwargs_dict = copy.copy(kw)
+        cls._common_set = set(["dpi", "facecolor", "edgecolor", "grid", "title"])
+        cls._common_dict = dict()
+        for key in cls._common_set:
+            if key in kw:
+                cls._common_dict[key] = kw.pop(key)
+        cls._exclusive_dict = kw
         return cls
 
-    def __init__(self, cnf={}, **kwargs):
-        self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kwargs)
+    def __init__(self, **kw):
         self._set_theta()
         self._fig = Figure(
-            figsize=(5, 4),
-            dpi=self._common_dict["dpi"],
-            facecolor=self._common_dict["facecolor"],
-            edgecolor=self._common_dict["edgecolor"],
+            figsize=(5, 4), **_getdictkv(kw, "dpi", "facecolor", "edgecolor")
         )
         self._ax = self._fig.add_subplot(111, projection="radar")
         self._set_style()
 
     def _set_style(self):
-        dicts = self._common_dict
-        ax = self._ax
-        if dicts["grid"]:
-            ax.grid(
-                alpha=dicts["grid_alpha"],
-                axis=dicts["grid_axis"],
-                color=dicts["grid_color"],
-                linestyle=dicts["grid_linestyle"],
-                linewidth=dicts["grid_linewidth"],
-                which=dicts["grid_which"],
-            )
+        if self._common_dict["grid"]:
+            self._ax.grid(True)
         self._set_theta()
-        ax.set_title(dicts["title"])
-        ax.set_xticks(self._theta)
-        ax.set_theta_zero_location("N")  # 方向の決定
-        ax.set_theta_direction(-1)  # 時計回り
+        self._ax.set_title(self._common_dict["title"])
+        self._ax.set_xticks(self._theta)
+        self._ax.set_theta_zero_location("N")  # 方向の決定
+        self._ax.set_theta_direction(-1)  # 時計回り
+        self._redraw()
 
     def _set_theta(self):
-        self._theta = radar_factory(np.asarray(self._common_dict["value"]).shape[-1])
+        self._theta = radar_factory(np.asarray(self._exclusive_dict["value"]).shape[-1])
         return self._theta
 
     def _update(self, kw):

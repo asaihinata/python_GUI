@@ -3,41 +3,14 @@ References:
     https://matplotlib.org/stable/api/_as_gen/mpl_toolkits.mplot3d.axes3d.Axes3D.scatter.html
 """
 
-from sgg._constant import _THREEDIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.threedimensional import ThreeDimensional
-from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg._widget.scatter import _Scatter3D
 
 __all__ = ("DScatter",)
 
 
 class DScatter(ThreeDimensional, _Scatter3D):
-
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._exclusive_dict = {
-            "alpha": None,
-            "c": None,
-            "cmap": None,
-            "colorizer": None,
-            "edgecolors": None,
-            "label": None,
-            "linestyle": "-",
-            "linewidths": None,
-            "marker": None,
-            "norm": None,
-            "plotnonfinite": False,
-            "s": 20,
-            "zdir": "z",
-            "vmax": None,
-            "vmin": None,
-            "x": None,
-            "y": None,
-            "z": 0,
-        }
-        cls._common_dict = cls._exclusive_dict | _THREEDIMENSIONAL_PROPERTY_DICT
-        return cls
-
     def __init__(self, **kw):
         super().__init__(**kw)
         self._graph_draw(self._exclusive_dict)
@@ -45,10 +18,11 @@ class DScatter(ThreeDimensional, _Scatter3D):
     def _graph_draw(self, kw):
         self._set_style()
         self._graph = self._ax.scatter(
-            kw["x"], kw["y"], kw["z"], **_setDefaultValues2(kw, {"x", "y", "z"})
+            kw["x"], kw["y"], kw["z"], **_setDefaultValues(kw, {"x", "y", "z"})
         )
         if kw["label"] is not None:
             self._ax.legend()
+        self._redraw()
 
     def update(self, x=None, y=None, z=None, **kw):
         self._clear()
@@ -61,4 +35,3 @@ class DScatter(ThreeDimensional, _Scatter3D):
         self._update(kw)
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
-        self._redraw()

@@ -1,6 +1,5 @@
-from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 
 __all__ = ("Fill_Between",)
 
@@ -13,7 +12,7 @@ class Fill_Between(TwoDimensional):
     def _graph_draw(self, kw):
         self._set_style()
         self._graph = self._ax.fill_between(
-            kw["x"], kw["y1"], kw["y2"], **_setDefaultValues2(kw, {"x", "y1", "y2"})
+            kw["x"], kw["y1"], kw["y2"], **_setDefaultValues(kw, {"x", "y1", "y2"})
         )
         if kw["label"] is not None:
             self._ax.legend()

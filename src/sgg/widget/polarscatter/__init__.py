@@ -1,36 +1,11 @@
-from sgg._constant import _POLAR_PROPERTY_DICT
 from sgg._graph.base.polar import Polar
-from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg._widget.scatter import _Scatter
 
 __all__ = ("Polarscatter",)
 
 
 class Polarscatter(Polar, _Scatter):
-
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._exclusive_dict = {
-            "alpha": None,
-            "c": None,
-            "cmap": None,
-            "colorizer": None,
-            "edgecolors": None,
-            "label": None,
-            "linestyle": "-",
-            "linewidths": None,
-            "marker": None,
-            "norm": None,
-            "plotnonfinite": False,
-            "s": None,
-            "vmax": None,
-            "vmin": None,
-            "x": None,
-            "y": None,
-        }
-        cls._common_dict = cls._exclusive_dict | _POLAR_PROPERTY_DICT
-        return cls
-
     def __init__(self, **kw):
         super().__init__(**kw)
         self._graph_draw(self._exclusive_dict)
@@ -38,7 +13,7 @@ class Polarscatter(Polar, _Scatter):
     def _graph_draw(self, kw):
         self._set_style()
         self._graph = self._ax.scatter(
-            kw["x"], kw["y"], **_setDefaultValues2(kw, {"x", "y"})
+            kw["x"], kw["y"], **_setDefaultValues(kw, {"x", "y"})
         )
         if kw["label"] is not None:
             self._ax.legend()

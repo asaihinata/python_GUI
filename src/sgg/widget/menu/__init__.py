@@ -1,13 +1,13 @@
 from tkinter import Menu as tkmenu
 
-from sgg._models import _do_func, _setDefaultValues2
+from sgg._models import _do_func, _setDefaultValues
 
 __all__ = ("Menu",)
 
 
 class Menu(tkmenu):
     def __init__(self, master=None, **kw):
-        _set_dict = _setDefaultValues2(kw, {"menubar"})
+        _set_dict = _setDefaultValues(kw, {"menubar"})
         super().__init__(master, **_set_dict)
         menubar = kw.get("menubar")
         if menubar is not None:

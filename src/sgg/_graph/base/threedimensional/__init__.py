@@ -1,62 +1,53 @@
+import copy
+
 from matplotlib.figure import Figure
 from mpl_toolkits.mplot3d import Axes3D
 
 from sgg._graph._axes import _AXES3D
 from sgg._graph._base import _Top_Graph
-from sgg._models import _setDefaultValues1
+from sgg._models import _getdictkv
 
 __all__ = ("ThreeDimensional",)
 
 
 class ThreeDimensional(_Top_Graph, _AXES3D):
-
-    def __new__(cls, *args, **kw):
+    def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._common_dict = {
-            "dpi": 100,
-            "edgecolor": None,
-            "facecolor": None,
-            "grid": True,
-            "grid_alpha": 0.5,
-            "grid_axis": "both",
-            "grid_color": "gray",
-            "grid_linestyle": "--",
-            "grid_linewidth": 0.7,
-            "grid_which": "major",
-            "title": None,
-            "xlabel": None,
-            "ylabel": None,
-            "zlabel": None,
-        }
+        cls._kwargs_dict = copy.copy(kw)
+        cls._common_set = set(
+            [
+                "dpi",
+                "facecolor",
+                "edgecolor",
+                "grid",
+                "xlabel",
+                "ylabel",
+                "zlabel",
+                "title",
+            ]
+        )
+        cls._common_dict = dict()
+        for key in cls._common_set:
+            if key in kw:
+                cls._common_dict[key] = kw.pop(key)
+        cls._exclusive_dict = kw
         return cls
 
-    def __init__(self, cnf={}, **kwargs):
-        self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kwargs)
+    def __init__(self, **kw):
         self._fig = Figure(
-            figsize=(5, 4),
-            dpi=self._common_dict["dpi"],
-            facecolor=self._common_dict["facecolor"],
-            edgecolor=self._common_dict["edgecolor"],
+            figsize=(5, 4), **_getdictkv(kw, "dpi", "facecolor", "edgecolor")
         )
         self._ax: Axes3D = self._fig.add_subplot(111, projection="3d")
         self._set_style()
 
     def _set_style(self):
-        dicts = self._common_dict
-        ax = self._ax
-        if dicts["grid"]:
-            self._ax.grid(
-                alpha=dicts["grid_alpha"],
-                axis=dicts["grid_axis"],
-                color=dicts["grid_color"],
-                linestyle=dicts["grid_linestyle"],
-                linewidth=dicts["grid_linewidth"],
-                which=dicts["grid_which"],
-            )
-        ax.set_title(dicts["title"])
-        ax.set_xlabel(dicts["xlabel"])
-        ax.set_ylabel(dicts["ylabel"])
-        ax.set_zlabel(dicts["zlabel"])
+        if self._common_dict["grid"]:
+            self._ax.grid(True)
+        self._ax.set_title(self._common_dict["title"])
+        self._ax.set_xlabel(self._common_dict["xlabel"])
+        self._ax.set_ylabel(self._common_dict["ylabel"])
+        self._ax.set_zlabel(self._common_dict["zlabel"])
+        self._redraw()
 
     def disable_mouse_rotation(self):
         self._ax.disable_mouse_rotation()

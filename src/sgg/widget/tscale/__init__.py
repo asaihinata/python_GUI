@@ -1,6 +1,6 @@
 from tkinter.ttk import Scale
 
-from sgg._models import _do_func, _setDefaultValues2
+from sgg._models import _do_func, _setDefaultValues
 
 __all__ = ("TScale",)
 
@@ -16,5 +16,5 @@ class TScale(Scale):
             class_="TScale",
             style=stylename,
             command=lambda _: _do_func(kw["command"]),
-            **_setDefaultValues2(kw, {"command"}),
+            **_setDefaultValues(kw, {"command"}),
         )

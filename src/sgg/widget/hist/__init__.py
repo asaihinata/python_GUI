@@ -4,7 +4,7 @@ References:
 """
 
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg._widget.hist import _Hist
 
 __all__ = ("Hist",)
@@ -20,7 +20,7 @@ class Hist(TwoDimensional, _Hist):
         self._graph = self._ax.hist(
             kw["values"],
             rwidth=kw["width"],
-            **_setDefaultValues2(kw, {"values", "width"}),
+            **_setDefaultValues(kw, {"values", "width"}),
         )
         if kw["label"] is not None:
             self._ax.legend()

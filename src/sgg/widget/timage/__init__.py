@@ -5,7 +5,7 @@ from tkinter.ttk import Label
 from PIL.Image import open
 from PIL.ImageTk import PhotoImage
 
-from sgg._models import _setDefaultValues2
+from sgg._models import _setDefaultValues
 from sgg._widget.image import _Image
 
 __all__ = ("TImage",)
@@ -25,6 +25,6 @@ class TImage(Label, _Image):
             class_="TLabel",
             style="TLabel",
             image=images,
-            **_setDefaultValues2(kw, {"file"}),
+            **_setDefaultValues(kw, {"file"}),
         )
         self.image = images

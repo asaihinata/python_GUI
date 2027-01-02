@@ -1,24 +1,9 @@
 from pathlib import Path
 
-from sgg._models import _delete_keys, _setDefaultValues1
-
 __all__ = ("_Ask_Color_Btn", "_Ask_File_Btn", "_Ask_Directory_Btn")
 
 
-class _Ask_Btn_base:
-    def configure(self, cnf={}, **kwargs):
-        if not cnf and not kwargs:
-            return super().configure()
-        self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kwargs)
-        self._exclusive_dict = _setDefaultValues1(
-            self._exclusive_dict, self._common_dict
-        )
-        return super().configure(_delete_keys(self._common_dict, self._exclusive_dict))
-
-    config = configure
-
-
-class _Ask_Color_Btn(_Ask_Btn_base):
+class _Ask_Color_Btn:
     def get_color(self):
         return self._color
 
@@ -29,7 +14,7 @@ class _Ask_Color_Btn(_Ask_Btn_base):
         return self._color[1]
 
 
-class _Ask_Path_Btn(_Ask_Btn_base):
+class _Ask_Path_Btn:
     def __fspath__(self):
         return str(self._path)
 

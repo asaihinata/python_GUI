@@ -1,7 +1,7 @@
 from tkinter import Listbox as tklistbox
 from tkinter import Variable
 
-from sgg._models import _setDefaultValues2, _to_list
+from sgg._models import _setDefaultValues, _to_list
 
 __all__ = ("Listbox",)
 
@@ -16,7 +16,7 @@ class Listbox(tklistbox):
         super().__init__(
             master,
             listvariable=Variable(value=values),
-            **_setDefaultValues2(kw, {"values"}),
+            **_setDefaultValues(kw, {"values"}),
         )
 
     def __len__(self):
@@ -36,7 +36,7 @@ class Listbox(tklistbox):
             values = _to_list(values)
         super().configure(
             listvariable=Variable(value=values),
-            **_setDefaultValues2(kw, {"values"}),
+            **_setDefaultValues(kw, {"values"}),
         )
 
     config = configure

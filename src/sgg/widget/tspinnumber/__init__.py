@@ -2,7 +2,7 @@ from numbers import Real
 from tkinter import DoubleVar, IntVar
 from tkinter.ttk import Spinbox
 
-from sgg._models import _do_func, _setDefaultValues2
+from sgg._models import _do_func, _setDefaultValues
 from sgg._widget.spinnumber import _Spinnumber
 
 __all__ = ("TSpinNumber",)
@@ -35,7 +35,7 @@ class TSpinNumber(Spinbox, _Spinnumber):
             textvariable=self._textvariable,
             from_=from_,
             to=to,
-            **_setDefaultValues2(
+            **_setDefaultValues(
                 kw,
                 {"command", "values", "value", "textvariable", "from_", "to"},
             ),

@@ -8,7 +8,7 @@ References:
 import numpy as np
 
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg.exceptions import FraudAxis
 from sgg.version import _check_module_versions
 
@@ -33,7 +33,7 @@ class GroupBar(TwoDimensional):
         if x is None:
             x = np.arange(y.shape[1])
         self._graph = self._ax.grouped_bar(
-            y, tick_labels=x, **_setDefaultValues2(kw, {"x", "y"})
+            y, tick_labels=x, **_setDefaultValues(kw, {"x", "y"})
         )
         if kw["labels"] is not None:
             self._ax.legend()

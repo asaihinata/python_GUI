@@ -1,7 +1,7 @@
 import copy
 from tkinter import Button as tkbutton
 
-from sgg._models import _delete_keys, _setDefaultValues2
+from sgg._models import _setDefaultValues
 from sgg._widget.askbtn import _Ask_Color_Btn
 from sgg.dialog.chooser import AskColor
 
@@ -23,11 +23,11 @@ class AskColorButton(tkbutton, _Ask_Color_Btn):
     def __init__(self, master=None, **kw):
         def _click_ask(kw):
             self._color = AskColor(
-                color=kw["color"], **_setDefaultValues2(kw, {"color"})
+                color=kw["color"], **_setDefaultValues(kw, {"color"})
             )
 
         super().__init__(
             master,
             command=lambda: _click_ask(self._common_dict),
-            **_delete_keys(self._exclusive_dict, self._common_dict),
+            **self._exclusive_dict,
         )

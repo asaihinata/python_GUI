@@ -6,29 +6,14 @@ References:
 
 import numpy as np
 
-from sgg._constant import _TWODIMENSIONAL_PROPERTY_DICT
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg.exceptions import FraudAxis
 
 __all__ = ("PercentageBar",)
 
 
 class PercentageBar(TwoDimensional):
-
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._exclusive_dict = {
-            "align": "center",
-            "label": None,
-            "width": 0.8,
-            "log": False,
-            "x": None,
-            "y": None,
-        }
-        cls._common_dict = cls._exclusive_dict | _TWODIMENSIONAL_PROPERTY_DICT
-        return cls
-
     def __init__(self, **kw):
         super().__init__(**kw)
         self._graph_draw(self._exclusive_dict)
@@ -55,7 +40,7 @@ class PercentageBar(TwoDimensional):
                     x,
                     ys,
                     bottom=bottom[i],
-                    **_setDefaultValues2(kw, {"x", "y", "left", "label"}),
+                    **_setDefaultValues(kw, {"x", "y", "left", "label"}),
                 )
                 for i, ys in enumerate(y)
             ]
@@ -66,7 +51,7 @@ class PercentageBar(TwoDimensional):
                     ys,
                     bottom=bottom[i],
                     label=label[i],
-                    **_setDefaultValues2(kw, {"x", "y", "left", "label"}),
+                    **_setDefaultValues(kw, {"x", "y", "left", "label"}),
                 )
                 for i, ys in enumerate(y)
             ]

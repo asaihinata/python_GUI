@@ -1,7 +1,6 @@
 import copy
 from tkinter import Button as tkbutton
 
-from sgg._models import _delete_keys
 from sgg._widget.askbtn import _Ask_Directory_Btn
 from sgg.dialog.opendirectory import AskDirectoryname
 
@@ -27,5 +26,5 @@ class AskDirectoryButton(tkbutton, _Ask_Directory_Btn):
         super().__init__(
             master,
             command=lambda: _click_ask(self._common_dict),
-            **_delete_keys(self._exclusive_dict, self._common_dict),
+            **self._exclusive_dict,
         )

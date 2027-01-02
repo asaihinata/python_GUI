@@ -4,14 +4,14 @@ from tkinter import Text as tktext
 import numpy as np
 from numpy.strings import add
 
-from sgg._models import _setDefaultValues2
+from sgg._models import _setDefaultValues
 
 __all__ = ("Text", "TextInsert")
 
 
 class Text(tktext):
     def __init__(self, master=None, **kw):
-        super().__init__(master, **_setDefaultValues2(kw, {"text"}))
+        super().__init__(master, **_setDefaultValues(kw, {"text"}))
         text = kw["text"]
         if text is not None:
             for i in reversed(TextInsert(text)):
@@ -21,7 +21,7 @@ class Text(tktext):
     #     if not cnf and not kw:
     #         return super().configure()
     #     self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kw)
-    #     super().configure(_setDefaultValues2(self._common_dict, {"text"}))
+    #     super().configure(_setDefaultValues(self._common_dict, {"text"}))
     #     text = self._common_dict["text"]
     #     if text is not None:
     #         self.all_clear()

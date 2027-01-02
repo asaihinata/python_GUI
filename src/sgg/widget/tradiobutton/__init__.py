@@ -1,7 +1,7 @@
 from tkinter import BooleanVar
 from tkinter.ttk import Radiobutton
 
-from sgg._models import _do_func, _setDefaultValues2
+from sgg._models import _do_func, _setDefaultValues
 
 __all__ = ("TRadiobutton",)
 
@@ -25,5 +25,5 @@ class TRadiobutton(Radiobutton):
             command=lambda x=kw["command"]: _do_func(x),
             class_="TRadiobutton",
             style="TRadiobutton",
-            **_setDefaultValues2(kw, {"command", "group", "value", "variable"}),
+            **_setDefaultValues(kw, {"command", "group", "value", "variable"}),
         )

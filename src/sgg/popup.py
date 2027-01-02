@@ -1,4 +1,3 @@
-from sgg._models import _setDefaultValues1
 from sgg.dialog._dialog import Dialog
 
 __all__ = (
@@ -15,23 +14,19 @@ class Message(Dialog):
 
 
 class _Popup:
-    __slots__ = ("_common_dict", "_select")
+    __slots__ = "_select"
 
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._common_dict = {
-            "default": None,
-            "detail": None,
-            "icon": None,
-            "message": None,
-            "title": None,
-            "type": None,
-        }
-        return cls
-
-    def __init__(self, **kwargs):
-        self._common_dict = _setDefaultValues1(self._common_dict, kwargs)
-        self._select = Message(**self._common_dict).show()
+    def __init__(
+        self, default=None, detail=None, icon=None, message=None, title=None, type=None
+    ):
+        self._select = Message(
+            default=default,
+            detail=detail,
+            icon=icon,
+            message=message,
+            title=title,
+            type=type,
+        ).show()
 
     def __str__(self):
         return str(self._select)

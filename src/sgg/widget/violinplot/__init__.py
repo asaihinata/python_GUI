@@ -4,7 +4,7 @@ References:
 """
 
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg.version import __matplotlib_version_info__
 
 __all__ = ("Violinplot",)
@@ -24,7 +24,7 @@ class Violinplot(TwoDimensional):
     def _graph_draw(self, kw):
         self._set_style()
         self._graph = self._ax.violinplot(
-            kw["values"], **_setDefaultValues2(kw, {"values"})
+            kw["values"], **_setDefaultValues(kw, {"values"})
         )
         self._redraw()
 

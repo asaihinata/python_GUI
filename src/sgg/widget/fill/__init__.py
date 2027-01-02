@@ -7,7 +7,7 @@ References:
 """
 
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 
 __all__ = ("Fill",)
 
@@ -20,7 +20,7 @@ class Fill(TwoDimensional):
     def _graph_draw(self, kw):
         self._set_style()
         self._graph = self._ax.fill(
-            kw["x"], kw["y"], **_setDefaultValues2(kw, {"x", "y"})
+            kw["x"], kw["y"], **_setDefaultValues(kw, {"x", "y"})
         )
         if kw["label"] is not None:
             self._ax.legend()

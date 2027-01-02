@@ -1,67 +1,57 @@
+import copy
+
 from matplotlib.figure import Figure
 
 from sgg._graph._axes import _AXESPOLAR
 from sgg._graph._base import _Top_Graph
-from sgg._models import _setDefaultValues1
+from sgg._models import _getdictkv
 
 __all__ = ("Polar",)
 
 
 class Polar(_Top_Graph, _AXESPOLAR):
 
-    def __new__(cls, *args, **kw):
+    def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._common_dict = {
-            "dpi": 100,
-            "edgecolor": None,
-            "facecolor": None,
-            "grid": True,
-            "grid_alpha": 0.5,
-            "grid_axis": "both",
-            "grid_color": "gray",
-            "grid_linestyle": "--",
-            "grid_linewidth": 0.7,
-            "grid_which": "major",
-            "theta_direction": True,
-            "theta_offset": 0,
-            "theta_zero_location_loc": "E",
-            "theta_zero_location_offset": 0.0,
-            "title": None,
-        }
+        cls._kwargs_dict = copy.copy(kw)
+        cls._common_set = set(
+            [
+                "dpi",
+                "edgecolor",
+                "facecolor",
+                "grid",
+                "theta_direction",
+                "theta_offset",
+                "theta_zero_location_loc",
+                "theta_zero_location_offset",
+                "title",
+            ]
+        )
+        cls._common_dict = dict()
+        for key in cls._common_set:
+            if key in kw:
+                cls._common_dict[key] = kw.pop(key)
+        cls._exclusive_dict = kw
         return cls
 
-    def __init__(self, cnf={}, **kwargs):
-        self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kwargs)
-        dicts = self._common_dict
+    def __init__(self, **kw):
         self._fig = Figure(
-            figsize=(5, 4),
-            dpi=dicts["dpi"],
-            facecolor=dicts["facecolor"],
-            edgecolor=dicts["edgecolor"],
+            figsize=(5, 4), **_getdictkv(kw, "dpi", "facecolor", "edgecolor")
         )
         self._ax = self._fig.add_subplot(111, projection="polar")
         self._set_style()
 
     def _set_style(self):
-        dicts = self._common_dict
-        ax = self._ax
-        if dicts["grid"]:
-            ax.grid(
-                alpha=dicts["grid_alpha"],
-                axis=dicts["grid_axis"],
-                color=dicts["grid_color"],
-                linestyle=dicts["grid_linestyle"],
-                linewidth=dicts["grid_linewidth"],
-                which=dicts["grid_which"],
-            )
-        ax.set_title(dicts["title"])
-        if not isinstance(dicts["theta_direction"], bool):
-            dicts["theta_direction"] = True
-        ax.set_theta_direction(1 if dicts["theta_direction"] else -1)
-        ax.set_theta_offset(dicts["theta_offset"])
-        ax.set_theta_zero_location(
-            dicts["theta_zero_location_loc"], dicts["theta_zero_location_offset"]
+        if self._common_dict["grid"]:
+            self._ax.grid(True)
+        self._ax.set_title(self._common_dict["title"])
+        self._ax.set_theta_direction(1 if self._common_dict["theta_direction"] else -1)
+        self._ax.set_theta_offset(self._common_dict["theta_offset"])
+        self._ax.set_theta_zero_location(
+            self._common_dict["theta_zero_location_loc"],
+            self._common_dict["theta_zero_location_offset"],
         )
+        self._redraw()
 
     def text(self, text, x=0, y=0, **kwargs):
         text = self._ax.text(x, y, text, **kwargs)

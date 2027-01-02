@@ -1,6 +1,6 @@
 from tkinter.ttk import Spinbox
 
-from sgg._models import _do_func, _setDefaultValues2
+from sgg._models import _do_func, _setDefaultValues
 from sgg._widget.spinlist import _Spinlist, _to_array
 
 __all__ = ("TSpinlist",)
@@ -15,6 +15,6 @@ class TSpinlist(Spinbox, _Spinlist):
             style="TSpinbox",
             command=lambda x=kw["command"]: _do_func(x),
             values=self._value,
-            **_setDefaultValues2(kw, {"command", "values"}),
+            **_setDefaultValues(kw, {"command", "values"}),
         )
         self.set(self._value[0])

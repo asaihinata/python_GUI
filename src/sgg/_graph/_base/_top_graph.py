@@ -29,7 +29,9 @@ class _Top_Graph:
     _widget = None
 
     def __str__(self):
-        return self._name
+        if hasattr(self, "_name"):
+            return self._name
+        return type(self).__name__
 
     def __repr__(self):
         class_ = self.__class__
@@ -110,6 +112,7 @@ class _Top_Graph:
         )
 
     def widget(self, master=None):
+        self.master = master
         name = self.__class__.__name__.lower()
         if name[-1].isdigit():
             name += "!"

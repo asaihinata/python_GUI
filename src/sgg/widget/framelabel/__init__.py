@@ -1,6 +1,6 @@
 from tkinter import LabelFrame as tklabelframe
 
-from sgg._models import _setDefaultValues2
+from sgg._models import _setDefaultValues
 
 __all__ = ("FrameLabel",)
 
@@ -11,7 +11,7 @@ class FrameLabel(tklabelframe):
             master,
             text=kw["title"],
             class_="Labelframe",
-            **_setDefaultValues2(kw, {"title"}),
+            **_setDefaultValues(kw, {"title"}),
         )
 
     @property

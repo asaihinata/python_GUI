@@ -3,11 +3,13 @@ References:
     https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.pie.html#matplotlib.axes.Axes.pie
 """
 
+import copy
+
 import numpy as np
 from matplotlib.figure import Figure
 
 from sgg._graph._base import _Top_Graph
-from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg.exceptions import FraudAxis
 from sgg.version import __matplotlib_version_info__, _check_module_versions
 
@@ -15,49 +17,26 @@ __all__ = ("Pie",)
 
 
 class Pie(_Top_Graph):
-
-    def __new__(cls, *args, **kw):
+    def __new__(cls, **kw):
         cls = super().__new__(cls)
-        cls._exclusive_dict = {
-            "autopct": None,
-            "center": (0, 0),
-            "colors": None,
-            "counterclock": True,
-            "explode": None,
-            "frame": False,
-            "hatch": None,
-            "labels": None,
-            "labeldistance": 1.1,
-            "normalize": True,
-            "pctdistance": 0.6,
-            "radius": 1,
-            "rotatelabels": False,
-            "shadow": False,
-            "startangle": 0,
-            "textprops": None,
-            "value": None,
-            "wedgeprops": None,
-        }
-        cls._common_dict = cls._exclusive_dict | {
-            "dpi": 100,
-            "edgecolor": None,
-            "facecolor": None,
-            "title": None,
-        }
+        cls._kwargs_dict = copy.copy(kw)
+        cls._common_set = set(["dpi", "facecolor", "edgecolor", "title"])
+        cls._common_dict = dict()
+        for key in cls._common_set:
+            if key in kw:
+                cls._common_dict[key] = kw.pop(key)
+        cls._exclusive_dict = kw
         return cls
 
-    def __init__(self, cnf={}, **kw):
-        self._common_dict = _setDefaultValues1(self._common_dict, cnf, **kw)
-        self._exclusive_dict = _setDefaultValues1(
-            self._exclusive_dict, self._common_dict
-        )
+    def __init__(self, **kw):
         self._fig = Figure(
             figsize=(5, 4),
-            dpi=self._common_dict["dpi"],
-            facecolor=self._common_dict["facecolor"],
-            edgecolor=self._common_dict["edgecolor"],
+            dpi=kw["dpi"],
+            facecolor=kw["facecolor"],
+            edgecolor=kw["edgecolor"],
         )
         self._ax = self._fig.add_subplot(111)
+        self._ax.set_title(kw["title"])
         self._graph_draw(self._exclusive_dict)
 
     def _graph_draw(self, kw):
@@ -68,10 +47,11 @@ class Pie(_Top_Graph):
             raise TypeError("配列内の要素の型が不正です")
         elif np.any(self._value < 0):
             raise ValueError("配列内の要素に負の数が含まれています")
-        self._graph = self._ax.pie(self._value, **_setDefaultValues2(kw, {"value"}))
+        self._graph = self._ax.pie(self._value, **_setDefaultValues(kw, {"value"}))
         self._ax.set_title(self._common_dict["title"])
         if kw["labels"] is not None:
             self._ax.legend()
+        self._redraw()
 
     def update(self, value=None, **kw):
         self._clear()
@@ -80,7 +60,6 @@ class Pie(_Top_Graph):
         self._update(kw)
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
-        self._redraw()
 
     @property
     def texts(self):

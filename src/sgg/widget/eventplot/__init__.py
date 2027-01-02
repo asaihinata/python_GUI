@@ -4,7 +4,7 @@ References:
 """
 
 from sgg._graph.base.twodimensional import TwoDimensional
-from sgg._models import _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 
 __all__ = ("Eventplot",)
 
@@ -16,7 +16,7 @@ class Eventplot(TwoDimensional):
 
     def _graph_draw(self, kw):
         self._set_style()
-        graph = self._ax.eventplot(kw["values"], **_setDefaultValues2(kw, {"values"}))
+        graph = self._ax.eventplot(kw["values"], **_setDefaultValues(kw, {"values"}))
         self._graph = graph[0] if isinstance(graph, list) and len(graph) == 1 else graph
         if kw["label"] is not None:
             self._ax.legend()

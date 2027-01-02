@@ -6,44 +6,14 @@ References:
     https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.plot.html
 """
 
-from sgg._constant import _RADAR_PROPERTY_DICT
 from sgg._graph.base.radar import Radar
-from sgg._models import _setDefaultValues1, _setDefaultValues2, _update_dict
+from sgg._models import _setDefaultValues, _update_dict
 from sgg._widget.plot import _Plot
 
 __all__ = ("Radarplot",)
 
 
 class Radarplot(Radar, _Plot):
-
-    def __new__(cls, *args, **kw):
-        cls = super().__new__(cls)
-        cls._exclusive_dict = {
-            "antialiased": None,
-            "color": None,
-            "dash_capstyle": None,
-            "dash_joinstyle": None,
-            "drawstyle": None,
-            "fillstyle": None,
-            "gapcolor": None,
-            "label": None,
-            "linestyle": None,
-            "linewidth": None,
-            "marker": None,
-            "markeredgecolor": None,
-            "markeredgewidth": None,
-            "markerfacecolor": None,
-            "markerfacecoloralt": "none",
-            "markersize": None,
-            "markevery": None,
-            "pickradius": 5,
-            "solid_capstyle": None,
-            "solid_joinstyle": None,
-            "value": None,
-        }
-        cls._common_dict = cls._exclusive_dict | _RADAR_PROPERTY_DICT
-        return cls
-
     def __init__(self, **kw):
         super().__init__(**kw)
         self._graph_draw(self._exclusive_dict)
@@ -51,16 +21,16 @@ class Radarplot(Radar, _Plot):
     def _graph_draw(self, kw):
         self._set_style()
         self._graph = self._ax.plot(
-            self._theta, kw["value"], **_setDefaultValues2(kw, {"value"})
+            self._theta, kw["value"], **_setDefaultValues(kw, {"value"})
         )
         if kw["label"] is not None:
             self._ax.legend()
+        self._redraw()
 
     def update(self, value=None, **kw):
         self._clear()
         self._update(kw)
         if value is not None:
-            self._common_dict["value"] = self._exclusive_dict["value"] = value
+            self._kwargs_dict["value"] = self._exclusive_dict["value"] = value
         self._exclusive_dict = _update_dict(self._exclusive_dict, kw)
         self._graph_draw(self._exclusive_dict)
-        self._redraw()

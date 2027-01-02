@@ -5,7 +5,6 @@ from tkinter import PhotoImage, Tk
 from tkinter.ttk import Scrollbar
 
 from sgg._graph._base import _Top_Graph
-from sgg._models import _setDefaultValues1
 from sgg.path import Paths
 from sgg.version import _check_module_versions
 from sgg.widget.acorr import Acorr
@@ -89,42 +88,37 @@ __all__ = ("Window",)
 
 
 class Window:
-    _default_dict = {}
-
     def __new__(cls, *args, **kw):
         cls = super().__new__(cls)
         cls._count = {"widget": 0}
         cls._scroll_canvas = None
         cls._key_widget_save = {}
-        cls._default_dict = {
-            "alpha": 1.0,
-            "layout": None,
-            "maximize": False,
-            "scroll": False,
-            "scroll_x": False,
-            "scroll_y": False,
-            "title": "window",
-        }
         return cls
 
-    def __init__(self, cnf=None, **kw):
-        self._default_dict = _setDefaultValues1(self._default_dict, cnf, **kw)
+    def __init__(
+        self,
+        layout=None,
+        *,
+        alpha=1.0,
+        maximize=False,
+        scroll=False,
+        scroll_x=False,
+        scroll_y=False,
+        title="window",
+    ):
         self._root = Tk()
-        parent = self._root
-        self.title = self._default_dict["title"]
-        self.alpha = self._default_dict["alpha"]
-        if self._default_dict["maximize"]:
+        self.title = title
+        self.alpha = alpha
+        if maximize:
             self.maximize()
         self._root.protocol("WM_DELETE_WINDOW", self._root.destroy)
-        scroll = self._default_dict["scroll"]
         if scroll:
             scroll_x, scroll_y = True, True
-        else:
-            scroll_x = self._default_dict["scroll_x"]
-            scroll_y = self._default_dict["scroll_y"]
         if scroll_x or scroll_y:
             parent = self._setup_scroll(scroll_x, scroll_y)
-        self._win_creat(parent, self._default_dict["layout"])
+        else:
+            parent = self._root
+        self._win_creat(parent, layout)
         if self._scroll_canvas is not None:
             self._fit_canvas_to_content(parent)
 
@@ -133,13 +127,6 @@ class Window:
 
     def __repr__(self):
         return repr(self._root)
-
-    def __getitem__(self, key):
-        if isinstance(key, str):
-            if key in self._default_dict:
-                return self._default_dict[key]
-            raise KeyError(key)
-        raise TypeError("'key'にはstr型で指定してください。")
 
     def _setup_scroll(self, scroll_x, scroll_y):
         canvas = Canvas(self._root, highlightthickness=0)
@@ -194,86 +181,91 @@ class Window:
             row_frame = tkframe(root, name=f"layout_row_{c}")
             row_frame.pack(fill="x")
             for j in i:
+                if not isinstance(j, dict):
+                    raise TypeError()
+                widget_name = j.get("widgetname", None)
                 type_ = j.get("type", None)
                 kw = j.get("kw", {})
+                if type_ == 3:
+                    cursor = kw.pop("cursor", None)
                 key = kw.pop("key", None)
-                if type_ == "Label":
+                if widget_name == "Label":
                     widget = Label(row_frame, **kw)
-                elif type_ == "Image":
+                elif widget_name == "Image":
                     widget = Image(row_frame, **kw)
-                elif type_ == "Button":
+                elif widget_name == "Button":
                     widget = Button(row_frame, **kw)
-                elif type_ == "AskColorButton":
+                elif widget_name == "AskColorButton":
                     widget = AskColorButton(row_frame, **kw)
-                elif type_ == "AskDirectoryButton":
+                elif widget_name == "AskDirectoryButton":
                     widget = AskDirectoryButton(row_frame, **kw)
-                elif type_ == "AskFileButton":
+                elif widget_name == "AskFileButton":
                     widget = AskFileButton(row_frame, **kw)
-                elif type_ == "SaveFileButton":
+                elif widget_name == "SaveFileButton":
                     widget = SaveFileButton(row_frame, **kw)
-                elif type_ == "Checkbutton":
+                elif widget_name == "Checkbutton":
                     widget = Checkbutton(row_frame, **kw)
-                elif type_ == "Radiobutton":
+                elif widget_name == "Radiobutton":
                     widget = Radiobutton(row_frame, **kw)
-                elif type_ == "Scale":
+                elif widget_name == "Scale":
                     widget = Scale(row_frame, **kw)
-                elif type_ == "Listbox":
+                elif widget_name == "Listbox":
                     widget = Listbox(row_frame, **kw)
-                elif type_ == "Text":
+                elif widget_name == "Text":
                     widget = Text(row_frame, **kw)
-                elif type_ == "Entry":
+                elif widget_name == "Entry":
                     widget = Entry(row_frame, **kw)
-                elif type_ == "Spinlist":
+                elif widget_name == "Spinlist":
                     widget = Spinlist(row_frame, **kw)
-                elif type_ == "SpinNumber":
+                elif widget_name == "SpinNumber":
                     widget = SpinNumber(row_frame, **kw)
-                elif type_ == "Menu":
+                elif widget_name == "Menu":
                     widget = Menu(row_frame, **kw)
-                elif type_ == "Frame":
+                elif widget_name == "Frame":
                     layout = kw.pop("layout", None)
                     widget = Frame(row_frame, **kw)
                     self._win_creat(widget, layout)
-                elif type_ == "FrameLabel":
+                elif widget_name == "FrameLabel":
                     layout = kw.pop("layout", None)
                     widget = FrameLabel(row_frame, **kw)
                     self._win_creat(widget, layout)
-                elif type_ == "TLabel":
+                elif widget_name == "TLabel":
                     widget = TLabel(row_frame, **kw)
-                elif type_ == "TImage":
+                elif widget_name == "TImage":
                     widget = TImage(row_frame, **kw)
-                elif type_ == "TButton":
+                elif widget_name == "TButton":
                     widget = TButton(row_frame, **kw)
-                elif type_ == "TAskColorButton":
+                elif widget_name == "TAskColorButton":
                     widget = TAskColorButton(row_frame, **kw)
-                elif type_ == "TAskDirectoryButton":
+                elif widget_name == "TAskDirectoryButton":
                     widget = TAskDirectoryButton(row_frame, **kw)
-                elif type_ == "TAskFileButton":
+                elif widget_name == "TAskFileButton":
                     widget = TAskFileButton(row_frame, **kw)
-                elif type_ == "TSaveFileButton":
+                elif widget_name == "TSaveFileButton":
                     widget = TSaveFileButton(row_frame, **kw)
-                elif type_ == "TCheckbutton":
+                elif widget_name == "TCheckbutton":
                     widget = TCheckbutton(row_frame, **kw)
-                elif type_ == "TRadiobutton":
+                elif widget_name == "TRadiobutton":
                     widget = TRadiobutton(row_frame, **kw)
-                elif type_ == "TEntry":
+                elif widget_name == "TEntry":
                     widget = TEntry(row_frame, **kw)
-                elif type_ == "TSpinlist":
+                elif widget_name == "TSpinlist":
                     widget = TSpinlist(row_frame, **kw)
-                elif type_ == "TSpinNumber":
+                elif widget_name == "TSpinNumber":
                     widget = TSpinNumber(row_frame, **kw)
-                elif type_ == "TScale":
+                elif widget_name == "TScale":
                     widget = TScale(row_frame, **kw)
-                elif type_ == "TProgressbar":
+                elif widget_name == "TProgressbar":
                     widget = TProgressbar(row_frame, **kw)
-                elif type_ == "TFrame":
+                elif widget_name == "TFrame":
                     layout = kw.pop("layout", None)
                     widget = TFrame(row_frame, **kw)
                     self._win_creat(widget, layout)
-                elif type_ == "TFrameLabel":
+                elif widget_name == "TFrameLabel":
                     layout = kw.pop("layout", None)
                     widget = TFrameLabel(row_frame, **kw)
                     self._win_creat(widget, layout)
-                elif type_ == "TNotebook":
+                elif widget_name == "TNotebook":
                     tabs = kw.pop("tab", None)
                     widget = TNotebook(row_frame, **kw)
                     for k, tab in enumerate(tabs):
@@ -282,99 +274,106 @@ class Window:
                         frame = tkframe(widget, name=f"tab_parent_frame_{k}")
                         widget.add(frame, text=tab.get("tabname", ""))
                         self._win_creat(frame, tab.get("layout", None))
-                elif type_ == "Plot":
+                elif widget_name == "Plot":
                     widget = Plot(**kw)
-                elif type_ == "Loglog":
+                elif widget_name == "Loglog":
                     widget = Loglog(**kw)
-                elif type_ == "Bar":
+                elif widget_name == "Bar":
                     widget = Bar(**kw)
-                elif type_ == "Barh":
+                elif widget_name == "Barh":
                     widget = Barh(**kw)
-                elif type_ == "Scatter":
+                elif widget_name == "Scatter":
                     widget = Scatter(**kw)
-                elif type_ == "Stem":
+                elif widget_name == "Stem":
                     widget = Stem(**kw)
-                elif type_ == "Stackplot":
+                elif widget_name == "Stackplot":
                     widget = Stackplot(**kw)
-                elif type_ == "Stairs":
+                elif widget_name == "Stairs":
                     widget = Stairs(**kw)
-                elif type_ == "Fill":
+                elif widget_name == "Fill":
                     widget = Fill(**kw)
-                elif type_ == "Fill_Between":
+                elif widget_name == "Fill_Between":
                     widget = Fill_Between(**kw)
-                elif type_ == "Hist":
+                elif widget_name == "Hist":
                     widget = Hist(**kw)
-                elif type_ == "Boxplot":
+                elif widget_name == "Boxplot":
                     widget = Boxplot(**kw)
-                elif type_ == "Errorbar":
+                elif widget_name == "Errorbar":
                     widget = Errorbar(**kw)
-                elif type_ == "Violinplot":
+                elif widget_name == "Violinplot":
                     widget = Violinplot(**kw)
-                elif type_ == "Eventplot":
+                elif widget_name == "Eventplot":
                     widget = Eventplot(**kw)
-                elif type_ == "Hist2D":
+                elif widget_name == "Hist2D":
                     widget = Hist2D(**kw)
-                elif type_ == "Hexbin":
+                elif widget_name == "Hexbin":
                     widget = Hexbin(**kw)
-                elif type_ == "Pie":
+                elif widget_name == "Pie":
                     widget = Pie(**kw)
-                elif type_ == "Ecdf":
+                elif widget_name == "Ecdf":
                     widget = Ecdf(**kw)
-                elif type_ == "Waterfall":
+                elif widget_name == "Waterfall":
                     widget = Waterfall(**kw)
-                elif type_ == "Waterfallh":
+                elif widget_name == "Waterfallh":
                     widget = Waterfallh(**kw)
-                elif type_ == "Specgram":
+                elif widget_name == "Specgram":
                     widget = Specgram(**kw)
-                elif type_ == "HeatMap":
+                elif widget_name == "HeatMap":
                     widget = HeatMap(**kw)
-                elif type_ == "PercentageBar":
+                elif widget_name == "PercentageBar":
                     widget = PercentageBar(**kw)
-                elif type_ == "PercentageBarh":
+                elif widget_name == "PercentageBarh":
                     widget = PercentageBarh(**kw)
-                elif type_ == "StackedBar":
+                elif widget_name == "StackedBar":
                     widget = StackedBar(**kw)
-                elif type_ == "StackedBarh":
+                elif widget_name == "StackedBarh":
                     widget = StackedBarh(**kw)
-                elif type_ == "Acorr":
+                elif widget_name == "Acorr":
                     widget = Acorr(**kw)
-                elif type_ == "GroupBar":
+                elif widget_name == "GroupBar":
                     _check_module_versions("matplotlib", "3.11")
                     widget = GroupBar(**kw)
-                elif type_ == "DPlot":
+                elif widget_name == "DPlot":
                     widget = DPlot(**kw)
-                elif type_ == "DBar":
+                elif widget_name == "DBar":
                     widget = DBar(**kw)
-                elif type_ == "DStem":
+                elif widget_name == "DStem":
                     widget = DStem(**kw)
-                elif type_ == "DScatter":
+                elif widget_name == "DScatter":
                     widget = DScatter(**kw)
-                elif type_ == "Radarplot":
+                elif widget_name == "Radarplot":
                     widget = Radarplot(**kw)
-                elif type_ == "Radarplotclose":
+                elif widget_name == "Radarplotclose":
                     widget = Radarplotclose(**kw)
-                elif type_ == "Radarscatter":
+                elif widget_name == "Radarscatter":
                     widget = Radarscatter(**kw)
-                elif type_ == "Radarfill":
+                elif widget_name == "Radarfill":
                     widget = Radarfill(**kw)
-                elif type_ == "Polarplot":
+                elif widget_name == "Polarplot":
                     widget = Polarplot(**kw)
-                elif type_ == "Polarscatter":
+                elif widget_name == "Polarscatter":
                     widget = Polarscatter(**kw)
-                elif type_ == "Polarstem":
+                elif widget_name == "Polarstem":
                     widget = Polarstem(**kw)
-                elif type_ == "Polarhist":
+                elif widget_name == "Polarhist":
                     widget = Polarhist(**kw)
                 else:
-                    widget = Label(row_frame, text="ウィジェットが存在しません")
+                    widget = Label(
+                        row_frame,
+                        text=f"{widget_name}というウィジェット名は存在しません",
+                        fg="red",
+                    )
                 self._key_set(key, widget)
                 if isinstance(widget, Menu):
                     self._root.config(menu=widget)
                 elif isinstance(widget, _Top_Graph):
-                    widget.master = row_frame
+                    fig = widget._fig
+                    dpi = fig.dpi
+                    width, height = fig.get_size_inches()
                     w = widget.widget(row_frame)
                     w.pack(side="left")
-                    w.config(cursor=kw.get("cursor", ""))
+                    w.pack_propagate(False)
+                    w.config(cursor=cursor, width=width * dpi, height=height * dpi)
                 else:
                     widget.pack(side="left")
 
@@ -417,16 +416,16 @@ class Window:
 
     @property
     def title(self):
-        return self._default_dict["title"]
+        return self._title
 
     @title.setter
     def title(self, title):
-        self._default_dict["title"] = title
+        self._title = title
         self._root.title(title)
 
     @property
     def alpha(self):
-        return self._default_dict["alpha"]
+        return self._alpha
 
     @alpha.setter
     def alpha(self, alpha):
@@ -436,7 +435,7 @@ class Window:
             alpha = int(alpha)
         if not 0 <= alpha <= 1:
             raise ValueError('"alpha"の値が不正です')
-        self._default_dict["alpha"] = alpha
+        self._alpha = alpha
         self._root.attributes("-alpha", alpha)
 
     def iconphoto(self, icon):
